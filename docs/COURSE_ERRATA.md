@@ -7,3 +7,4 @@ The transcription in `corpus/clean/` stays faithful to the slides; these points 
 - ch1-s57: the numerator of $C_{49}^6$ lists 7 factors (48 twice); the result 13983816 is correct.
 - ch2-s8: the slide says "A ⊂ B : dans tout les cas où B est réalisé A est aussi réalisé" (direction reversed); transcription gives the correct direction and quotes the slide.
 - ch2-s18 (3): $P(A\setminus B) = P(A) - P(B)$ holds only when $B \subset A$ (in general $P(A) - P(A\cap B)$).
+- ch3-s13: measurability is written $X^{-1}(B) \in \Omega$; it should be $X^{-1}(B) \in \mathcal{T}$.
