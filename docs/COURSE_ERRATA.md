@@ -9,3 +9,7 @@ The transcription in `corpus/clean/` stays faithful to the slides; these points 
 - ch2-s18 (3): $P(A\setminus B) = P(A) - P(B)$ holds only when $B \subset A$ (in general $P(A) - P(A\cap B)$).
 - ch3-s13: measurability is written $X^{-1}(B) \in \Omega$; it should be $X^{-1}(B) \in \mathcal{T}$.
 - ch4-s45: $E(XY)$ is written with $P(X=k)P(Y=l)$; it should use the joint $P(X=k, Y=l)$ (the numbers 1/4 + 2/6 = 7/12 are the joint ones).
+- ch5-s21: $P(X\ge2) = 1 - 3e^{-2} \approx 0.594$ (slide: 0.595, from rounding $3e^{-2} \approx 0.405$).
+- ch5-s23: the slide prints "0.9738" for $0.97^{38}$ (exponent lost); transcription writes $0.97^{38}$.
+- ch5-s34: $C_{50}^6 C_{950}^4 / C_{1000}^{10} \approx 2.03\times10^{-6}$, not $2.3\times10^{-3}$.
+- ch5-s35: Poisson row reads $e^{\lambda}\lambda^k/k!$ (should be $e^{-\lambda}$); hypergeometric support reads $\min(\ ,M)$ (should be $\min(n,M)$); the uniform row gives mean/variance for $\{1,\dots,n\}$ only.
