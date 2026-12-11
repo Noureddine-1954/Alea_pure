@@ -1,8 +1,8 @@
 # ALEA progress
 ## Current state
-M0 skeleton done: uv project (Python 3.12), Makefile with all plan targets (stubs filled per milestone), CLI skeleton, CLAUDE.md, CI. Next: M1 corpus dedupe + transcription.
+M0-M2 done: skeleton, corpus (277 slides transcribed + lint), FR-EN glossary, exact math engine (sympy, FR/EN steps). Next: M3 tool layer.
 ## Next step
-M1.1: implement `alea corpus dedupe --render` (PyMuPDF, footer "k / N") and check 62/41/22/46/35/71.
+M3.1: pydantic schemas + registry + validator + object store in src/alea/tools/.
 ## Milestones
 - [x] M0.1 Layout, uv project, ruff, pytest, CLAUDE.md, .env.example, .gitignore
 - [x] M0.2 Makefile (all targets), `alea --help`, GitHub Actions CI
@@ -15,12 +15,12 @@ M1.1: implement `alea corpus dedupe --render` (PyMuPDF, footer "k / N") and chec
 - [x] M1.7 Transcribe ch6
 - [x] M1.8 Corpus lint test (277 unique ids, LaTeX parses, A(n,p) slide); formula-check list = HUMAN_TODO #2
 - [x] M1.9 FR-EN glossary (~150 terms)
-- [ ] M2.1 engine: steps.py (FR/EN templates), counting.py
-- [ ] M2.2 engine: spaces.py, rules.py
-- [ ] M2.3 engine: discrete.py, joint.py
-- [ ] M2.4 engine: laws_discrete.py
-- [ ] M2.5 engine: continuous.py, laws_continuous.py, limits.py, simulate.py
-- [ ] M2.6 golden + property tests; >=150 tests, >=90% coverage
+- [x] M2.1 engine: steps.py (FR/EN templates), counting.py
+- [x] M2.2 engine: spaces.py, rules.py
+- [x] M2.3 engine: discrete.py, joint.py
+- [x] M2.4 engine: laws_discrete.py
+- [x] M2.5 engine: continuous.py, laws_continuous.py, limits.py, simulate.py
+- [x] M2.6 golden + property tests (267 engine tests, 97% coverage)
 - [ ] M3.1 pydantic schemas, registry, validator, store, errors
 - [ ] M3.2 viz: distributions, tree, venn, joint, convergence (PNG+SVG)
 - [ ] M3.3 `alea tools list/call`; per-tool valid/invalid/error tests; plot snapshots
@@ -51,4 +51,4 @@ M1.1: implement `alea corpus dedupe --render` (PyMuPDF, footer "k / N") and chec
 ## Waiting for humans
 (see HUMAN_TODO.md)
 ## Measured facts
-- (none yet)
+- 2026-12-11: 278 tests, engine coverage 97% (M2).
