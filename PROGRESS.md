@@ -10,7 +10,7 @@ M1.1: implement `alea corpus dedupe --render` (PyMuPDF, footer "k / N") and chec
 - [x] M1.2 Transcribe ch1
 - [x] M1.3 Transcribe ch2
 - [x] M1.4 Transcribe ch3
-- [ ] M1.5 Transcribe ch4
+- [x] M1.5 Transcribe ch4
 - [ ] M1.6 Transcribe ch5
 - [ ] M1.7 Transcribe ch6
 - [ ] M1.8 Corpus lint test (277 unique ids, LaTeX parses, A(n,p) slide); formula-check list in HUMAN_TODO

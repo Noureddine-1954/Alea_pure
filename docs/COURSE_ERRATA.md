@@ -8,3 +8,4 @@ The transcription in `corpus/clean/` stays faithful to the slides; these points 
 - ch2-s8: the slide says "A ⊂ B : dans tout les cas où B est réalisé A est aussi réalisé" (direction reversed); transcription gives the correct direction and quotes the slide.
 - ch2-s18 (3): $P(A\setminus B) = P(A) - P(B)$ holds only when $B \subset A$ (in general $P(A) - P(A\cap B)$).
 - ch3-s13: measurability is written $X^{-1}(B) \in \Omega$; it should be $X^{-1}(B) \in \mathcal{T}$.
+- ch4-s45: $E(XY)$ is written with $P(X=k)P(Y=l)$; it should use the joint $P(X=k, Y=l)$ (the numbers 1/4 + 2/6 = 7/12 are the joint ones).
