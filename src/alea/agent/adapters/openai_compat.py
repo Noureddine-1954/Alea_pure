@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import threading
 import time
 from typing import Any
 
@@ -19,12 +20,15 @@ class OpenAICompat:
             base_url=cfg["base_url"], api_key=key, timeout=cfg.get("timeout_s", 600)
         )
         self._last = 0.0
+        self._lock = threading.Lock()  # throttle is shared by worker threads
 
     def chat(self, messages: list[dict], tools: list[dict] | None) -> dict[str, Any]:
         """One completion. Returns {message: dict, usage: {prompt, completion}, seconds}."""
-        wait = self.cfg.get("throttle_s", 0) - (time.monotonic() - self._last)
-        if wait > 0:
-            time.sleep(wait)
+        with self._lock:
+            wait = self.cfg.get("throttle_s", 0) - (time.monotonic() - self._last)
+            if wait > 0:
+                time.sleep(wait)
+            self._last = time.monotonic()
         t = time.monotonic()
         kw: dict[str, Any] = {
             "model": self.cfg["model"],

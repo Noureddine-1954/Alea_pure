@@ -66,7 +66,7 @@ smoke: ## 20 dev problems x S1-S4 on the local 4B
 	$(UV) alea eval report --run-id smoke-qwen35-4b
 
 eval: ## One run: make eval MODEL=.. SETTING=.. SPLIT=dev SHARD=1/3
-	nice $(UV) alea eval run --model $(MODEL) --setting $(SETTING) --split $(SPLIT) --shard $(SHARD) $(if $(RUN),--run-id $(RUN),) $(EXTRA)
+	nice $(UV) alea eval run --model $(MODEL) --setting $(SETTING) --split $(SPLIT) $(if $(SHARD),--shard $(SHARD),) $(if $(RUN),--run-id $(RUN),) $(EXTRA)
 
 merge: ## Merge shards: make merge RUN=..
 	$(UV) alea eval merge --run-id $(RUN)
