@@ -12,27 +12,19 @@ Spec: `plan/ALEA-build-plan.md` · progress: `PROGRESS.md` · tasks for humans: 
 
 ```bash
 git clone git@github.com:Noureddine-1954/Alea_pure.git && cd Alea_pure   # on /goinfre/$USER
-make setup          # uv sync; caches go to /goinfre/$USER/.cache
-cp .env.example .env  # optional: GROQ_API_KEY / OPENROUTER_API_KEY (free tiers), ALEA_TEST_DIR
-make check          # ruff + pytest (-n 2)
+make setup   # uv sync, .env from ~/env (else copy .env.example), llama.cpp (Vulkan) + Qwen3.5-4B (2.6 GB) into /goinfre/$USER
+make check   # ruff + pytest (-n 2)
 ```
 
-Local model (RX 570/580, 4 GB, Vulkan):
-
-```bash
-make llama          # prebuilt llama.cpp (Vulkan, pinned tag) into /goinfre/$USER/llama.cpp
-make model-4b       # Qwen3.5-4B-Q4_K_M.gguf (2.6 GB) + its SHA-256 into /goinfre/$USER/models
-make serve-local    # llama-server on 127.0.0.1:8080, ctx 16384, all layers on the GPU
-```
-
-Never run `make serve-local` and `make check` at the same time on the 7.7 GB iMac.
+`make run` / `make cli` start llama-server (127.0.0.1:8080, ctx 16384, all layers on the GPU) when it is not
+already up, and stop it on exit. Never run the model and `make check` at the same time on the 7.7 GB iMac.
 
 ## Using it
 
 ```bash
 uv run alea solve "On lance deux dés équilibrés. Probabilité que la somme vaille 7 ?" --setting s4
-uv run alea chat --lang en          # terminal chat
-make chat                           # Gradio UI on http://127.0.0.1:7860 (chat, figures, trace panel)
+make run                            # (= make web) Gradio UI on http://127.0.0.1:7860 (chat, figures, trace panel)
+make cli                            # terminal chat; MODEL=.. SETTING=s1..s4
 uv run alea tools list              # the 55 tools; `alea tools call arrangements '{"n": 6, "p": 3}'`
 uv run alea corpus search "loi binomiale au moins"
 ```
@@ -41,11 +33,14 @@ uv run alea corpus search "loi binomiale au moins"
 
 | target | what it does |
 |---|---|
-| `setup`, `test`, `lint`, `check` | environment, tests (2 workers, nice), ruff, both |
-| `llama`, `model-4b`, `serve-local` | local llama.cpp + 4B model + server |
-| `corpus` | dedupe slide PDFs (277 slides), render images, rebuild the chunk index |
-| `bench` | lint all dev problems and confirm every key by brute force / 10^6-draw Monte Carlo |
-| `bench-split` | write dev problems; test problems only to `$ALEA_TEST_DIR` (+ hashes) |
+| `setup` (= `install`) | deps, `.env`, llama.cpp, 4B model; skips what is already there |
+| `run` (= `web`), `cli` | chat in the browser / terminal (starts the model server if needed) |
+| `lint`, `format`, `check` | ruff check, ruff fix, ruff + pytest (before every commit) |
+| `clean`, `fclean` | caches; plus `.venv`, llama.cpp and models (never `runs/`, `reports/`, `.env`) |
+
+Study commands (one-off, no make target): `uv run alea bench lint && uv run alea bench keys --check` (keys vs
+simulation), `uv run alea bench split` (test only to `$ALEA_TEST_DIR`), `uv run alea corpus dedupe --render`
+(slide images), `uv run alea eval run|merge|report ...`, `bash scripts/kaggle_bundle.sh`.
 | `smoke` | 20 dev problems × S1–S4 on the local 4B, then a report |
 | `eval`, `merge`, `report` | one run (`MODEL= SETTING= SPLIT= SHARD=k/n RUN=`), merge shards, write `reports/<run>/report.md` |
 | `chat` | Gradio app |
@@ -74,10 +69,10 @@ figures 32, chat 20) and 150 MATH Counting & Probability problems (MIT). The loc
 
 ## Running the study on Kaggle
 
-1. `make kaggle-bundle` on a clean commit → upload `kaggle/bundle/alea.tar.gz` as a Kaggle dataset `alea-bundle`.
+1. `bash scripts/kaggle_bundle.sh` on a clean commit → upload `kaggle/bundle/alea.tar.gz` as a Kaggle dataset `alea-bundle`.
 2. Open `kaggle/run_eval.ipynb` on Kaggle (GPU T4, Internet on), add the dataset, set MODEL / SHARD / SUBSET in the first cell, run all.
    It installs llama.cpp (CUDA), downloads the GGUF, starts llama-server with 4 slots, runs S1–S4 on its shard, then judges with a model of the other family.
-3. Download the output `alea-runs-*.tar.gz` of each shard, unpack into `runs/`, then `make merge RUN=<run-id>` (rejects shards with a different model hash or commit) and `make report RUN=<run-id>`.
+3. Download the output `alea-runs-*.tar.gz` of each shard, unpack into `runs/`, then `uv run alea eval merge <run-id>` (rejects shards with a different model hash or commit) and `uv run alea eval report <run-id>`.
 
 ## Reproducing a report
 

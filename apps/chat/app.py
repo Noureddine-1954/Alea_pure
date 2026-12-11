@@ -1,4 +1,4 @@
-"""Alea chat: Gradio UI with model/setting pickers, inline figures and a trace panel. Start with `make chat`."""
+"""Alea chat: Gradio UI with model/setting pickers, inline figures and a trace panel. Start with `make run`."""
 
 from __future__ import annotations
 
