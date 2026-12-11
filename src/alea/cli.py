@@ -13,6 +13,19 @@ app.add_typer(eval_app, name="eval")
 app.add_typer(tools_app, name="tools")
 
 
+@corpus_app.command("dedupe")
+def corpus_dedupe(render: bool = typer.Option(False, help="Also render kept slides to PNG.")):
+    """Keep the last overlay build per slide; print slide counts per chapter."""
+    from alea import ROOT
+    from alea.rag.ingest import all_chapters, course_dir
+    from alea.rag.ingest import render as render_slides
+
+    for c, slides in all_chapters().items():
+        typer.echo(f"ch{c}: {len(slides)} slides")
+        if render:
+            render_slides(course_dir() / f"Chapitre{c}.pdf", slides, ROOT / "corpus" / "images")
+
+
 @app.command()
 def solve(problem: str, model: str = "qwen35-4b", setting: str = "s4", lang: str = "fr"):
     """Solve one problem and print the answer."""
