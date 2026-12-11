@@ -13,3 +13,12 @@ The transcription in `corpus/clean/` stays faithful to the slides; these points 
 - ch5-s23: the slide prints "0.9738" for $0.97^{38}$ (exponent lost); transcription writes $0.97^{38}$.
 - ch5-s34: $C_{50}^6 C_{950}^4 / C_{1000}^{10} \approx 2.03\times10^{-6}$, not $2.3\times10^{-3}$.
 - ch5-s35: Poisson row reads $e^{\lambda}\lambda^k/k!$ (should be $e^{-\lambda}$); hypergeometric support reads $\min(\ ,M)$ (should be $\min(n,M)$); the uniform row gives mean/variance for $\{1,\dots,n\}$ only.
+- ch6-s23: the slide stops at $\frac16-\frac19$; the value is $\frac1{18}$.
+- ch6-s38: "Le paramètre α" should read λ.
+- ch6-s39 and ch6-s53: $\Gamma(a)$ is written $\int_0^\infty x^{a-1}e^{-\lambda x}dx$; the Gamma function is $\int_0^\infty x^{a-1}e^{-x}dx$.
+- ch6-s48: "$\mathcal N(6,2)$" is standardised with $\sigma = 2$, i.e. read as $\mathcal N(m,\sigma)$, while the course notation is $\mathcal N(m,\sigma^2)$.
+- ch6-s50: 99.8% for $m\pm3\sigma$ (usual value 99.7%).
+- ch6-s53: the χ² density has $\exp[-\frac n2]$; it should be $\exp[-\frac x2]$.
+- ch6-s55: moments heading names $X\sim\mathcal N(m,\sigma^2)$ instead of $X\sim\chi^2(n)$.
+- ch6-s58: moments heading names $X_2\sim\chi^2(n)$ instead of $X\sim\mathcal T(n)$; $\operatorname{Var} = n/(n-2)$ holds for $n>2$.
+- ch6-s71: χ²(n) itself does not converge to $\mathcal N(0,1)$; $(\chi^2_n - n)/\sqrt{2n}$ does.
