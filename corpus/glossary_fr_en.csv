@@ -1,0 +1,183 @@
+en,fr
+probability,probabilité
+probability theory,théorie des probabilités
+random,aléatoire
+random experiment,expérience aléatoire
+sample space,univers
+universe,univers
+outcome,résultat
+elementary event,événement élémentaire
+simple event,événement simple
+compound event,événement composé
+event,événement
+certain event,événement certain
+impossible event,événement impossible
+complementary event,événement contraire
+complement,complémentaire
+mutually exclusive,incompatibles
+incompatible events,événements incompatibles
+disjoint,disjoints
+set,ensemble
+subset,sous-ensemble
+element,élément
+empty set,ensemble vide
+union,réunion
+intersection,intersection
+difference,différence
+inclusion,inclusion
+power set,ensemble des parties
+cartesian product,produit cartésien
+partition,partition
+cardinality,cardinal
+De Morgan laws,lois de De Morgan
+inclusion-exclusion,inclusion-exclusion
+sigma-algebra,tribu
+sigma algebra,tribu
+measurable space,espace probabilisable
+probability space,espace probabilisé
+negligible event,événement négligeable
+axioms,axiomes
+equally likely,équiprobable
+equiprobability,équiprobabilité
+uniform probability,probabilité uniforme
+favourable cases,cas favorables
+possible cases,cas possibles
+counting,dénombrement
+combinatorics,analyse combinatoire
+multiplication principle,principe de multiplication
+addition principle,principe additif
+factorial,factorielle
+Stirling formula,formule de Stirling
+arrangement,arrangement
+permutation,permutation
+combination,combinaison
+with repetition,avec répétition
+without repetition,sans répétition
+with replacement,avec remise
+without replacement,sans remise
+ordered,ordonné
+unordered,non ordonné
+multinomial,multinomial
+anagram,anagramme
+binomial coefficient,coefficient binomial
+Pascal triangle,triangle de Pascal
+committee,comité
+draw,tirage
+urn,urne
+ball,boule
+die,dé
+dice,dés
+coin,pièce de monnaie
+heads,pile
+tails,face
+card,carte
+deck of cards,jeu de cartes
+independence,indépendance
+independent,indépendants
+mutually independent,totalement indépendants
+pairwise independent,deux à deux indépendants
+conditional probability,probabilité conditionnelle
+given,sachant
+law of total probability,formule des probabilités totales
+total probability,probabilités totales
+Bayes theorem,théorème de Bayes
+Bayes formula,formule de Bayes
+prior probability,probabilité a priori
+posterior probability,probabilité a posteriori
+probability tree,arbre de probabilités
+random variable,variable aléatoire
+discrete random variable,variable aléatoire discrète
+continuous random variable,variable aléatoire continue
+realisation,réalisation
+support,support
+probability distribution,loi de probabilité
+distribution,loi
+probability mass function,loi de probabilité
+pmf,loi de probabilité
+cumulative distribution function,fonction de répartition
+cdf,fonction de répartition
+distribution function,fonction de répartition
+step function,fonction en escalier
+probability density function,densité de probabilité
+density,densité
+pdf,densité de probabilité
+expectation,espérance
+expected value,espérance mathématique
+mean,moyenne
+average,moyenne
+variance,variance
+standard deviation,écart-type
+moment,moment
+central moment,moment centré
+centered,centrée
+standardized,centrée réduite
+reduced,réduite
+linearity,linéarité
+gain,gain
+bet,mise
+game,jeu
+function of a random variable,fonction d'une variable aléatoire
+joint distribution,loi conjointe
+joint law,loi conjointe
+marginal distribution,loi marginale
+marginal,marginale
+conditional distribution,loi conditionnelle
+sum of random variables,loi de la somme
+product of random variables,loi du produit
+covariance,covariance
+correlation,corrélation
+correlation coefficient,coefficient de corrélation
+covariance matrix,matrice de variance-covariance
+random vector,vecteur aléatoire
+pair of random variables,couple de variables aléatoires
+Bernoulli distribution,loi de Bernoulli
+binomial distribution,loi binomiale
+geometric distribution,loi géométrique
+hypergeometric distribution,loi hypergéométrique
+Poisson distribution,loi de Poisson
+discrete uniform distribution,loi uniforme discrète
+uniform distribution,loi uniforme
+exponential distribution,loi exponentielle
+gamma distribution,loi Gamma
+gamma function,fonction Gamma
+normal distribution,loi normale
+Gaussian distribution,loi de Gauss
+standard normal,loi normale centrée réduite
+normal table,table de la loi normale
+standardization,centrage et réduction
+chi-square distribution,loi du khi-deux
+chi-squared,khi-deux
+Student distribution,loi de Student
+t distribution,loi de Student
+degrees of freedom,degrés de liberté
+parameter,paramètre
+success,succès
+failure,échec
+trial,épreuve
+at least,au moins
+at most,au plus
+exactly,exactement
+memoryless,sans mémoire
+memorylessness,absence de mémoire
+waiting time,temps d'attente
+lifetime,durée de vie
+approximation,approximation
+Poisson approximation,approximation par la loi de Poisson
+normal approximation,approximation par la loi normale
+continuity correction,correction de continuité
+convergence in probability,convergence en probabilité
+convergence in distribution,convergence en loi
+almost sure convergence,convergence presque sûre
+limit theorem,théorème limite
+central limit theorem,théorème central limite
+law of large numbers,loi des grands nombres
+Chebyshev inequality,inégalité de Bienaymé-Tchebychev
+Cauchy-Schwarz inequality,inégalité de Cauchy-Schwarz
+integral,intégrale
+quantile,quantile
+interval,intervalle
+defective,défectueux
+sample,échantillon
+population,population
+simulation,simulation
+frequency,fréquence

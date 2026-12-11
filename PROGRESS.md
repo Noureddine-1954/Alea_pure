@@ -14,7 +14,7 @@ M1.1: implement `alea corpus dedupe --render` (PyMuPDF, footer "k / N") and chec
 - [x] M1.6 Transcribe ch5
 - [x] M1.7 Transcribe ch6
 - [x] M1.8 Corpus lint test (277 unique ids, LaTeX parses, A(n,p) slide); formula-check list = HUMAN_TODO #2
-- [ ] M1.9 FR-EN glossary (~150 terms)
+- [x] M1.9 FR-EN glossary (~150 terms)
 - [ ] M2.1 engine: steps.py (FR/EN templates), counting.py
 - [ ] M2.2 engine: spaces.py, rules.py
 - [ ] M2.3 engine: discrete.py, joint.py
