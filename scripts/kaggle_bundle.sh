@@ -8,7 +8,7 @@ git diff --quiet && git diff --cached --quiet || { echo "commit your changes fir
 git rev-parse HEAD > "$OUT/COMMIT"
 git archive --format=tar HEAD > "$OUT/alea.tar"
 tar -rf "$OUT/alea.tar" -C "$OUT" COMMIT
-gzip -f "$OUT/alea.tar" && mv "$OUT/alea.tar.gz" "$OUT/alea.tar.gz"
+gzip -f "$OUT/alea.tar"
 cat > "$OUT/dataset-metadata.json" <<JSON
 {"title": "alea-bundle", "id": "YOUR_KAGGLE_USERNAME/alea-bundle", "licenses": [{"name": "other"}]}
 JSON
