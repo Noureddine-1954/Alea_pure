@@ -57,4 +57,9 @@
 - {ids: ch6-s53..s55, concepts: [khi_deux], tools: [law_prob_continuous, law_moments_continuous]}
 - {ids: ch6-s56..s58, concepts: [student], tools: [law_prob_continuous, law_moments_continuous]}
 - {ids: ch6-s59..s66, concepts: [convergence], tools: [simulate]}
-- {ids: ch6-s67..s71, concepts: [approximation_normale, convergence, poisson, binomiale], tools: [normal_approx, poisson_approx_binomial]}
+- {ids: ch6-s61..s61, concepts: [fonction_repartition], tools: []}
+- {ids: ch6-s67..s67, concepts: [convergence], tools: []}
+- {ids: ch6-s68..s68, concepts: [approximation_poisson, poisson, binomiale], tools: [poisson_approx_binomial]}
+- {ids: ch6-s69..s69, concepts: [approximation_normale, poisson, normale], tools: [normal_approx]}
+- {ids: ch6-s70..s70, concepts: [approximation_normale, student, normale], tools: []}
+- {ids: ch6-s71..s71, concepts: [approximation_normale, khi_deux, normale], tools: []}

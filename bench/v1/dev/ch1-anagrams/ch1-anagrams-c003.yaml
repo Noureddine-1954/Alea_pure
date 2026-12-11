@@ -2,7 +2,7 @@ id: ch1-anagrams-c003
 family: ch1-anagrams
 chapter: 1
 lang: fr
-statement: Combien de mots différents peut-on écrire en permutant les lettres du mot « MAMMOUTH » ?
+statement: Combien de suites de lettres différentes, avec ou sans signification, peut-on former en permutant les lettres de « MAMMOUTH » ?
 expected_status: answered
 answer:
   type: integer

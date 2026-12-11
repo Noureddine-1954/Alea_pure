@@ -14,6 +14,7 @@ from alea import ROOT
 from alea.agent.config import model_config, setting_config
 from alea.agent.loop import make_adapter, solve
 from alea.agent.trace import commit, model_sha256
+from alea.bench.side import load_side
 from alea.bench.split import load_split
 
 RUNS = ROOT / "runs"
@@ -30,6 +31,13 @@ def select(split: str, subset: str | None) -> list[dict]:
             raise ValueError(f"subset {subset}: unknown ids {missing[:5]}")
         probs = [by[i] for i in ids]
     return probs
+
+
+def problem_index(split: str) -> dict[str, dict]:
+    problems = load_split(split)
+    if split == "dev":
+        problems.extend(load_side())
+    return {p["id"]: p for p in problems}
 
 
 def shard_of(items: list[dict], shard: str | None) -> list[dict]:

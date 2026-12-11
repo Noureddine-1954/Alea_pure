@@ -12,12 +12,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from alea import ROOT  # noqa: E402
-from alea.bench.side import load_side  # noqa: E402
-from alea.bench.split import load_split  # noqa: E402
 from alea.eval import metrics as M  # noqa: E402
 from alea.eval import stats as ST  # noqa: E402
 from alea.eval.grade import grade  # noqa: E402
-from alea.eval.runner import RUNS  # noqa: E402
+from alea.eval.runner import RUNS, problem_index  # noqa: E402
 
 REPORTS = ROOT / "reports"
 
@@ -32,8 +30,12 @@ def load_rows(run_id: str) -> tuple[list[dict], list[dict]]:
         for line in f.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    probs = {p["id"]: p for p in load_split("dev") + load_side()}
-    rows = [grade(probs[r["problem_id"]], r) for r in recs if r["problem_id"] in probs]
+    problems = {split: problem_index(split) for split in {r.get("split", "dev") for r in recs}}
+    rows = []
+    for rec in recs:
+        problem = problems[rec.get("split", "dev")].get(rec["problem_id"])
+        if problem is not None:
+            rows.append(grade(problem, rec))
     return rows, recs
 
 

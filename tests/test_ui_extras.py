@@ -3,6 +3,7 @@
 import importlib.util
 
 import pymupdf
+import pytest
 
 from alea import ROOT
 from alea.agent.adapters.mock import MockAdapter, final_text, tool_call
@@ -11,7 +12,7 @@ from alea.agent.config import model_config
 from alea.eval.abstention import evaluate
 from alea.eval.taxonomy import classify
 from alea.export import to_pdf
-from alea.ui import Session, chat_messages, trace_markdown, visible_text
+from alea.ui import Session, available, chat_messages, trace_markdown, visible_text
 
 
 def _session(tmp_path, script, lang="fr"):
@@ -93,13 +94,67 @@ def test_search_course_offered_in_ui_only(tmp_path):
 def test_visible_text_strips_final_block():
     assert visible_text("Réponse.\n```json\n" + '{"alea_final": {}}' + "\n```") == "Réponse."
     assert visible_text("pas de bloc") == "pas de bloc"
+    gpt_oss = 'Réponse.\n\n```json\n{\n  "alea_final": {"status": "answered"}\n}\n```'
+    assert visible_text(gpt_oss) == "Réponse."
 
 
-def test_gradio_app_builds():
-    spec = importlib.util.spec_from_file_location("chat_app", ROOT / "apps/chat/app.py")
+def _server():
+    spec = importlib.util.spec_from_file_location("chat_server", ROOT / "apps/chat/server.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    assert mod.build() is not None and "qwen35-4b" in mod.MODELS
+    return mod
+
+
+def test_web_server_options_ask_and_errors(tmp_path, monkeypatch):
+    import json
+    import threading
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    srv = _server()
+    monkeypatch.setitem(srv.CHOICES, "mock", ("Test", "Test"))
+    monkeypatch.setattr(srv, "TRACE", tmp_path / "t.jsonl")
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), srv.Handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{httpd.server_port}"
+
+    def post(path, body):
+        req = urllib.request.Request(base + path, json.dumps(body).encode(), method="POST")
+        return json.load(urllib.request.urlopen(req))
+
+    try:
+        assert b"<title>ALEA</title>" in urllib.request.urlopen(base + "/").read()
+        opts = json.load(urllib.request.urlopen(base + "/api/options"))
+        assert "mock" in [m["id"] for m in opts["models"]] and opts["settings"][0]["id"] == "s4"
+        r = post(
+            "/api/ask", {"sid": "t", "message": "q", "model": "mock", "setting": "s1", "lang": "fr"}
+        )
+        assert "mock model" in r["html"] and r["turn"] == 0 and r["tools"] == []
+        bad = {"sid": "t", "message": "q", "model": "nope", "setting": "s1", "lang": "fr"}
+        with pytest.raises(urllib.error.HTTPError) as e:
+            post("/api/ask", bad)
+        assert e.value.code == 400
+        with pytest.raises(urllib.error.HTTPError) as e:
+            urllib.request.urlopen(base + "/figures/..%2f..%2f.env")
+        assert e.value.code == 404
+    finally:
+        httpd.shutdown()
+
+
+def test_web_render_math_and_markdown():
+    html = _server().render("**Var** : $\\frac{8}{9}$\n$$V(G) = 1 - \\frac{1}{9}$$")
+    assert '<strong>Var</strong> : <span class="math">8/9</span>' in html
+    assert '<div class="math">V(G) = 1 - 1/9</div>' in html  # paper example: Var(G) = 8/9
+
+
+def test_available_needs_key_or_model_file(monkeypatch, tmp_path):
+    monkeypatch.setenv("GROQ_API_KEY", "")
+    assert not available("groq-qwen3.8-27b")
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    assert available("groq-qwen3.8-27b") and available("online-local")
+    monkeypatch.setenv("LLAMA_DIR", str(tmp_path))  # no llama-server binary there
+    assert not available("qwen35-4b-chat") and available("mock")
 
 
 def test_router():
@@ -188,3 +243,111 @@ def test_taxonomy_and_abstention():
     ]
     ev = evaluate(rows)
     assert ev["n"] == 40 and 0 <= ev["brier_heldout"] <= 1 and ev["threshold_p"] == 0.7
+
+
+class _Boom:
+    def chat(self, messages, tools):
+        raise RuntimeError("429 rate limit")
+
+
+def _fallback(primary, started, slept=None):
+    from alea.agent.adapters.fallback import FallbackAdapter
+
+    local = MockAdapter({}, [{"content": "local"}] * 3)
+    cfgs = {"on": {"name": "on"}, "loc": {"name": "loc", "base_url": "http://127.0.0.1:8080/v1"}}
+
+    def make(c):
+        if c["name"] == "loc":
+            return local
+        if primary is None:
+            raise RuntimeError("GROQ_API_KEY is not set")
+        return primary
+
+    return FallbackAdapter(
+        {"primary": "on", "backup": "loc"},
+        make=make,
+        load=cfgs.get,
+        start=started.append,
+        sleep=(slept if slept is not None else []).append,
+    )
+
+
+def test_fallback_prefers_online_and_never_starts_local():
+    started = []
+    a = _fallback(MockAdapter({}, [{"content": "online"}]), started)
+    assert a.chat([{"role": "user", "content": "q"}], None)["message"]["content"] == "online"
+    assert a.last_used == "on" and started == []
+
+
+def test_fallback_goes_local_on_error_and_stays_during_cooldown():
+    started, boom = [], _Boom()
+    a = _fallback(boom, started)
+    assert a.chat([{"role": "user", "content": "q"}], None)["message"]["content"] == "local"
+    assert a.last_used == "loc" and "429" in a.last_error
+    boom.chat = None  # within the cooldown the primary must not be called again
+    a.chat([{"role": "user", "content": "q2"}], None)
+    assert [c["name"] for c in started] == ["loc"]  # server started once, on first need
+
+
+def test_fallback_without_key_is_local_only():
+    a = _fallback(None, [])
+    assert a.primary is None and "GROQ_API_KEY" in a.last_error
+    assert a.chat([{"role": "user", "content": "q"}], None)["message"]["content"] == "local"
+
+
+def test_online_local_config_builds_lazily():
+    from alea.agent.adapters.fallback import FallbackAdapter
+    from alea.agent.loop import make_adapter
+
+    a = make_adapter(model_config("online-local"))
+    assert isinstance(a, FallbackAdapter) and a._backup is None  # no local server touched yet
+
+
+def test_fallback_waits_out_a_short_rate_limit():
+    class Limited:  # Groq per-minute limit: 429 with retry-after 6 s, then fine
+        def __init__(self):
+            self.calls = 0
+
+        def chat(self, messages, tools):
+            self.calls += 1
+            if self.calls == 1:
+                e = RuntimeError("429")
+                e.response = type("R", (), {"headers": {"retry-after": "6"}})()
+                raise e
+            return {"message": {"role": "assistant", "content": "online"}}
+
+    started, slept = [], []
+    a = _fallback(Limited(), started, slept)
+    assert a.chat([{"role": "user", "content": "q"}], None)["message"]["content"] == "online"
+    assert slept == [6.0] and started == [] and a.last_used == "on"
+
+
+def test_streaming_text_never_shows_the_final_block():
+    from alea.ui import streaming_text
+
+    assert streaming_text("Réponse : 8/9.\n```") == "Réponse : 8/9."
+    assert streaming_text('Réponse : 8/9.\n```json\n{\n  "alea_') == "Réponse : 8/9."
+    assert streaming_text("Réponse.\n{") == "Réponse."
+    assert streaming_text("Soit $P(\\{5,6\\})$ = 1/3") == "Soit $P(\\{5,6\\})$ = 1/3"
+
+
+def test_fallback_does_not_switch_after_text_was_streamed():
+    from alea.agent.adapters.fallback import FallbackAdapter
+
+    class HalfThenBoom:
+        def chat(self, messages, tools, on_text=None):
+            on_text("Début de réponse")
+            raise RuntimeError("connection reset")
+
+    local = MockAdapter({}, [{"content": "local"}])
+    cfgs = {"on": {"name": "on"}, "loc": {"name": "loc"}}
+    a = FallbackAdapter(
+        {"primary": "on", "backup": "loc"},
+        make=lambda c: HalfThenBoom() if c["name"] == "on" else local,
+        load=cfgs.get,
+        start=lambda c: None,
+    )
+    seen = []
+    with pytest.raises(RuntimeError):
+        a.chat([{"role": "user", "content": "q"}], None, on_text=seen.append)
+    assert seen == ["Début de réponse"]  # no second, different answer glued after it

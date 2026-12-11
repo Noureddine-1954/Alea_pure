@@ -1,0 +1,17 @@
+# Tiny local model for fast, low-stakes chat: llama-server on :8081 (so it coexists with the 4B on :8080).
+name: qwen3-0.6b
+adapter: openai_compat
+base_url: http://127.0.0.1:8081/v1
+model: qwen3-0.6b
+gguf: ${ALEA_MODELS_DIR}/Qwen3-0.6B-Q4_K_M.gguf
+temperature: 0
+seed: 0
+max_tokens: 2048
+timeout_s: 600
+compact_tools: true
+est_s_per_problem: 8
+# Qwen3 is a thinking model; a 0.6B over-thinks and may never reach alea_final. Answer directly.
+extra_body:
+  chat_template_kwargs:
+    enable_thinking: false
+serve_env: {CTX: 8192, NGL: 0}  # CPU, so it never fights the 4B for the 4 GB GPU

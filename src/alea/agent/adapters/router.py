@@ -32,10 +32,11 @@ class RouterAdapter:
         self.small, self.big = make(cfg["chat_model"]), make(cfg["solve_model"])
         self.last_route: str | None = None
 
-    def chat(self, messages: list[dict], tools: list[dict] | None) -> dict[str, Any]:
+    def chat(self, messages: list[dict], tools: list[dict] | None, on_text=None) -> dict[str, Any]:
         if (
             messages[-1]["role"] == "user" or self.last_route is None
         ):  # new question; tool turns keep the route
             user = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
             self.last_route = route(user)
-        return (self.small if self.last_route == "chat" else self.big).chat(messages, tools)
+        kw = {"on_text": on_text} if on_text else {}
+        return (self.small if self.last_route == "chat" else self.big).chat(messages, tools, **kw)

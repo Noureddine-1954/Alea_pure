@@ -14,6 +14,7 @@ The transcription in `corpus/clean/` stays faithful to the slides; these points 
 - ch5-s34: $C_{50}^6 C_{950}^4 / C_{1000}^{10} \approx 2.03\times10^{-6}$, not $2.3\times10^{-3}$.
 - ch5-s35: Poisson row reads $e^{\lambda}\lambda^k/k!$ (should be $e^{-\lambda}$); hypergeometric support reads $\min(\ ,M)$ (should be $\min(n,M)$); the uniform row gives mean/variance for $\{1,\dots,n\}$ only.
 - ch6-s23: the slide stops at $\frac16-\frac19$; the value is $\frac1{18}$.
+- ch6-s26: the covariance matrix has nonnegative eigenvalues. An eigenvalue can be zero, for example when $Y=X$.
 - ch6-s38: "Le paramètre α" should read λ.
 - ch6-s39 and ch6-s53: $\Gamma(a)$ is written $\int_0^\infty x^{a-1}e^{-\lambda x}dx$; the Gamma function is $\int_0^\infty x^{a-1}e^{-x}dx$.
 - ch6-s48: "$\mathcal N(6,2)$" is standardised with $\sigma = 2$, i.e. read as $\mathcal N(m,\sigma)$, while the course notation is $\mathcal N(m,\sigma^2)$.

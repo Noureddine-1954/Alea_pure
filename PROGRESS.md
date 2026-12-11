@@ -59,6 +59,10 @@ Human: HUMAN_TODO #7 (finish smoke), then #9 (Kaggle dev runs).
 ## Waiting for humans
 (see HUMAN_TODO.md)
 ## Measured facts
+- 2026-12-11: reviewed the retrieval query labels and course chunk metadata. Replaced two queries about topics absent from the supplied slides with queries about convergence in probability and in distribution. On the revised 30-query set, both rankers retrieve the expected concepts for 29 queries at k=5 (97%).
+- 2026-12-11: prepared 105 generated test problems and verified 165 private test problems in total, including 60 hand-authored problems. The private split passed lint. The generated hash manifest was committed in `0d14d6b`.
+- 2026-12-11: corrected ambiguous dev wording on independent coin tosses, the Poisson approximation, and counting letter sequences. The Kaggle notebooks already submitted use commit `8def157`. Evaluate the revised dev wording and metadata together on a single updated bundle before freezing.
+- 2026-12-11: tool selection (DECISIONS): S3/S4 tool schemas 6198 → mean 2359 tokens on 237 dev problems, 0 missing required groups. groq-qwen3.8-27b S4 now fits Groq's free tier (6.7k prompt tokens for a 1-tool answer, 3.8 s).
 - 2026-12-11: 406 tests, engine coverage 97%. Full tool schema = 33.6 KB JSON (~8k tokens): too big for the 4B at ctx 8192, see M5.
 - 2026-12-11: index build 0.07 s; recall@5 concepts standard 90%, balanced 90% (30 agent-labeled queries).
 - 2026-12-11: llama.cpp b13171 Vulkan + Qwen3.5-4B-Q4_K_M (sha256 00fe7986…a4) on the iMac, ctx 16384: prompt 180 tok/s, generation 25.5 tok/s. S4 prompt = 9518 tokens.

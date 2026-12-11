@@ -12,8 +12,6 @@ export MODEL_4B_REPO ?= unsloth/Qwen3.5-4B-GGUF
 export MODEL_4B_FILE ?= Qwen3.5-4B-Q4_K_M.gguf
 export PORT ?= 8080
 ENV_SRC ?= $(HOME)/env
-MODEL ?= qwen35-4b
-SETTING ?= s4
 UV := uv run
 
 .PHONY: setup install run web cli lint format check clean fclean
@@ -29,11 +27,11 @@ install: setup
 
 run: web
 
-web: ## Chat in the browser (http://127.0.0.1:7860); starts the model server if needed
-	bash scripts/with_server.sh $(UV) python apps/chat/app.py
+web: ## Chat in the browser (http://127.0.0.1:7860); a local model server starts only when a local model is used
+	$(UV) python apps/chat/server.py
 
-cli: ## Chat in the terminal: make cli [MODEL=..] [SETTING=s1..s4]
-	bash scripts/with_server.sh $(UV) alea chat --model $(MODEL) --setting $(SETTING)
+cli: ## Chat in the terminal, full screen (ARGS="--plain" for line mode, "--theme light" for light terminals)
+	@$(UV) alea chat $(ARGS)
 
 lint: ## Ruff lint + format check
 	$(UV) ruff check .

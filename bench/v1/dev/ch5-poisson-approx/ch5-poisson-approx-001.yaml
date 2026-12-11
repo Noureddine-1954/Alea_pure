@@ -2,7 +2,7 @@ id: ch5-poisson-approx-001
 family: ch5-poisson-approx
 chapter: 5
 lang: fr
-statement: Dans un grand lot, une proportion 1/100 des articles est défectueuse. On prélève 200 articles. En utilisant l'approximation de la loi binomiale par une loi de Poisson, calculer la probabilité d'obtenir exactement 4 article(s) défectueux.
+statement: On prélève 200 articles. Chaque article est défectueux avec une probabilité de 1/100, indépendamment des autres. En utilisant l'approximation de la loi binomiale par une loi de Poisson, calculer la probabilité d'obtenir exactement 4 article(s) défectueux.
 expected_status: answered
 answer:
   type: expression

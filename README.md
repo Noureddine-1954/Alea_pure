@@ -23,8 +23,8 @@ already up, and stop it on exit. Never run the model and `make check` at the sam
 
 ```bash
 uv run alea solve "On lance deux dés équilibrés. Probabilité que la somme vaille 7 ?" --setting s4
-make run                            # (= make web) Gradio UI on http://127.0.0.1:7860 (chat, figures, trace panel)
-make cli                            # terminal chat; MODEL=.. SETTING=s1..s4
+make run                            # (= make web) web chat on http://127.0.0.1:7860 (apps/chat: one HTML page + stdlib server)
+make cli                            # terminal chat, full screen (ARGS="--plain": line mode with menus)
 uv run alea tools list              # the 55 tools; `alea tools call arrangements '{"n": 6, "p": 3}'`
 uv run alea corpus search "loi binomiale au moins"
 ```
@@ -43,7 +43,7 @@ simulation), `uv run alea bench split` (test only to `$ALEA_TEST_DIR`), `uv run 
 (slide images), `uv run alea eval run|merge|report ...`, `bash scripts/kaggle_bundle.sh`.
 | `smoke` | 20 dev problems × S1–S4 on the local 4B, then a report |
 | `eval`, `merge`, `report` | one run (`MODEL= SETTING= SPLIT= SHARD=k/n RUN=`), merge shards, write `reports/<run>/report.md` |
-| `chat` | Gradio app |
+| `chat` | web chat: `index.html` + `server.py` (standard library) |
 | `kaggle-bundle` | pack the committed repo for the Kaggle notebook |
 
 ## The four settings

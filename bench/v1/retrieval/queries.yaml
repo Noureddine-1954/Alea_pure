@@ -20,8 +20,8 @@
 - {q: "loi exponentielle sans mémoire", concepts: [exponentielle]}
 - {q: "covariance de deux variables", concepts: [covariance]}
 - {q: "loi conjointe et lois marginales", concepts: [loi_conjointe, loi_marginale]}
-- {q: "inégalité de Bienaymé-Tchebychev", concepts: [convergence]}
-- {q: "théorème central limite", concepts: [convergence]}
+- {q: "définition de la convergence en probabilité", concepts: [convergence]}
+- {q: "convergence en loi aux points de continuité", concepts: [convergence, fonction_repartition]}
 - {q: "probability of at least 2 successes in a binomial distribution", concepts: [binomiale]}
 - {q: "expected value of a discrete random variable", concepts: [esperance]}
 - {q: "Bayes formula for a medical test", concepts: [bayes]}

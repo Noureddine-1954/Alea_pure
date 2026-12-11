@@ -1,0 +1,7 @@
+# Default chat (`make cli` option 1): Qwen 27B on Groq; on a rate limit, an oversize request or
+# no network, the same conversation continues on the local 4B (llama-server started on first need).
+# Chat only: a run that mixes two models is not a single-model result.
+name: online-local
+adapter: fallback
+primary: groq-qwen3.8-27b
+backup: qwen35-4b-chat

@@ -1,5 +1,7 @@
 """Command line: alea chat | solve | eval | bench | corpus | tools."""
 
+import sys
+
 import typer
 
 app = typer.Typer(help="ALEA probability tutor.", no_args_is_help=True)
@@ -167,12 +169,10 @@ def eval_judge(run_id: str, judge_model: str = "gpt-oss-20b", limit: int = typer
 
     from alea.agent.config import model_config
     from alea.agent.loop import make_adapter
-    from alea.bench.side import load_side
-    from alea.bench.split import load_split
     from alea.eval import judge as JG
-    from alea.eval.runner import RUNS
+    from alea.eval.runner import RUNS, problem_index
 
-    probs = {p["id"]: p for p in load_split("dev") + load_side()}
+    problems: dict[str, dict[str, dict]] = {}
     adapter = make_adapter(model_config(judge_model))
     out = RUNS / run_id / f"judge-{judge_model}.jsonl"
     done = {json.loads(x)["key"] for x in out.read_text().splitlines()} if out.exists() else set()
@@ -182,8 +182,13 @@ def eval_judge(run_id: str, judge_model: str = "gpt-oss-20b", limit: int = typer
             for line in path.read_text(encoding="utf-8").splitlines():
                 rec = json.loads(line)
                 key = f"{rec['model']}/{rec['setting']}/{rec['problem_id']}"
-                p = probs.get(rec["problem_id"])
-                if key in done or p is None or (limit and n >= limit):
+                if key in done or (limit and n >= limit):
+                    continue
+                split = rec.get("split", "dev")
+                if split not in problems:
+                    problems[split] = problem_index(split)
+                p = problems[split].get(rec["problem_id"])
+                if p is None:
                     continue
                 JG.check_pair(judge_model, rec["model"])
                 kind = (
@@ -285,6 +290,25 @@ def tools_call(
     )
 
 
+def _chat_body(rec: dict, visible_text) -> str:
+    """Prose answer with the alea_final block stripped; fall back to the parsed result."""
+    body = visible_text(rec["answer_text"])
+    if body:
+        return body
+    final = rec.get("final") or {}
+    if final.get("status") == "answered":
+        val = str(final["answer"]["value"])
+        if val.endswith("/1") and val[:-2].lstrip("-").isdigit():  # 2/1 -> 2
+            val = val[:-2]
+        extra = ", ".join(final.get("assumptions") or [])
+        return f"**{val}**" + (f"  _(assumes {extra})_" if extra else "")
+    if final.get("status") == "clarify":
+        return final.get("clarify_question") or "Could you clarify?"
+    if final.get("status") == "abstain":
+        return "I only help with probability problems — what would you like to work on?"
+    return rec.get("error") or "(no answer)"
+
+
 def _show(rec: dict, verbose: bool) -> None:
     if verbose:
         for c in rec["tool_calls"]:
@@ -329,46 +353,131 @@ def solve(
     )
 
 
+CHAT_HELP = """  /model   change model     /mode    change mode       /lang    change language
+  /new     new conversation /open    open the last figure
+  /theme   dark ↔ light     /help    this list         /quit    leave (or Ctrl-D)
+  paste several lines at once, or end a line with \\ to continue it"""
+
+
 @app.command()
 def chat(
-    model: str = "qwen35-4b",
-    setting: str = "s4",
-    lang: str = "fr",
+    model: str = typer.Option(None, help="model config; asked in a menu when omitted"),
+    setting: str = typer.Option(None, help="s1..s4; asked when omitted"),
+    lang: str = typer.Option(None, help="fr or en; asked when omitted"),
+    theme: str = typer.Option("dark", help="dark (orange) or light (blue)"),
+    plain: bool = typer.Option(False, help="line mode instead of the full-screen app"),
     trace: str = "runs/chat/traces.jsonl",
 ):
-    """Interactive chat in the terminal (empty line or Ctrl-D to quit)."""
+    """Chat in the terminal: full-screen app on a terminal, line mode with --plain or in pipes."""
+    import subprocess
     from pathlib import Path
 
-    from alea.agent.config import model_config
-    from alea.agent.loop import make_adapter
-    from alea.agent.loop import solve as run
-    from alea.tools import Context
+    from alea import tui
+    from alea.agent.adapters.fallback import exit_cleanly_on_signals
+    from alea.ui import CHOICES, SETTINGS, Session, available, visible_text
 
-    adapter = make_adapter(model_config(model))
-    ctx = Context(lang=lang, fig_dir=Path(trace).parent / "figures")
-    history: list[dict] = []
+    exit_cleanly_on_signals()
+    tui.set_theme(theme)
+    if tui._tty() and sys.stdin.isatty() and not plain:
+        from alea.tui_app import run as run_app
+
+        if not any(available(m) for m in CHOICES) and not model:
+            raise typer.Exit("no model is set up: add GROQ_API_KEY to .env or run `make setup`")
+        run_app(model, setting, lang, theme, trace)
+        return
+    typer.echo(tui.logo())
+    models = [(m, *CHOICES[m][1].rstrip(")").split(" (")) for m in CHOICES if available(m)]
+    if not models and not model:
+        raise typer.Exit("no model is set up: add GROQ_API_KEY to .env or run `make setup`")
+    modes = [(k, *v[1].split(", ")) if ", " in v[1] else (k, v[1], "") for k, v in SETTINGS.items()]
+    langs = [("fr", "Français", ""), ("en", "English", "")]
+    model = model or tui.select("Model", models, models[0][0])
+    setting = setting or tui.select("Mode", modes, "s4")
+    lang = lang or tui.select("Language", langs, "fr")
+    tty = tui._tty()
+
+    def header() -> None:
+        if not tty:
+            return
+        typer.echo("\033[2J\033[H", nl=False)  # fresh screen: logo, then the conversation
+        typer.echo(tui.logo())
+        name = {m: f for m, f, _ in models}.get(model, model)
+        mode = SETTINGS.get(setting, ("", setting))[1].split(",")[0]
+        chosen = " · ".join([name, mode, dict((k, f) for k, f, _ in langs)[lang]])
+        typer.echo(f"  {tui.color('●', tui.ACCENT)} {chosen}")
+        typer.echo(tui.color("  ask a question · /help for commands · Ctrl-D to quit", tui.DIM))
+
+    sess = Session(model=model, setting=setting, lang=lang, trace_path=Path(trace))
+    tui.history(str(Path(trace).parent / ".history"))
+    header()
+    figures: list[str] = []
     while True:
         try:
-            q = input("> ").strip()
-        except EOFError:
+            typer.echo()
+            q = tui.read_question(tui.prompt_text("❯ ", tui.ACCENT + tui.BOLD))
+        except (EOFError, KeyboardInterrupt):
             break
         if not q:
+            if tty:
+                continue  # an empty line on a terminal is nothing; Ctrl-D or /quit leaves
             break
-        rec = run(
-            q,
-            model,
-            setting,
-            lang,
-            adapter=adapter,
-            trace_path=Path(trace),
-            history=history,
-            ctx=ctx,
+        if q.startswith("/"):
+            cmd = q.split()[0].lower()
+            if cmd in ("/quit", "/exit", "/q"):
+                break
+            if cmd in ("/model", "/mode", "/lang"):
+                if cmd == "/model":
+                    model = tui.select("Model", models, model)
+                elif cmd == "/mode":
+                    setting = tui.select("Mode", modes, setting)
+                else:
+                    lang = tui.select("Language", langs, lang)
+                old = sess  # same conversation, new settings
+                sess = Session(model=model, setting=setting, lang=lang, trace_path=Path(trace))
+                sess.history, sess.ctx = old.history, old.ctx
+            elif cmd == "/new":
+                sess = Session(model=model, setting=setting, lang=lang, trace_path=Path(trace))
+                figures.clear()
+                header()
+            elif cmd == "/theme":
+                theme = "light" if theme == "dark" else "dark"
+                tui.set_theme(theme)
+                header()
+            elif cmd == "/open" and figures:
+                subprocess.Popen(
+                    ["xdg-open", figures[-1]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                )
+            elif cmd == "/open":
+                typer.echo(tui.color("  no figure yet", tui.DIM))
+            else:
+                typer.echo(CHAT_HELP)
+            continue
+        if tty:
+            typer.echo()
+            live = tui.LiveAnswer()
+            try:
+                rec = sess.ask(q, on_event=live.event)
+            except KeyboardInterrupt:
+                live.live.stop()
+                typer.echo(tui.color("  interrupted", tui.DIM))
+                continue
+            live.close(_chat_body(rec, visible_text))
+        else:
+            rec = sess.ask(q)
+            typer.echo(_chat_body(rec, visible_text))
+        for f in rec.get("figures", []):
+            figures.append(str(Path(f["png"]).resolve()))
+            link = f"\033]8;;file://{figures[-1]}\033\\{f['caption'] or 'figure'}\033]8;;\033\\"
+            typer.echo(
+                f"  {tui.color('▣', tui.ACCENT)} {link if tty else figures[-1]}  "
+                + tui.color("/open to view", tui.DIM)
+            )
+        via = getattr(sess.adapter, "last_used", None) or model
+        n = len(rec["tool_calls"])
+        meta = f"{rec['seconds']:.0f} s · {via}" + (f" · {n} tool" + "s" * (n != 1) if n else "")
+        typer.echo(
+            tui.color(f"\n  {meta}" + (f" · {rec['error']}" if rec["error"] else ""), tui.DIM)
         )
-        _show(rec, True)
-        history += [
-            {"role": "user", "content": q},
-            {"role": "assistant", "content": rec["answer_text"]},
-        ]
 
 
 if __name__ == "__main__":

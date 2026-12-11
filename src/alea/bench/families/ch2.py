@@ -21,7 +21,7 @@ fam(
     chapter=2,
     gen=lambda r: (lambda n: {"n": n, "k": r.randint(1, n - 1)})(r.randint(3, 8)),
     fr=lambda p: (
-        f"On lance {p['n']} fois une pièce de monnaie équilibrée. Quelle est la probabilité d'obtenir exactement {p['k']} fois pile ?"
+        f"On lance {p['n']} fois une pièce de monnaie équilibrée, de façon indépendante. Quelle est la probabilité d'obtenir exactement {p['k']} fois pile ?"
     ),
     model=lambda p: f"C_{p['n']}^{p['k']} / 2^{p['n']}",
     assumptions=["pièce équilibrée", "lancers indépendants"],

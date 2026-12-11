@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 
@@ -31,7 +32,7 @@ class MockAdapter:
         self.script = list(script or [])
         self.seen: list[list[dict]] = []
 
-    def chat(self, messages: list[dict], tools: list[dict] | None) -> dict[str, Any]:
+    def chat(self, messages: list[dict], tools: list[dict] | None, on_text=None) -> dict[str, Any]:
         self.seen.append([dict(m) for m in messages])
         if self.script:
             msg = self.script.pop(0)
@@ -42,6 +43,9 @@ class MockAdapter:
             "content": msg.get("content", ""),
             **({"tool_calls": msg["tool_calls"]} if msg.get("tool_calls") else {}),
         }
+        if on_text and msg["content"]:  # "streams" word by word, like a real model
+            for piece in re.findall(r"\S+\s*|\s+", msg["content"]):
+                on_text(piece)
         n = sum(len(str(m.get("content", ""))) for m in messages) // 4
         return {
             "message": msg,

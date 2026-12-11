@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import json
+import re
 import time
+import unicodedata
 from pathlib import Path
 from typing import Any
 
 from alea.agent import config as CFG
 from alea.agent.final import parse_final
 from alea.agent.trace import commit, model_sha256, write_jsonl
-from alea.tools import Context, call, openai_tools
+from alea.tools import TOOLS, Context, call, openai_tools
 
 MAX_CHUNK_CHARS = 900  # per inserted course chunk; same in S2 and S4
 FORMAT_REMINDER = {
@@ -28,6 +30,10 @@ def make_adapter(cfg: dict[str, Any]):
         from alea.agent.adapters.router import RouterAdapter
 
         return RouterAdapter(cfg)
+    if cfg["adapter"] == "fallback":
+        from alea.agent.adapters.fallback import FallbackAdapter
+
+        return FallbackAdapter(cfg)
     if cfg["adapter"] == "openai_compat":
         from alea.agent.adapters.openai_compat import OpenAICompat
 
@@ -48,8 +54,38 @@ def _compact(schema: Any, top: bool = True) -> Any:
     return schema
 
 
-def tool_defs(compact: bool, ui_tools: bool = False) -> list[dict]:
+# Tool groups always sent, then extra groups when the question matches their keywords
+# (accents stripped, lowercase). All 55 tools cost ~6.2k prompt tokens; a typical subset ~2k.
+BASE_GROUPS = ("counting", "spaces", "rules", "course")
+GROUP_KEYWORDS = {
+    "discrete": r"variable|loi de|law of|esperance|expect|variance|ecart|deviation|moment"
+    r"|\be\(|\bv\(|repartition|distribution|pmf|cdf|gain|somme de|sum of"
+    r"|\bx ?\+ ?y|vaut|takes? the values?",
+    "joint": r"couple|conjoint|joint|marginal|covariance|correlation|\(x, ?y\)",
+    "laws_discrete": r"binomi|poisson|geometri|hypergeom|bernoulli|uniforme?|\bb\("
+    # repeated independent trials are binomial/geometric even when the law is not named
+    r"|independ|exactement|exactly|au moins|at least|succes|remet|replace|repet|repeat"
+    r"|\d+ fois|\d+ times|jusqu.a|until",
+    "continuous": r"densite|density|integr|continu|quantile|median|f\(x\)",
+    "laws_continuous": r"normal|gauss|exponenti|uniforme?|\bn\(|phi|centree reduite|standard",
+    "limits": r"approx|chebyshev|tchebychev|bienayme|grands nombres|large numbers|central limit"
+    r"|limite centrale",
+    "simulation": r"simul|monte.?carlo|frequence empirique|empirical",
+    "visuals": r"trace|dessin|plot|draw|graph|diagram|arbre|tree|venn|courbe|curve|histogram"
+    r"|sachant|given that|successivement|successive"
+    r"|l.un apres l.autre|one after the other|sans remise|without replacement",  # conditional draws are shown as trees
+}
+
+
+def tool_groups(text: str) -> list[str]:
+    t = unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode()
+    return [*BASE_GROUPS, *(g for g, rx in GROUP_KEYWORDS.items() if re.search(rx, t))]
+
+
+def tool_defs(compact: bool, ui_tools: bool = False, groups: list[str] | None = None) -> list[dict]:
     defs = openai_tools(include_ui_only=ui_tools)
+    if groups is not None:
+        defs = [d for d in defs if TOOLS[d["function"]["name"]].group in groups]
     if compact:
         for d in defs:
             d["function"]["parameters"] = _compact(d["function"]["parameters"])
@@ -90,7 +126,10 @@ def solve(
     fig_dir: Path | None = None,
     history: list[dict] | None = None,
     ctx: Context | None = None,
+    on_event=None,
 ) -> dict[str, Any]:
+    """on_event(kind, data), for live displays: ("turn", n) before each model call,
+    ("text", delta) as the reply streams, ("tool", call) after each tool call."""
     mcfg = CFG.model_config(model) if isinstance(model, str) else model
     scfg = CFG.setting_config(setting) if isinstance(setting, str) else setting
     adapter = adapter or make_adapter(mcfg)
@@ -104,7 +143,11 @@ def solve(
     ui_tools = (
         bool(ctx.search) and scfg["tools"]
     )  # search_course only in the UI, never in the experiment
-    tools = tool_defs(mcfg.get("compact_tools", False), ui_tools) if scfg["tools"] else None
+    groups = None
+    if scfg["tools"] and scfg.get("select_tools"):  # chat follow-ups keep earlier turns' groups
+        asked = [m["content"] for m in history or [] if m.get("role") == "user"]
+        groups = tool_groups("\n".join([*asked, problem]))
+    tools = tool_defs(mcfg.get("compact_tools", False), ui_tools, groups) if scfg["tools"] else None
     calls: list[dict] = []
     turns: list[dict] = []
     fails: dict[str, int] = {}
@@ -112,9 +155,12 @@ def solve(
     status, reason, final, text = "error", None, None, ""
     cap, retries = scfg.get("max_tool_calls", 12), scfg.get("max_retries", 2)
 
-    for _ in range(cap + reminders + 2):
+    stream = {"on_text": lambda d: on_event("text", d)} if on_event else {}
+    for n_turn in range(cap + reminders + 2):
+        if on_event:
+            on_event("turn", n_turn)
         try:
-            r = adapter.chat(messages, tools)
+            r = adapter.chat(messages, tools, **stream)
         except Exception as e:  # network, server crash, context overflow: the attempt ends as error
             reason = f"model call failed: {type(e).__name__}: {str(e)[:300]}"
             break
@@ -148,6 +194,8 @@ def solve(
                         "content": json.dumps(res, ensure_ascii=False),
                     }
                 )
+                if on_event:
+                    on_event("tool", calls[-1])
                 fails[name] = fails.get(name, 0) + 1 if res["is_error"] else 0
                 if fails[name] > retries:
                     reason = f"{name} rejected {fails[name]} times in a row (retry cap {retries})"
@@ -179,6 +227,7 @@ def solve(
         "final": final,
         "answer_text": text,
         "retrieved": [c["id"] for c in chunks],
+        "tool_groups": groups,
         "tool_calls": calls,
         "figures": [
             c["result"]["figure"] for c in calls if not c["is_error"] and "figure" in c["result"]

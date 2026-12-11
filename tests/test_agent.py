@@ -7,7 +7,7 @@ import pytest
 from alea.agent.adapters.mock import MockAdapter, final_text, tool_call
 from alea.agent.config import model_config, prompt, setting_config
 from alea.agent.final import parse_final
-from alea.agent.loop import build_messages, solve
+from alea.agent.loop import build_messages, solve, tool_defs, tool_groups
 
 DICE = "On lance un dé équilibré. On mise 1 : on gagne 1 si 5 ou 6, sinon on perd la mise. Variance du gain G ?"
 
@@ -97,6 +97,33 @@ def test_settings_switches():
     for name, (rag, tools) in expect.items():
         s = setting_config(name)
         assert (s["rag"], s["tools"], s["max_tool_calls"], s["max_retries"]) == (rag, tools, 12, 2)
+        assert s.get("select_tools", False) == tools
+
+
+def test_tool_groups_follow_keywords_accent_insensitive():
+    base = ["counting", "spaces", "rules", "course"]
+    assert tool_groups("Combien d'anagrammes de MAMMOUTH ?") == base
+    assert tool_groups(DICE) == [*base, "discrete"]  # paper example: Var(G) = 8/9
+    assert "laws_continuous" in tool_groups("X suit une loi NORMALE N(0, 1)")
+    assert "continuous" in tool_groups("f est une densité sur [0, 1]")
+    names = {d["function"]["name"] for d in tool_defs(True, False, tool_groups(DICE))}
+    assert {"make_rv", "variance", "factorial"} <= names and "make_density" not in names
+
+
+def test_select_tools_in_s3_s4_and_recorded(tmp_path):
+    done = [{"content": final_text(value="8/9")}]
+    assert run(done, "s4", tmp_path)["tool_groups"][-1] == "discrete"
+    assert run(list(done), "s1", tmp_path)["tool_groups"] is None
+    # chat follow-up keeps the groups of the earlier question
+    hist = [
+        {"role": "user", "content": "f est une densité"},
+        {"role": "assistant", "content": "ok"},
+    ]
+    cfg = model_config("mock")
+    rec = solve(
+        "et sa moyenne ?", cfg, "s3", "fr", adapter=MockAdapter(cfg, list(done)), history=hist
+    )
+    assert "continuous" in rec["tool_groups"]
 
 
 def test_rag_context_identical_in_s2_and_s4():
@@ -141,3 +168,53 @@ def test_parse_final_takes_last_block():
 def test_unknown_model_config():
     with pytest.raises(FileNotFoundError, match="no config nope.yaml"):
         model_config("nope")
+
+
+def test_solve_streams_events_in_order(tmp_path):
+    script = [
+        {"tool_calls": [tool_call("factorial", {"n": 3})]},
+        {"content": final_text(value="6")},
+    ]
+    events = []
+    rec = run(script, "s3", tmp_path, on_event=lambda k, d: events.append((k, d)))
+    kinds = [k for k, _ in events]
+    assert kinds[:3] == ["turn", "tool", "turn"] and set(kinds[3:]) == {"text"}
+    assert events[1][1]["result"]["exact"] == "6"  # ch1-s28 style: 3! = 6
+    assert "".join(d for k, d in events if k == "text") == rec["answer_text"]
+
+
+def test_openai_compat_stream_assembles_text_and_tool_calls():
+    from types import SimpleNamespace as NS
+
+    from alea.agent.adapters.openai_compat import OpenAICompat
+
+    def chunk(content=None, tool=None, finish=None, usage=None):
+        delta = NS(content=content, tool_calls=[tool] if tool else None)
+        return NS(choices=[NS(delta=delta, finish_reason=finish)] if not usage else [], usage=usage)
+
+    fn = lambda name, args: NS(name=name, arguments=args)  # noqa: E731
+    chunks = [
+        chunk("Cal"),
+        chunk("cul."),
+        chunk(tool=NS(index=0, id="c1", function=fn("arrangements", '{"n": 6, '))),
+        chunk(tool=NS(index=0, id=None, function=fn(None, '"p": 3}')), finish="tool_calls"),
+        chunk(usage=NS(prompt_tokens=11, completion_tokens=7)),
+    ]
+    seen = {}
+
+    def create(**kw):
+        seen.update(kw)
+        return iter(chunks)
+
+    client = NS(chat=NS(completions=NS(create=create)))
+    a = OpenAICompat({"base_url": "http://x", "model": "m"}, client=client)
+    deltas = []
+    r = a.chat([{"role": "user", "content": "q"}], [{"type": "function"}], on_text=deltas.append)
+    assert deltas == ["Cal", "cul."] and seen["stream"] is True
+    assert r["message"]["content"] == "Calcul."
+    call = r["message"]["tool_calls"][0]
+    assert call["id"] == "c1" and call["function"] == {
+        "name": "arrangements",
+        "arguments": '{"n": 6, "p": 3}',
+    }
+    assert r["usage"] == {"prompt": 11, "completion": 7} and r["finish_reason"] == "tool_calls"

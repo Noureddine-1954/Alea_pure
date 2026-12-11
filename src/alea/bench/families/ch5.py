@@ -75,7 +75,7 @@ fam(
         "k": r.randint(0, 4),
     },
     fr=lambda p: (
-        f"Dans un grand lot, une proportion {p['p']} des articles est défectueuse. On prélève {p['n']} articles. "
+        f"On prélève {p['n']} articles. Chaque article est défectueux avec une probabilité de {p['p']}, indépendamment des autres. "
         f"En utilisant l'approximation de la loi binomiale par une loi de Poisson, calculer la probabilité d'obtenir exactement {p['k']} article(s) défectueux."
     ),
     model=lambda p: "B(n, p) ≈ P(np)",

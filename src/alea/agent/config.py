@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from dotenv import load_dotenv
 
 from alea import ROOT
 
@@ -16,6 +17,7 @@ PROMPTS = Path(__file__).parent / "prompts"
 
 def _load(path: Path) -> dict[str, Any]:
     # model files: /goinfre/$USER/models on the iMac, /kaggle/working/models on Kaggle (set by kaggle/setup.sh)
+    load_dotenv(ROOT / ".env")  # API keys for remote configs; never overrides the shell
     os.environ.setdefault("ALEA_MODELS_DIR", f"/goinfre/{os.environ.get('USER', 'user')}/models")
     if not path.exists():
         known = ", ".join(sorted(p.stem for p in path.parent.glob("*.yaml")))
