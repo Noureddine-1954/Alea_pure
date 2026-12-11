@@ -1,0 +1,25 @@
+id: ch5-geometric-c051
+family: ch5-geometric
+chapter: 5
+lang: fr
+statement: On lance un dé équilibré jusqu'à obtenir un 6. Quelle est la probabilité qu'il faille plus de 4 lancers ?
+expected_status: answered
+answer:
+  type: rational
+  value: 625/1296
+tolerance: exact
+interpretation:
+  model: X ~ G(1/6) on {1, 2, ...}
+  assumptions:
+  - essais indépendants
+gold_chunks:
+- ch5-s25
+- ch5-s27
+required_tools:
+- law_prob
+difficulty: 1
+source: course-adapted
+params:
+  p: 1/6
+  k: 4
+  q: '>'

@@ -1,0 +1,21 @@
+id: ch1-anagrams-c003
+family: ch1-anagrams
+chapter: 1
+lang: fr
+statement: Combien de mots différents peut-on écrire en permutant les lettres du mot « MAMMOUTH » ?
+expected_status: answered
+answer:
+  type: integer
+  value: '6720'
+tolerance: exact
+interpretation:
+  model: permutations with repetition n!/(n1! n2! ...)
+  assumptions: []
+gold_chunks:
+- ch1-s48
+required_tools:
+- permutations
+difficulty: 1
+source: course-adapted
+params:
+  word: MAMMOUTH

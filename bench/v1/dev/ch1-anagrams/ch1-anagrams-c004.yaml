@@ -1,0 +1,22 @@
+id: ch1-anagrams-c004
+family: ch1-anagrams
+chapter: 1
+lang: fr
+statement: Combien de mots (ayant un sens ou non) obtient-on en permutant les lettres de « RADAR » ?
+expected_status: answered
+answer:
+  type: integer
+  value: '30'
+tolerance: exact
+interpretation:
+  model: permutations with repetition n!/(n1! n2! ...)
+  assumptions: []
+gold_chunks:
+- ch1-s48
+- ch1-s51
+required_tools:
+- permutations
+difficulty: 1
+source: course-adapted
+params:
+  word: RADAR

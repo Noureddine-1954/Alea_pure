@@ -1,0 +1,23 @@
+id: ch5-poisson-c046
+family: ch5-poisson
+chapter: 5
+lang: fr
+statement: Une machine tombe en panne en moyenne 2 fois par mois ; le nombre de pannes suit une loi de Poisson. Quelle est la probabilité qu'elle tombe en panne au plus 1 fois dans le mois ?
+expected_status: answered
+answer:
+  type: expression
+  value: 3*exp(-2)
+tolerance: exact
+interpretation:
+  model: X ~ P(2)
+  assumptions: []
+gold_chunks:
+- ch5-s21
+required_tools:
+- law_prob
+difficulty: 1
+source: course-adapted
+params:
+  lam: 2
+  k: 1
+  op: <=

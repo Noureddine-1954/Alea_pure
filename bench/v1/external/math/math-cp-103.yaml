@@ -1,0 +1,14 @@
+id: math-cp-103
+family: math-cp
+chapter: 1
+lang: en
+statement: How many ways are there to answer a $10$-question true/false test, where at least $3$ of the questions have been answered with a false?
+expected_status: answered
+answer:
+  type: integer
+  value: '968'
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

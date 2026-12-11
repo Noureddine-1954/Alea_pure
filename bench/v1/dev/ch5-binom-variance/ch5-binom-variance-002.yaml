@@ -1,0 +1,23 @@
+id: ch5-binom-variance-002
+family: ch5-binom-variance
+chapter: 5
+lang: fr
+statement: On lance 300 fois une expérience dont la probabilité de succès est 1/4, de manière indépendante. Soit $X$ le nombre de succès. Calculer la variance de $X$.
+expected_status: answered
+answer:
+  type: rational
+  value: 225/4
+tolerance: exact
+interpretation:
+  model: V(X) = np(1 - p)
+  assumptions: []
+gold_chunks:
+- ch5-s15
+- ch5-s35
+required_tools:
+- law_moments
+difficulty: 1
+source: generated
+params:
+  n: 300
+  p: 1/4

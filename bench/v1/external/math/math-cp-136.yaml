@@ -1,0 +1,14 @@
+id: math-cp-136
+family: math-cp
+chapter: 2
+lang: en
+statement: Two fair, six-sided dice are rolled.  What is the probability that the sum of the two numbers showing is between 3 and 11, inclusive?
+expected_status: answered
+answer:
+  type: rational
+  value: 17/18
+tolerance: exact
+source: MATH
+params:
+  level: Level 3
+  type: Counting & Probability

@@ -1,0 +1,25 @@
+id: ch5-geometric-005
+family: ch5-geometric
+chapter: 5
+lang: fr
+statement: On répète une épreuve dont la probabilité de succès est 1/5, de façon indépendante, jusqu'au premier succès. Quelle est la probabilité que le premier succès ait lieu exactement à l'essai numéro 4 ?
+expected_status: answered
+answer:
+  type: rational
+  value: 64/625
+tolerance: exact
+interpretation:
+  model: X ~ G(1/5) on {1, 2, ...}
+  assumptions:
+  - essais indépendants
+gold_chunks:
+- ch5-s25
+- ch5-s26
+required_tools:
+- law_prob
+difficulty: 1
+source: generated
+params:
+  p: 1/5
+  k: 4
+  q: '='

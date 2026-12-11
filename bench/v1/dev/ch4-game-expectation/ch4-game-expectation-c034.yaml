@@ -1,0 +1,28 @@
+id: ch4-game-expectation-c034
+family: ch4-game-expectation
+chapter: 4
+lang: fr
+statement: 'Un forain propose : vous misez 2 dirhams ; si le dé tombe sur 1, 2 ou 3, vous gagnez 2 dirhams en plus de votre mise, sinon vous la perdez. Quelle est l''espérance de votre gain ?'
+expected_status: answered
+answer:
+  type: rational
+  value: '0'
+tolerance: exact
+interpretation:
+  model: G ∈ {2, -2}, P(G = 2) = 3/6
+  assumptions:
+  - dé équilibré
+gold_chunks:
+- ch4-s16
+required_tools:
+- make_rv
+- expectation
+difficulty: 1
+source: course-adapted
+params:
+  S:
+  - 1
+  - 2
+  - 3
+  win: 2
+  bet: 2

@@ -1,0 +1,14 @@
+id: math-cp-027
+family: math-cp
+chapter: 1
+lang: en
+statement: Derek's phone number, $336$ - $7624,$ has the property that the three-digit prefix, $336,$ equals the product of the last four digits, $7 \times 6 \times 2 \times 4.$ How many seven-digit phone numbers beginning with $336$ have this property?
+expected_status: answered
+answer:
+  type: integer
+  value: '84'
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

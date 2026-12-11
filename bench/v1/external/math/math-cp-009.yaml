@@ -1,0 +1,14 @@
+id: math-cp-009
+family: math-cp
+chapter: 1
+lang: en
+statement: Suppose that $*(n) = \left\{ n-2, n+2, 2n, \frac{n}{2} \right\}$. For example, $*(6) = \{4, 8, 12, 3\}$. For how many distinct integers $n$ does $*(n)$ have exactly three distinct elements?
+expected_status: answered
+answer:
+  type: integer
+  value: '5'
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

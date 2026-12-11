@@ -1,0 +1,14 @@
+id: math-cp-054
+family: math-cp
+chapter: 1
+lang: en
+statement: Determine the number of ways to arrange the letters of the word PARABOLA.
+expected_status: answered
+answer:
+  type: integer
+  value: '6720'
+tolerance: exact
+source: MATH
+params:
+  level: Level 2
+  type: Counting & Probability

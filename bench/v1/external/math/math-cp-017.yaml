@@ -1,0 +1,14 @@
+id: math-cp-017
+family: math-cp
+chapter: 1
+lang: en
+statement: Mr. Cole needs to select 3 girls and 5 boys to go on a backpacking trip. In how many ways can he do this if 6 girls and 11 boys are interested in going on the trip?
+expected_status: answered
+answer:
+  type: integer
+  value: '9240'
+tolerance: exact
+source: MATH
+params:
+  level: Level 2
+  type: Counting & Probability

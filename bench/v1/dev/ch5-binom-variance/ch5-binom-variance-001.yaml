@@ -1,0 +1,23 @@
+id: ch5-binom-variance-001
+family: ch5-binom-variance
+chapter: 5
+lang: fr
+statement: On lance 100 fois une expérience dont la probabilité de succès est 1/10, de manière indépendante. Soit $X$ le nombre de succès. Calculer la variance de $X$.
+expected_status: answered
+answer:
+  type: rational
+  value: '9'
+tolerance: exact
+interpretation:
+  model: V(X) = np(1 - p)
+  assumptions: []
+gold_chunks:
+- ch5-s15
+- ch5-s35
+required_tools:
+- law_moments
+difficulty: 1
+source: generated
+params:
+  n: 100
+  p: 1/10

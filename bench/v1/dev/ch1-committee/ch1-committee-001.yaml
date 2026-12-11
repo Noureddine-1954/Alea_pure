@@ -1,0 +1,23 @@
+id: ch1-committee-001
+family: ch1-committee
+chapter: 1
+lang: fr
+statement: Un club de 15 membres doit désigner un comité de 5 personnes (sans fonctions distinctes). Combien de comités différents peut-on former ?
+expected_status: answered
+answer:
+  type: integer
+  value: '3003'
+tolerance: exact
+interpretation:
+  model: C_15^5
+  assumptions: []
+gold_chunks:
+- ch1-s52
+- ch1-s53
+required_tools:
+- combinations
+difficulty: 1
+source: generated
+params:
+  n: 15
+  p: 5

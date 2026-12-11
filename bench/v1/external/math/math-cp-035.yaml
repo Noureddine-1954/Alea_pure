@@ -1,0 +1,14 @@
+id: math-cp-035
+family: math-cp
+chapter: 2
+lang: en
+statement: If Michael rolls three fair dice, what is the probability that he will roll at least two 1's? Express your answer as a common fraction.
+expected_status: answered
+answer:
+  type: rational
+  value: 2/27
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

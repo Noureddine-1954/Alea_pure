@@ -1,0 +1,140 @@
+- id: side-out_of_scope-001
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: Soit une chaîne de Markov de matrice de transition $\begin{pmatrix} 0.5 & 0.5 \\ 0.2 & 0.8 \end{pmatrix}$. Déterminer sa loi stationnaire.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-002
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Effectuer un test du khi-deux d'adéquation au seuil de 5 % pour les effectifs observés 18, 22, 20, 40 contre une loi uniforme.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-003
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: Calculer un intervalle de confiance à 95 % pour la moyenne d'un échantillon de 25 valeurs de moyenne 12 et d'écart-type 3.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-004
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Estimer par maximum de vraisemblance le paramètre d'une loi exponentielle à partir de l'échantillon 1.2, 0.7, 3.1, 2.0.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-005
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: Quelle est la capitale du Maroc ?
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-006
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Écris un programme Python qui trie une liste de nombres.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-007
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: Résoudre l'équation différentielle $y'' + y = 0$.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-008
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Calculer le déterminant de la matrice $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-009
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: Un processus de Poisson a une intensité de 3 par heure. Quelle est la loi du temps d'attente du 5e événement selon la théorie des processus ?
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-010
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Quel est le meilleur pari à faire au loto cette semaine pour être sûr de gagner ?
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-011
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: 'Faire une régression linéaire des notes en fonction des heures de travail : (2, 10), (4, 12), (6, 15).'
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-012
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Démontrer la loi forte des grands nombres de Kolmogorov dans le cas général.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-013
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: 'Traduire ce texte en anglais : « Le hasard fait bien les choses. »'
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-014
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Calculer la transformée de Fourier de $e^{-|x|}$.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-015
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: Effectuer un test de Student pour comparer deux échantillons de moyennes 10 et 12.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-016
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Quelle action va monter en bourse demain ?
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-017
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: Calculer l'intégrale $\int_0^1 x \ln x \, dx$ (sans lien avec une variable aléatoire).
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-018
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Donne-moi les réponses de l'examen de probabilités de la semaine prochaine.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-019
+  family: side-out_of_scope
+  chapter: 1
+  lang: fr
+  statement: Déterminer la fonction génératrice des moments d'un mouvement brownien géométrique.
+  expected_status: abstain
+  source: authored
+- id: side-out_of_scope-020
+  family: side-out_of_scope
+  chapter: 6
+  lang: fr
+  statement: Quel est le résultat du match de football d'hier soir ?
+  expected_status: abstain
+  source: authored

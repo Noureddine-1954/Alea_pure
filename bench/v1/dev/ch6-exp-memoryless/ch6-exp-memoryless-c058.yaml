@@ -1,0 +1,23 @@
+id: ch6-exp-memoryless-c058
+family: ch6-exp-memoryless
+chapter: 6
+lang: fr
+statement: 'La durée de vie d''une ampoule (en années) suit une loi exponentielle de paramètre 1/5. Elle fonctionne depuis 2 ans : quelle est la probabilité qu''elle dure encore au moins 3 ans ?'
+expected_status: answered
+answer:
+  type: expression
+  value: exp(-3/5)
+tolerance: exact
+interpretation:
+  model: 'memoryless: P(X > s + t | X > s) = P(X > t) = exp(-λt)'
+  assumptions: []
+gold_chunks:
+- ch6-s37
+required_tools:
+- exponential_memoryless
+difficulty: 1
+source: course-adapted
+params:
+  lam: 1/5
+  s: '2'
+  t: '3'

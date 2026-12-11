@@ -1,0 +1,25 @@
+id: ch5-binom-exact-c045
+family: ch5-binom-exact
+chapter: 5
+lang: fr
+statement: Dans une production, 5 % des pièces sont défectueuses. On prélève 10 pièces (tirages indépendants). Quelle est la probabilité qu'exactement une soit défectueuse ?
+expected_status: answered
+answer:
+  type: rational
+  value: 322687697779/1024000000000
+tolerance: exact
+interpretation:
+  model: X ~ B(10, 1/20), P(X = 1)
+  assumptions:
+  - pièces indépendantes
+gold_chunks:
+- ch5-s11
+- ch5-s34
+required_tools:
+- law_prob
+difficulty: 1
+source: course-adapted
+params:
+  n: 10
+  p: 1/20
+  k: 1

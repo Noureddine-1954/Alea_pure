@@ -1,0 +1,14 @@
+id: math-cp-019
+family: math-cp
+chapter: 1
+lang: en
+statement: How many distinguishable ways are there to write $9$ as the sum of $1\text{'s},$ $2\text{'s},$ and $4\text{'s},$ where the order of the addends matters? For example, $4 + 4 + 1$ and $1 + 4 + 4$ are two different ways.
+expected_status: answered
+answer:
+  type: integer
+  value: '96'
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

@@ -1,0 +1,25 @@
+id: ch5-binom-exact-005
+family: ch5-binom-exact
+chapter: 5
+lang: fr
+statement: Une machine produit des pièces dont une proportion 1/20 est défectueuse, indépendamment les unes des autres. On prélève 15 pièces. Quelle est la probabilité d'obtenir exactement 1 pièce(s) défectueuse(s) ?
+expected_status: answered
+answer:
+  type: rational
+  value: 2397020057348652363/6553600000000000000
+tolerance: exact
+interpretation:
+  model: X ~ B(15, 1/20), P(X = 1)
+  assumptions:
+  - pièces indépendantes
+gold_chunks:
+- ch5-s11
+- ch5-s12
+required_tools:
+- law_prob
+difficulty: 1
+source: generated
+params:
+  n: 15
+  p: 1/20
+  k: 1

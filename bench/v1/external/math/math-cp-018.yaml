@@ -1,0 +1,14 @@
+id: math-cp-018
+family: math-cp
+chapter: 1
+lang: en
+statement: Compute $\dbinom{22}{19}$.
+expected_status: answered
+answer:
+  type: integer
+  value: '1540'
+tolerance: exact
+source: MATH
+params:
+  level: Level 1
+  type: Counting & Probability

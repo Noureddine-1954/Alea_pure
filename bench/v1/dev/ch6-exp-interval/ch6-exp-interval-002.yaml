@@ -1,0 +1,23 @@
+id: ch6-exp-interval-002
+family: ch6-exp-interval
+chapter: 6
+lang: fr
+statement: Le temps d'attente $X$ (en minutes) à un guichet suit une loi exponentielle de paramètre $\lambda = 1/2$. Calculer $P(3 \le X \le 6)$.
+expected_status: answered
+answer:
+  type: expression
+  value: -exp(-3) + exp(-3/2)
+tolerance: exact
+interpretation:
+  model: exp(-λa) - exp(-λb)
+  assumptions: []
+gold_chunks:
+- ch6-s36
+required_tools:
+- law_prob_continuous
+difficulty: 1
+source: generated
+params:
+  lam: 1/2
+  a: '3'
+  b: '6'

@@ -1,0 +1,14 @@
+id: math-cp-089
+family: math-cp
+chapter: 2
+lang: en
+statement: A bag contains 12 red marbles and 6 blue marbles. Two marbles are selected at random and without replacement. What is the probability that one marble is red and one is blue? Express your answer as a common fraction.
+expected_status: answered
+answer:
+  type: rational
+  value: 8/17
+tolerance: exact
+source: MATH
+params:
+  level: Level 3
+  type: Counting & Probability

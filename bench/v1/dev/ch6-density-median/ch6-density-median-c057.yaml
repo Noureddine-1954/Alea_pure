@@ -1,0 +1,25 @@
+id: ch6-density-median-c057
+family: ch6-density-median
+chapter: 6
+lang: fr
+statement: X a pour densité f(x) = c x sur [0, 2] et 0 ailleurs. Déterminer la médiane de X.
+expected_status: answered
+answer:
+  type: expression
+  value: sqrt(2)
+tolerance:
+  rel: 1.0e-06
+interpretation:
+  model: F(m) = 1/2
+  assumptions: []
+gold_chunks:
+- ch6-s21
+required_tools:
+- find_constant
+- make_density
+- quantile
+difficulty: 2
+source: course-adapted
+params:
+  k: 1
+  a: 2

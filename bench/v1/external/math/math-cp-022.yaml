@@ -1,0 +1,14 @@
+id: math-cp-022
+family: math-cp
+chapter: 1
+lang: en
+statement: In how many ways can 8 people sit around a round table if 3 of the people -- Pierre, Rosa, and Thomas -- all want to sit together?  (Two seatings are considered the same if one is a rotation of the other.)
+expected_status: answered
+answer:
+  type: integer
+  value: '720'
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

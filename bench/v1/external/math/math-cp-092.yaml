@@ -1,0 +1,14 @@
+id: math-cp-092
+family: math-cp
+chapter: 2
+lang: en
+statement: Each day, two out of the three teams in a class are randomly selected to participate in a MATHCOUNTS trial competition. What is the probability that Team A is selected on at least two of the next three days? Express your answer as a common fraction.
+expected_status: answered
+answer:
+  type: rational
+  value: 20/27
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

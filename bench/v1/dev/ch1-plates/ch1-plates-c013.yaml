@@ -1,0 +1,24 @@
+id: ch1-plates-c013
+family: ch1-plates
+chapter: 1
+lang: fr
+statement: Un badge porte 2 lettres différentes choisies parmi A, B, C, D, E, F, suivies de 3 chiffres (répétitions permises). Combien de badges distincts ?
+expected_status: answered
+answer:
+  type: integer
+  value: '30000'
+tolerance: exact
+interpretation:
+  model: A_6^2 × 10^3
+  assumptions: []
+gold_chunks:
+- ch1-s35
+- ch1-s40
+required_tools:
+- arrangements
+difficulty: 2
+source: course-adapted
+params:
+  n: 6
+  L: 2
+  D: 3

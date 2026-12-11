@@ -1,0 +1,14 @@
+id: math-cp-120
+family: math-cp
+chapter: 2
+lang: en
+statement: A Senate committee consists of 5 Republicans, 6 Democrats, and 2 Independents.  A subcommittee of 3 members is randomly chosen.  What is the probability that the subcommittee consists of 1 Republican, 1 Democrat, and 1 Independent?
+expected_status: answered
+answer:
+  type: rational
+  value: 30/143
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

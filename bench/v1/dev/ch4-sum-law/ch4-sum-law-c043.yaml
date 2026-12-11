@@ -1,0 +1,41 @@
+id: ch4-sum-law-c043
+family: ch4-sum-law
+chapter: 4
+lang: fr
+statement: 'X et Y sont indépendantes : X vaut 0 ou 1 avec probabilités 1/2 et 1/2 ; Y vaut 0, 1 ou 2 avec probabilités 1/4, 1/2 et 1/4. Calculer P(X + Y = 2).'
+expected_status: answered
+answer:
+  type: rational
+  value: 3/8
+tolerance: exact
+interpretation:
+  model: 'convolution: sum over x of P(X = x) P(Y = s - x)'
+  assumptions:
+  - X et Y indépendantes
+gold_chunks:
+- ch4-s37
+- ch4-s38
+required_tools:
+- make_rv
+- sum_independent
+- pmf
+difficulty: 2
+source: course-adapted
+params:
+  x:
+    values:
+    - 0
+    - 1
+    probs:
+    - 1/2
+    - 1/2
+  y:
+    values:
+    - 0
+    - 1
+    - 2
+    probs:
+    - 1/4
+    - 1/2
+    - 1/4
+  s: 2

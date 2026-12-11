@@ -1,0 +1,38 @@
+id: math-cp-025
+family: math-cp
+chapter: 1
+lang: en
+statement: 'The summary of a survey of 100 students listed the following totals:
+
+
+  59 students did math homework
+
+
+  49 students did English homework
+
+
+  42 students did science homework
+
+
+  20 students did English and science homework
+
+
+  29 students did science and math homework
+
+
+  31 students did math and English homework
+
+
+  12 students did math, science and English homework
+
+
+  How many students did no math, no English and no science homework?'
+expected_status: answered
+answer:
+  type: integer
+  value: '18'
+tolerance: exact
+source: MATH
+params:
+  level: Level 3
+  type: Counting & Probability

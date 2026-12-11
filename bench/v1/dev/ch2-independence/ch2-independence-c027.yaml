@@ -1,0 +1,24 @@
+id: ch2-independence-c027
+family: ch2-independence
+chapter: 2
+lang: fr
+statement: 'On a P(A) = 1/4, P(B) = 1/2 et P(A ∩ B) = 1/5. Les événements A et B sont-ils indépendants ? (Réponse : true ou false.)'
+expected_status: answered
+answer:
+  type: text
+  value: 'false'
+tolerance: exact
+interpretation:
+  model: compare P(A∩B) with P(A)P(B)
+  assumptions: []
+gold_chunks:
+- ch2-s24
+- ch2-s26
+required_tools:
+- check_independence
+difficulty: 1
+source: course-adapted
+params:
+  pa: 1/4
+  pb: 1/2
+  pab: 1/5

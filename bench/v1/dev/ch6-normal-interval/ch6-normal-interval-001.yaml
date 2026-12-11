@@ -1,0 +1,29 @@
+id: ch6-normal-interval-001
+family: ch6-normal-interval
+chapter: 6
+lang: fr
+statement: Le diamètre $X$ (en mm) d'une pièce suit une loi normale de moyenne 12 et d'écart-type 10. Calculer $P(-7.5 \le X \le 36.0)$ à l'aide de la table.
+expected_status: answered
+answer:
+  type: real
+  value: '0.9662'
+tolerance:
+  abs: 0.0002
+interpretation:
+  model: Φ(z_b) - Φ(z_a)
+  assumptions: []
+gold_chunks:
+- ch6-s45
+- ch6-s49
+- ch6-s50
+required_tools:
+- standardize_normal
+- law_prob_continuous
+difficulty: 2
+source: generated
+params:
+  mu: 12
+  sigma: 10
+  x: 7.0
+  a: -7.5
+  b: 36.0

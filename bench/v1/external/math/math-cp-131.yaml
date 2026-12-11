@@ -1,0 +1,14 @@
+id: math-cp-131
+family: math-cp
+chapter: 1
+lang: en
+statement: Given that $\binom{15}{8}=6435$, $\binom{16}{9}=11440$, and $\binom{16}{10}=8008$, find $\binom{15}{10}$.
+expected_status: answered
+answer:
+  type: integer
+  value: '3003'
+tolerance: exact
+source: MATH
+params:
+  level: Level 2
+  type: Counting & Probability

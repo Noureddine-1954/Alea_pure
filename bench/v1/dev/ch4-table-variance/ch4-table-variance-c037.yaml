@@ -1,0 +1,29 @@
+id: ch4-table-variance-c037
+family: ch4-table-variance
+chapter: 4
+lang: fr
+statement: Une variable X prend les valeurs -1, 0 et 4 avec les probabilités 1/4, 1/2 et 1/4. Calculer sa variance.
+expected_status: answered
+answer:
+  type: rational
+  value: 59/16
+tolerance: exact
+interpretation:
+  model: V(X) = E(X²) - E(X)²
+  assumptions: []
+gold_chunks:
+- ch4-s20
+required_tools:
+- make_rv
+- variance
+difficulty: 1
+source: course-adapted
+params:
+  values:
+  - -1
+  - 0
+  - 4
+  probs:
+  - 1/4
+  - 1/2
+  - 1/4

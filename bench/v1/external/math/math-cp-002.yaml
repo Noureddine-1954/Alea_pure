@@ -1,0 +1,14 @@
+id: math-cp-002
+family: math-cp
+chapter: 1
+lang: en
+statement: 'Consider the rectangular region with the following points as vertices: $$(5,4), (-5,4), (-5,-4), (5,-4).$$ How many points with integer coordinates will be strictly in the interior of this rectangular region?'
+expected_status: answered
+answer:
+  type: integer
+  value: '63'
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

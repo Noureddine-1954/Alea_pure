@@ -1,0 +1,14 @@
+id: math-cp-095
+family: math-cp
+chapter: 2
+lang: en
+statement: Max has a spinner that lands on 1 with a probability of $\frac{1}{2}$, lands on 2 with a probability of $\frac{1}{4}$, lands on 3 with a probability of $\frac{1}{6}$, and lands on 4 with a probability of $\frac{1}{12}$. If Max spins the spinner, and then Zack spins the spinner, then what is the probability that Max gets a larger number than Zack does?
+expected_status: answered
+answer:
+  type: rational
+  value: 47/144
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

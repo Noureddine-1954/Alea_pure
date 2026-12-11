@@ -1,0 +1,48 @@
+id: ch4-function-expectation-002
+family: ch4-function-expectation
+chapter: 4
+lang: fr
+statement: 'Soit $X$ une variable aléatoire de loi :
+
+
+  | $x$ | -2 | 2 | 4 |
+
+  |--- |
+
+  |--- |
+
+  |--- |
+
+  |---|
+
+  | $P(X=x)$ | 2/3 | 1/6 | 1/6 |
+
+
+  On pose $Y = (X - 0)^2$. Calculer $E(Y)$.'
+expected_status: answered
+answer:
+  type: rational
+  value: '6'
+tolerance: exact
+interpretation:
+  model: E(g(X)) = sum (x - 0)² P(X = x)
+  assumptions: []
+gold_chunks:
+- ch4-s14
+- ch4-s16
+required_tools:
+- make_rv
+- rv_from_function
+- expectation
+difficulty: 1
+source: generated
+params:
+  values:
+  - -2
+  - 2
+  - 4
+  probs:
+  - 2/3
+  - 1/6
+  - 1/6
+  a: 0

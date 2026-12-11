@@ -1,0 +1,14 @@
+id: math-cp-087
+family: math-cp
+chapter: 1
+lang: en
+statement: For how many three-element sets (order doesn't matter) of positive integers $\{a,b,c\}$ is it true that $a\times b\times c=2310$?  (The positive integers $a,$ $b,$ and $c$ are distinct.)
+expected_status: answered
+answer:
+  type: integer
+  value: '40'
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

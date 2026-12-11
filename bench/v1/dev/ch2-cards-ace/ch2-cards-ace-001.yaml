@@ -1,0 +1,26 @@
+id: ch2-cards-ace-001
+family: ch2-cards-ace
+chapter: 2
+lang: fr
+statement: On tire simultanément 4 cartes d'un jeu de 32 cartes. Quelle est la probabilité d'obtenir au moins un as ?
+expected_status: answered
+answer:
+  type: rational
+  value: 3097/7192
+tolerance: exact
+interpretation:
+  model: 1 - C_28^4 / C_32^4
+  assumptions:
+  - tirage simultané (sans remise)
+  - toutes les mains équiprobables
+gold_chunks:
+- ch2-s22
+- ch1-s52
+required_tools:
+- combinations
+- make_space
+- prob_event
+difficulty: 2
+source: generated
+params:
+  h: 4

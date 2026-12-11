@@ -1,0 +1,14 @@
+id: math-cp-006
+family: math-cp
+chapter: 1
+lang: en
+statement: Find the constant term in the expansion of $$\left(10x^3-\frac{1}{2x^2}\right)^{5}$$
+expected_status: answered
+answer:
+  type: integer
+  value: '-125'
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

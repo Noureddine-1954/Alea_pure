@@ -1,0 +1,24 @@
+id: ch2-independence-003
+family: ch2-independence
+chapter: 2
+lang: fr
+statement: 'Soient $A$ et $B$ deux événements tels que $P(A) = 1/2$, $P(B) = 1/2$ et $P(A \cap B) = 1/4$. Les événements $A$ et $B$ sont-ils indépendants ? (Réponse attendue : true ou false.)'
+expected_status: answered
+answer:
+  type: text
+  value: 'true'
+tolerance: exact
+interpretation:
+  model: compare P(A∩B) with P(A)P(B)
+  assumptions: []
+gold_chunks:
+- ch2-s24
+- ch2-s25
+required_tools:
+- check_independence
+difficulty: 1
+source: generated
+params:
+  pa: 1/2
+  pb: 1/2
+  pab: 1/4

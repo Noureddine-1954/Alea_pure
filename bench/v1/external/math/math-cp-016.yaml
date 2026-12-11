@@ -1,0 +1,14 @@
+id: math-cp-016
+family: math-cp
+chapter: 2
+lang: en
+statement: We flip a fair coin 10 times.  What is the probability that we get heads in at least 6 of the 10 flips?
+expected_status: answered
+answer:
+  type: rational
+  value: 193/512
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

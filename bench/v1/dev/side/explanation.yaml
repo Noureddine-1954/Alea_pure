@@ -1,0 +1,611 @@
+- id: side-explanation-001
+  family: side-explanation
+  chapter: 1
+  lang: fr
+  statement: Explique la différence entre un arrangement et une combinaison, avec un exemple.
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: l''ordre compte pour un arrangement; pas pour une combinaison; exemple chiffré'
+    assumptions: []
+  gold_chunks:
+  - ch1-s30
+  - ch1-s52
+  source: authored
+- id: side-explanation-002
+  family: side-explanation
+  chapter: 1
+  lang: fr
+  statement: Pourquoi $C_n^p = C_n^{n-p}$ ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: choisir p éléments revient à choisir les n-p exclus; ou calcul par la formule factorielle'
+    assumptions: []
+  gold_chunks:
+  - ch1-s52
+  - ch1-s54
+  source: authored
+- id: side-explanation-003
+  family: side-explanation
+  chapter: 1
+  lang: fr
+  statement: Explique le principe de multiplication.
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: choix successifs; produit des nombres de choix'
+    assumptions: []
+  gold_chunks:
+  - ch1-s25
+  source: authored
+- id: side-explanation-004
+  family: side-explanation
+  chapter: 1
+  lang: fr
+  statement: À quoi sert la formule d'inclusion-exclusion ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: éviter de compter deux fois l''intersection; formule pour 2 ensembles'
+    assumptions: []
+  gold_chunks:
+  - ch1-s15
+  source: authored
+- id: side-explanation-005
+  family: side-explanation
+  chapter: 1
+  lang: fr
+  statement: Explique les lois de De Morgan avec un exemple.
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: complémentaire de l''union = intersection des complémentaires; et réciproquement'
+    assumptions: []
+  gold_chunks:
+  - ch1-s14
+  source: authored
+- id: side-explanation-006
+  family: side-explanation
+  chapter: 1
+  lang: fr
+  statement: Quand utilise-t-on les permutations avec répétition ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: objets identiques; division par les factorielles des répétitions'
+    assumptions: []
+  gold_chunks:
+  - ch1-s47
+  source: authored
+- id: side-explanation-007
+  family: side-explanation
+  chapter: 1
+  lang: fr
+  statement: Pourquoi $0! = 1$ ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: une seule façon d''ordonner zéro objet; cohérence des formules'
+    assumptions: []
+  gold_chunks:
+  - ch1-s41
+  source: authored
+- id: side-explanation-008
+  family: side-explanation
+  chapter: 1
+  lang: fr
+  statement: Combien y a-t-il de parties d'un ensemble à n éléments et pourquoi ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: 2^n; chaque élément est dans la partie ou non'
+    assumptions: []
+  gold_chunks:
+  - ch1-s18
+  source: authored
+- id: side-explanation-009
+  family: side-explanation
+  chapter: 2
+  lang: fr
+  statement: Quelle est la différence entre des événements incompatibles et des événements indépendants ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: incompatibles : intersection vide; indépendants : P(A∩B) = P(A)P(B); des événements incompatibles de probabilité non nulle ne sont pas indépendants'
+    assumptions: []
+  gold_chunks:
+  - ch2-s8
+  - ch2-s24
+  source: authored
+- id: side-explanation-010
+  family: side-explanation
+  chapter: 2
+  lang: fr
+  statement: Explique la formule des probabilités totales.
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: système complet d''événements; somme des P(B|A_i)P(A_i)'
+    assumptions: []
+  gold_chunks:
+  - ch2-s36
+  source: authored
+- id: side-explanation-011
+  family: side-explanation
+  chapter: 2
+  lang: fr
+  statement: Pourquoi la formule de Bayes est-elle utile pour un test médical ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: inverser le conditionnement; rôle de la prévalence'
+    assumptions: []
+  gold_chunks:
+  - ch2-s37
+  source: authored
+- id: side-explanation-012
+  family: side-explanation
+  chapter: 2
+  lang: fr
+  statement: Qu'est-ce que l'équiprobabilité et quand peut-on l'utiliser ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: toutes les issues ont la même probabilité; P(A) = card(A)/card(Ω); univers fini'
+    assumptions: []
+  gold_chunks:
+  - ch2-s22
+  source: authored
+- id: side-explanation-013
+  family: side-explanation
+  chapter: 2
+  lang: fr
+  statement: Que signifie P(A|B) ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: probabilité de A sachant que B est réalisé; P(A∩B)/P(B) avec P(B) > 0'
+    assumptions: []
+  gold_chunks:
+  - ch2-s29
+  source: authored
+- id: side-explanation-014
+  family: side-explanation
+  chapter: 2
+  lang: fr
+  statement: Qu'est-ce qu'une tribu ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: ensemble de parties de Ω; stable par complémentaire et union dénombrable; contient Ω'
+    assumptions: []
+  gold_chunks:
+  - ch2-s13
+  source: authored
+- id: side-explanation-015
+  family: side-explanation
+  chapter: 2
+  lang: fr
+  statement: Énonce les axiomes d'une probabilité.
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: P(Ω) = 1; positivité; σ-additivité'
+    assumptions: []
+  gold_chunks:
+  - ch2-s17
+  source: authored
+- id: side-explanation-016
+  family: side-explanation
+  chapter: 2
+  lang: fr
+  statement: Pourquoi $P(\overline{A}) = 1 - P(A)$ ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: A et son complémentaire sont incompatibles; leur union est Ω'
+    assumptions: []
+  gold_chunks:
+  - ch2-s18
+  source: authored
+- id: side-explanation-017
+  family: side-explanation
+  chapter: 3
+  lang: fr
+  statement: Qu'est-ce qu'une variable aléatoire ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: application de Ω dans R; mesurable'
+    assumptions: []
+  gold_chunks:
+  - ch3-s11
+  source: authored
+- id: side-explanation-018
+  family: side-explanation
+  chapter: 3
+  lang: fr
+  statement: Explique ce qu'est la fonction de répartition d'une variable aléatoire.
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: F(x) = P(X ≤ x); croissante, limites 0 et 1'
+    assumptions: []
+  gold_chunks:
+  - ch3-s21
+  source: authored
+- id: side-explanation-019
+  family: side-explanation
+  chapter: 4
+  lang: fr
+  statement: Quelle est la différence entre $E(X)$ et $V(X)$ ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: E : valeur moyenne; V : dispersion autour de la moyenne'
+    assumptions: []
+  gold_chunks:
+  - ch4-s16
+  - ch4-s20
+  source: authored
+- id: side-explanation-020
+  family: side-explanation
+  chapter: 4
+  lang: fr
+  statement: Pourquoi $V(aX + b) = a^2 V(X)$ ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: la constante b ne change pas la dispersion; le facteur a est élevé au carré'
+    assumptions: []
+  gold_chunks:
+  - ch4-s21
+  source: authored
+- id: side-explanation-021
+  family: side-explanation
+  chapter: 4
+  lang: fr
+  statement: Comment obtient-on les lois marginales à partir de la loi d'un couple ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: sommer sur les valeurs de l''autre variable'
+    assumptions: []
+  gold_chunks:
+  - ch4-s29
+  source: authored
+- id: side-explanation-022
+  family: side-explanation
+  chapter: 4
+  lang: fr
+  statement: Si $\mathrm{Cov}(X,Y) = 0$, X et Y sont-elles indépendantes ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: non en général; l''indépendance implique covariance nulle, pas la réciproque; contre-exemple'
+    assumptions: []
+  gold_chunks:
+  - ch4-s41
+  - ch4-s44
+  source: authored
+- id: side-explanation-023
+  family: side-explanation
+  chapter: 4
+  lang: fr
+  statement: Explique la formule de König-Huygens.
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: V(X) = E(X²) - E(X)²'
+    assumptions: []
+  gold_chunks:
+  - ch4-s20
+  source: authored
+- id: side-explanation-024
+  family: side-explanation
+  chapter: 4
+  lang: fr
+  statement: Comment calcule-t-on la loi de la somme de deux variables indépendantes ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: somme sur les couples (x, y) avec x + y = s; produit des probabilités par indépendance'
+    assumptions: []
+  gold_chunks:
+  - ch4-s37
+  source: authored
+- id: side-explanation-025
+  family: side-explanation
+  chapter: 5
+  lang: fr
+  statement: Dans quelles conditions utilise-t-on la loi binomiale ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: n épreuves de Bernoulli identiques et indépendantes; compter les succès'
+    assumptions: []
+  gold_chunks:
+  - ch5-s10
+  source: authored
+- id: side-explanation-026
+  family: side-explanation
+  chapter: 5
+  lang: fr
+  statement: Quelle est la différence entre la loi binomiale et la loi hypergéométrique ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: avec remise vs sans remise; indépendance des tirages'
+    assumptions: []
+  gold_chunks:
+  - ch5-s32
+  - ch5-s34
+  source: authored
+- id: side-explanation-027
+  family: side-explanation
+  chapter: 5
+  lang: fr
+  statement: Quand peut-on approcher une loi binomiale par une loi de Poisson ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: n grand, p petit; λ = np'
+    assumptions: []
+  gold_chunks:
+  - ch5-s22
+  source: authored
+- id: side-explanation-028
+  family: side-explanation
+  chapter: 5
+  lang: fr
+  statement: Que modélise la loi géométrique ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: rang du premier succès; épreuves indépendantes'
+    assumptions: []
+  gold_chunks:
+  - ch5-s25
+  source: authored
+- id: side-explanation-029
+  family: side-explanation
+  chapter: 5
+  lang: fr
+  statement: Pourquoi l'espérance d'une loi binomiale vaut np ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: somme de n Bernoulli; linéarité de l''espérance'
+    assumptions: []
+  gold_chunks:
+  - ch5-s15
+  source: authored
+- id: side-explanation-030
+  family: side-explanation
+  chapter: 5
+  lang: fr
+  statement: Que représente le paramètre λ d'une loi de Poisson ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: nombre moyen d''événements; E(X) = V(X) = λ'
+    assumptions: []
+  gold_chunks:
+  - ch5-s19
+  - ch5-s20
+  source: authored
+- id: side-explanation-031
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Pourquoi $P(X = a) = 0$ pour une variable continue ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: intégrale sur un intervalle réduit à un point; la densité n''est pas une probabilité'
+    assumptions: []
+  gold_chunks:
+  - ch6-s9
+  source: authored
+- id: side-explanation-032
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Une densité peut-elle être supérieure à 1 ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: oui; seule l''intégrale vaut 1; exemple'
+    assumptions: []
+  gold_chunks:
+  - ch6-s6
+  source: authored
+- id: side-explanation-033
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Comment passe-t-on de la densité à la fonction de répartition ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: F(x) = intégrale de f jusqu''à x; F'' = f aux points de continuité'
+    assumptions: []
+  gold_chunks:
+  - ch6-s11
+  - ch6-s12
+  source: authored
+- id: side-explanation-034
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Qu'est-ce que la propriété d'absence de mémoire de la loi exponentielle ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: P(X > s + t | X > s) = P(X > t)'
+    assumptions: []
+  gold_chunks:
+  - ch6-s37
+  source: authored
+- id: side-explanation-035
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Pourquoi centre-t-on et réduit-on une loi normale ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: Z = (X - m)/σ suit N(0,1); utiliser la table'
+    assumptions: []
+  gold_chunks:
+  - ch6-s44
+  - ch6-s49
+  source: authored
+- id: side-explanation-036
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Comment lire $\Phi(-1{,}5)$ dans la table de la loi normale ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: Φ(-z) = 1 - Φ(z); symétrie'
+    assumptions: []
+  gold_chunks:
+  - ch6-s45
+  - ch6-s49
+  source: authored
+- id: side-explanation-037
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Pourquoi utilise-t-on une correction de continuité ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: passer d''une loi discrète à une loi continue; ajouter ou retirer 0,5'
+    assumptions: []
+  gold_chunks:
+  - ch6-s68
+  source: authored
+- id: side-explanation-038
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Énonce le théorème central limite et son intérêt.
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: somme de variables i.i.d. de variance finie; approximativement normale; approximations'
+    assumptions: []
+  gold_chunks:
+  - ch6-s66
+  source: authored
+- id: side-explanation-039
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Que dit l'inégalité de Bienaymé-Tchebychev ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: P(|X - E(X)| ≥ ε) ≤ V(X)/ε²; valable pour toute loi de variance finie'
+    assumptions: []
+  gold_chunks:
+  - ch6-s59
+  source: authored
+- id: side-explanation-040
+  family: side-explanation
+  chapter: 6
+  lang: fr
+  statement: Quelle est la différence entre convergence en probabilité et convergence en loi ?
+  expected_status: answered
+  answer:
+    type: text
+    value: rubric
+  interpretation:
+    model: 'rubric: en probabilité : P(|X_n - X| > ε) → 0; en loi : convergence des fonctions de répartition; la première implique la seconde'
+    assumptions: []
+  gold_chunks:
+  - ch6-s59
+  - ch6-s61
+  source: authored

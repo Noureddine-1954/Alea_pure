@@ -1,0 +1,14 @@
+id: math-cp-071
+family: math-cp
+chapter: 2
+lang: en
+statement: While staying in a 15-story hotel, Polya plays the following game. She enters an elevator on the $6^{\mathrm{th}}$ floor. She flips a fair coin five times to determine her next five stops. Each time she flips heads, she goes up one floor. Each time she flips tails, she goes down one floor. What is the probability that each of her next five stops is on the $7^{\mathrm{th}}$ floor or higher? Express your answer as a common fraction.
+expected_status: answered
+answer:
+  type: rational
+  value: 3/16
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

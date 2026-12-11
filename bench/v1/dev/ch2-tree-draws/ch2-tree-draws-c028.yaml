@@ -1,0 +1,24 @@
+id: ch2-tree-draws-c028
+family: ch2-tree-draws
+chapter: 2
+lang: fr
+statement: Une urne contient 10 boules noires et 15 blanches. On tire deux boules successivement sans remise. Sachant que la deuxième est noire, quelle est la probabilité que la première soit noire ?
+expected_status: answered
+answer:
+  type: rational
+  value: 3/8
+tolerance: exact
+interpretation:
+  model: 'tree + Bayes: P(R1 | R2) = P(R1 ∩ R2) / P(R2)'
+  assumptions:
+  - tirages sans remise
+gold_chunks:
+- ch2-s33
+required_tools:
+- plot_tree
+- bayes
+difficulty: 2
+source: course-adapted
+params:
+  r: 10
+  b: 15

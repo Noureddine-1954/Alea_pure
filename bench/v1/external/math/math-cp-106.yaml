@@ -1,0 +1,14 @@
+id: math-cp-106
+family: math-cp
+chapter: 1
+lang: en
+statement: In how many ways can 4 distinct beads be placed on a bracelet that has a knot in it?  (Beads cannot slide past the knot.  Two ways are considered the same if one is a reflection of the other, since we can flip the bracelet over.)
+expected_status: answered
+answer:
+  type: integer
+  value: '12'
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

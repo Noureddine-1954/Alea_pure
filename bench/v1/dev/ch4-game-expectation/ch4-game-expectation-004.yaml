@@ -1,0 +1,27 @@
+id: ch4-game-expectation-004
+family: ch4-game-expectation
+chapter: 4
+lang: fr
+statement: 'On lance un dé équilibré. Un joueur mise 1 dirham(s) : s''il obtient 5, il récupère sa mise et gagne 5 dirham(s) ; sinon il perd sa mise. Soit $G$ le gain algébrique du joueur. Calculer $E(G)$.'
+expected_status: answered
+answer:
+  type: rational
+  value: '0'
+tolerance: exact
+interpretation:
+  model: G ∈ {5, -1}, P(G = 5) = 1/6
+  assumptions:
+  - dé équilibré
+gold_chunks:
+- ch3-s9
+- ch4-s16
+required_tools:
+- make_rv
+- expectation
+difficulty: 1
+source: generated
+params:
+  S:
+  - 5
+  win: 5
+  bet: 1

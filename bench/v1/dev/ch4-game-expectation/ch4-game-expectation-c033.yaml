@@ -1,0 +1,28 @@
+id: ch4-game-expectation-c033
+family: ch4-game-expectation
+chapter: 4
+lang: fr
+statement: On lance un dé après avoir misé 1 dirham. Si le résultat est un 5 ou un 6, on gagne 1 dirham, sinon on perd la mise. Calculer l'espérance du gain.
+expected_status: answered
+answer:
+  type: rational
+  value: -1/3
+tolerance: exact
+interpretation:
+  model: G ∈ {1, -1}, P(G = 1) = 2/6
+  assumptions:
+  - dé équilibré
+gold_chunks:
+- ch3-s10
+- ch4-s16
+required_tools:
+- make_rv
+- expectation
+difficulty: 1
+source: course-adapted
+params:
+  S:
+  - 5
+  - 6
+  win: 1
+  bet: 1

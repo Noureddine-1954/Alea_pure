@@ -1,0 +1,27 @@
+id: ch2-dice-sum-002
+family: ch2-dice-sum
+chapter: 2
+lang: fr
+statement: On lance deux dés équilibrés à six faces. Quelle est la probabilité que la somme des deux faces soit égale à 4 ?
+expected_status: answered
+answer:
+  type: rational
+  value: 1/12
+tolerance: exact
+interpretation:
+  model: Ω = {1..6}², 36 equiprobable outcomes
+  assumptions:
+  - dés équilibrés
+  - lancers indépendants
+gold_chunks:
+- ch2-s22
+- ch2-s23
+required_tools:
+- make_space
+- make_event
+- prob_event
+difficulty: 1
+source: generated
+params:
+  op: '='
+  s: 4

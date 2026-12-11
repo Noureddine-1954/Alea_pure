@@ -1,0 +1,14 @@
+id: math-cp-063
+family: math-cp
+chapter: 2
+lang: en
+statement: Four points, $A$, $B$, $C$, and $D$, are chosen randomly and independently on the circumference of a circle. What is the probability that segments $AB$ and $CD$ intersect?
+expected_status: answered
+answer:
+  type: rational
+  value: 1/3
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

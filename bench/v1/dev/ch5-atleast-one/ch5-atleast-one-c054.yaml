@@ -1,0 +1,23 @@
+id: ch5-atleast-one-c054
+family: ch5-atleast-one
+chapter: 5
+lang: fr
+statement: On lance 4 fois un dé équilibré. Quelle est la probabilité d'obtenir au moins un 6 ?
+expected_status: answered
+answer:
+  type: rational
+  value: 671/1296
+tolerance: exact
+interpretation:
+  model: 1 - (1 - 1/6)^4
+  assumptions:
+  - tentatives indépendantes
+gold_chunks:
+- ch5-s13
+required_tools:
+- law_prob
+difficulty: 1
+source: course-adapted
+params:
+  n: 4
+  p: 1/6

@@ -1,0 +1,14 @@
+id: math-cp-101
+family: math-cp
+chapter: 2
+lang: en
+statement: If two numbers are randomly chosen without replacement from $\{1, 2, 3, 4, 5\}$, what is the probability their sum is greater than their product? Express your answer as a common fraction.
+expected_status: answered
+answer:
+  type: rational
+  value: 2/5
+tolerance: exact
+source: MATH
+params:
+  level: Level 3
+  type: Counting & Probability

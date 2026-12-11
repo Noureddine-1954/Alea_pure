@@ -1,0 +1,28 @@
+id: ch2-coins-exactly-005
+family: ch2-coins-exactly
+chapter: 2
+lang: fr
+statement: On lance 6 fois une pièce de monnaie équilibrée. Quelle est la probabilité d'obtenir exactement 4 fois pile ?
+expected_status: answered
+answer:
+  type: rational
+  value: 15/64
+tolerance: exact
+interpretation:
+  model: C_6^4 / 2^6
+  assumptions:
+  - pièce équilibrée
+  - lancers indépendants
+gold_chunks:
+- ch2-s22
+- ch5-s11
+required_tools:
+- make_space
+- make_event
+- prob_event
+- law_prob
+difficulty: 1
+source: generated
+params:
+  n: 6
+  k: 4

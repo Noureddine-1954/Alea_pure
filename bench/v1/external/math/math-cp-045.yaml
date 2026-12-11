@@ -1,0 +1,14 @@
+id: math-cp-045
+family: math-cp
+chapter: 2
+lang: en
+statement: Legolas flips a fair coin 2008 times, and Gimli flips another fair coin 2009 times. What is the probability that Gimli flips more heads than Legolas?
+expected_status: answered
+answer:
+  type: rational
+  value: 1/2
+tolerance: exact
+source: MATH
+params:
+  level: Level 3
+  type: Counting & Probability

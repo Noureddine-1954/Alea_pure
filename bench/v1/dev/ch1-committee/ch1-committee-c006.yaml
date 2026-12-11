@@ -1,0 +1,22 @@
+id: ch1-committee-c006
+family: ch1-committee
+chapter: 1
+lang: fr
+statement: Dans un jeu de 32 cartes, on prend 5 cartes au hasard pour former une main. Combien de mains différentes sont possibles ?
+expected_status: answered
+answer:
+  type: integer
+  value: '201376'
+tolerance: exact
+interpretation:
+  model: C_32^5
+  assumptions: []
+gold_chunks:
+- ch1-s56
+required_tools:
+- combinations
+difficulty: 1
+source: course-adapted
+params:
+  n: 32
+  p: 5

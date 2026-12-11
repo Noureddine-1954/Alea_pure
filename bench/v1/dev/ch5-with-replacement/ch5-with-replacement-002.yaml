@@ -1,0 +1,26 @@
+id: ch5-with-replacement-002
+family: ch5-with-replacement
+chapter: 5
+lang: fr
+statement: Un lot de 25 ampoules contient 7 ampoules défectueuses. On prélève successivement 4 ampoules en remettant chaque fois l'ampoule tirée. Quelle est la probabilité d'obtenir exactement 1 ampoule(s) défectueuse(s) ?
+expected_status: answered
+answer:
+  type: rational
+  value: 163296/390625
+tolerance: exact
+interpretation:
+  model: X ~ B(4, 7/25)
+  assumptions:
+  - tirages avec remise, indépendants
+gold_chunks:
+- ch5-s11
+- ch5-s34
+required_tools:
+- law_prob
+difficulty: 2
+source: generated
+params:
+  N: 25
+  M: 7
+  n: 4
+  k: 1

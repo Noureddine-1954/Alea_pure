@@ -1,0 +1,24 @@
+id: ch5-poisson-005
+family: ch5-poisson
+chapter: 5
+lang: fr
+statement: Le nombre d'appels reçus par un standard en une minute suit une loi de Poisson de paramètre 1. Quelle est la probabilité de recevoir au plus 1 appel(s) en une minute ?
+expected_status: answered
+answer:
+  type: expression
+  value: 2*exp(-1)
+tolerance: exact
+interpretation:
+  model: X ~ P(1)
+  assumptions: []
+gold_chunks:
+- ch5-s19
+- ch5-s20
+required_tools:
+- law_prob
+difficulty: 1
+source: generated
+params:
+  lam: 1
+  k: 1
+  op: <=

@@ -1,0 +1,24 @@
+id: ch5-geometric-c050
+family: ch5-geometric
+chapter: 5
+lang: fr
+statement: Dans une boîte, 5 cartes sont numérotées de 1 à 5. On tire avec remise jusqu'à obtenir la carte 5. Quelle est la probabilité qu'il faille exactement 3 tirages ?
+expected_status: answered
+answer:
+  type: rational
+  value: 16/125
+tolerance: exact
+interpretation:
+  model: X ~ G(1/5) on {1, 2, ...}
+  assumptions:
+  - essais indépendants
+gold_chunks:
+- ch5-s28
+required_tools:
+- law_prob
+difficulty: 1
+source: course-adapted
+params:
+  p: 1/5
+  k: 3
+  q: '='

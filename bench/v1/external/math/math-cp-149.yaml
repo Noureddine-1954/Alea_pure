@@ -1,0 +1,14 @@
+id: math-cp-149
+family: math-cp
+chapter: 1
+lang: en
+statement: Four distinct circles are drawn in a plane. What is the maximum number of points where at least two of the circles intersect?
+expected_status: answered
+answer:
+  type: integer
+  value: '12'
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

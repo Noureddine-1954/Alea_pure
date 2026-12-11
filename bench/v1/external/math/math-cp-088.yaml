@@ -1,0 +1,14 @@
+id: math-cp-088
+family: math-cp
+chapter: 2
+lang: en
+statement: $n$ fair 6-sided dice are simultaneously rolled. The probability that exactly two of them show a number other than 1 is $\frac{25}{216}$. Find $n$.
+expected_status: answered
+answer:
+  type: integer
+  value: '4'
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

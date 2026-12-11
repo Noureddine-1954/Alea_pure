@@ -1,0 +1,27 @@
+id: ch2-coins-exactly-c020
+family: ch2-coins-exactly
+chapter: 2
+lang: fr
+statement: On jette trois fois une pièce équilibrée. Quelle est la probabilité d'obtenir exactement deux fois face ?
+expected_status: answered
+answer:
+  type: rational
+  value: 3/8
+tolerance: exact
+interpretation:
+  model: C_3^2 / 2^3
+  assumptions:
+  - pièce équilibrée
+  - lancers indépendants
+gold_chunks:
+- ch2-s23
+required_tools:
+- make_space
+- make_event
+- prob_event
+- law_prob
+difficulty: 1
+source: course-adapted
+params:
+  n: 3
+  k: 2

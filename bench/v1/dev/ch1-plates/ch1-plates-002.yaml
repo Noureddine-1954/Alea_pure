@@ -1,0 +1,25 @@
+id: ch1-plates-002
+family: ch1-plates
+chapter: 1
+lang: fr
+statement: Un code d'accès est formé de 2 lettres distinctes choisies parmi 6 lettres, suivies de 2 chiffres (de 0 à 9, répétitions autorisées). Combien de codes différents existe-t-il ?
+expected_status: answered
+answer:
+  type: integer
+  value: '3000'
+tolerance: exact
+interpretation:
+  model: A_6^2 × 10^2
+  assumptions: []
+gold_chunks:
+- ch1-s25
+- ch1-s30
+- ch1-s36
+required_tools:
+- arrangements
+difficulty: 2
+source: generated
+params:
+  n: 6
+  L: 2
+  D: 2

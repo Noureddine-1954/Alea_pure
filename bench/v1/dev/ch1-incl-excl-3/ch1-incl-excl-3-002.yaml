@@ -1,0 +1,28 @@
+id: ch1-incl-excl-3-002
+family: ch1-incl-excl-3
+chapter: 1
+lang: fr
+statement: Une enquête porte sur trois journaux A, B et C. 11 personnes lisent A, 12 lisent B, 17 lisent C, 2 lisent A et B, 5 lisent A et C, 1 lisent B et C, et 1 lisent les trois. Combien de personnes lisent au moins un journal ?
+expected_status: answered
+answer:
+  type: integer
+  value: '33'
+tolerance: exact
+interpretation:
+  model: card(A ∪ B ∪ C) by inclusion-exclusion for three sets
+  assumptions: []
+gold_chunks:
+- ch1-s16
+required_tools:
+- inclusion_exclusion
+difficulty: 2
+source: generated
+params:
+  sizes:
+    A: 11
+    B: 12
+    C: 17
+    A&B: 2
+    A&C: 5
+    B&C: 1
+    A&B&C: 1

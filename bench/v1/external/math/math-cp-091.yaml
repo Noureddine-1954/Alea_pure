@@ -1,0 +1,14 @@
+id: math-cp-091
+family: math-cp
+chapter: 1
+lang: en
+statement: How many ways are there to put 8 beads of different colors on the vertices of a cube, if rotations of the cube (but not reflections) are considered the same?
+expected_status: answered
+answer:
+  type: integer
+  value: '1680'
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

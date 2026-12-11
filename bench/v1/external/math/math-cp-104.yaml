@@ -1,0 +1,14 @@
+id: math-cp-104
+family: math-cp
+chapter: 1
+lang: en
+statement: Compute $\dbinom{1001}{2}$.
+expected_status: answered
+answer:
+  type: integer
+  value: '500500'
+tolerance: exact
+source: MATH
+params:
+  level: Level 1
+  type: Counting & Probability

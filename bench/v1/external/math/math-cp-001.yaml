@@ -1,0 +1,27 @@
+id: math-cp-001
+family: math-cp
+chapter: 2
+lang: en
+statement: 'A set of three points is chosen randomly from the grid shown. Each three-point set has the same probability of being chosen. What is the probability that the points lie on the same straight line?
+
+
+  [asy]
+
+  size(50);
+
+  for (int i=0; i<3; ++i) {
+
+  for (int j=0; j<3; ++j) {
+
+  dot((i,j));};}
+
+  [/asy]'
+expected_status: answered
+answer:
+  type: rational
+  value: 2/21
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

@@ -61,6 +61,62 @@ def corpus_recall(k: int = 5):
         typer.echo(f"{name:9} " + "  ".join(f"{m}@{k} = {v:.0%}" for m, v in r.items()))
 
 
+@bench_app.command("lint")
+def bench_lint(split: str = "dev"):
+    """Lint every problem file of a split (dev by default)."""
+    from alea.bench.schema import lint
+    from alea.bench.side import load_side
+    from alea.bench.split import load_split
+
+    recs = load_split(split) + (load_side() if split == "dev" else [])
+    errs = [e for r in recs for e in lint(r)]
+    for e in errs:
+        typer.echo(e)
+    typer.echo(f"{len(recs)} problems, {len(errs)} lint errors")
+    if errs:
+        raise typer.Exit(1)
+
+
+@bench_app.command("keys")
+def bench_keys(
+    check: bool = typer.Option(False, help="Confirm keys by brute force / Monte Carlo"),
+    n: int = 10**6,
+    per_family: int = 5,
+):
+    """Generate problems of every family (in memory) and confirm each key against its check."""
+    from alea.bench.families import generate, load
+    from alea.bench.keys_check import check_problem
+
+    fams = load()
+    total = bad = 0
+    for f in fams.values():
+        for p in generate(f, per_family):
+            total += 1
+            if check:
+                ok, msg = check_problem(p, n=n)
+                if not ok:
+                    bad += 1
+                    typer.echo(f"FAIL {p['id']}: {msg}")
+    typer.echo(
+        f"{len(fams)} families, {total} keys"
+        + (f", {bad} disagree with their check (n={n})" if check else "")
+    )
+    if bad:
+        raise typer.Exit(1)
+
+
+@bench_app.command("split")
+def bench_split(per_family: int = 5):
+    """Write dev problems to bench/v1/dev and, only if $ALEA_TEST_DIR is set, test problems there."""
+    from alea.bench.split import write_split
+
+    c = write_split(per_family)
+    typer.echo(
+        f"dev: {c['dev']} problems in bench/v1/dev; test: {c['test']} problems"
+        + ("" if c["test"] else " (ALEA_TEST_DIR not set: none written)")
+    )
+
+
 @tools_app.command("list")
 def tools_list(schema: bool = typer.Option(False, help="Print the OpenAI-style JSON definitions.")):
     """List the registered tools by group."""

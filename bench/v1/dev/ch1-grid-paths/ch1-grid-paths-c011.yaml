@@ -1,0 +1,22 @@
+id: ch1-grid-paths-c011
+family: ch1-grid-paths
+chapter: 1
+lang: fr
+statement: Dans une ville en damier, un piéton va d'un carrefour à un autre situé 5 rues à l'est et 4 rues au nord, en n'allant que vers l'est ou le nord. Combien d'itinéraires différents ?
+expected_status: answered
+answer:
+  type: integer
+  value: '126'
+tolerance: exact
+interpretation:
+  model: C_9^5
+  assumptions: []
+gold_chunks:
+- ch1-s52
+required_tools:
+- combinations
+difficulty: 2
+source: course-adapted
+params:
+  a: 5
+  b: 4

@@ -1,0 +1,14 @@
+id: math-cp-040
+family: math-cp
+chapter: 1
+lang: en
+statement: During the school year, the 10 members of the chess club play a total of 900 games of chess during their practice matches. Each member plays against every other member $N$ times. What is the value of $N$?
+expected_status: answered
+answer:
+  type: integer
+  value: '20'
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

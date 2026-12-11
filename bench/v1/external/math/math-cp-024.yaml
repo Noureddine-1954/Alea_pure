@@ -1,0 +1,14 @@
+id: math-cp-024
+family: math-cp
+chapter: 2
+lang: en
+statement: If you flip a fair coin four times, what is the probability of flipping at least three heads in a row? Express your answer as a common fraction.
+expected_status: answered
+answer:
+  type: rational
+  value: 3/16
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

@@ -1,0 +1,14 @@
+id: math-cp-119
+family: math-cp
+chapter: 2
+lang: en
+statement: Mike draws five cards from a standard 52-card deck. What is the probability that he draws a card from at least three of the four suits? Express your answer as a simplified fraction.
+expected_status: answered
+answer:
+  type: rational
+  value: 507/595
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

@@ -1,0 +1,24 @@
+id: ch5-binom-exact-c044
+family: ch5-binom-exact
+chapter: 5
+lang: fr
+statement: On lance 5 fois un dé ; l'événement E « obtenir 3 ou 6 » a pour probabilité 1/3. Quelle est la probabilité que E se réalise exactement 2 fois ?
+expected_status: answered
+answer:
+  type: rational
+  value: 80/243
+tolerance: exact
+interpretation:
+  model: X ~ B(5, 1/3), P(X = 2)
+  assumptions:
+  - pièces indépendantes
+gold_chunks:
+- ch5-s13
+required_tools:
+- law_prob
+difficulty: 1
+source: course-adapted
+params:
+  n: 5
+  p: 1/3
+  k: 2

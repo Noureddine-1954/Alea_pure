@@ -1,0 +1,14 @@
+id: math-cp-086
+family: math-cp
+chapter: 1
+lang: en
+statement: In how many ways can 8 people be seated around a square table with 2 people on a side?  (Two configurations are considered equivalent if one is a rotation of another.)
+expected_status: answered
+answer:
+  type: integer
+  value: '10080'
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

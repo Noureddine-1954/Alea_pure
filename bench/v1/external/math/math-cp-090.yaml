@@ -1,0 +1,14 @@
+id: math-cp-090
+family: math-cp
+chapter: 1
+lang: en
+statement: A PE class has 12 students, 6 girls and 6 boys. The coach has 4 jerseys in each of 3 colors to mark 3 teams for a soccer tournament. If the coach wants at least one girl and at least one boy on each team, how many ways can he give out the jerseys? (Jerseys of the same color are indistinguishable.)
+expected_status: answered
+answer:
+  type: integer
+  value: '29700'
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

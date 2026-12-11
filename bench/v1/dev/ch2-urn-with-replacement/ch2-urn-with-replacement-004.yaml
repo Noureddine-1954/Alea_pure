@@ -1,0 +1,24 @@
+id: ch2-urn-with-replacement-004
+family: ch2-urn-with-replacement
+chapter: 2
+lang: fr
+statement: Une urne contient 1 boules rouges et 3 boules noires. On tire successivement trois boules en remettant chaque fois la boule tirée dans l'urne. Quelle est la probabilité d'obtenir au moins deux boules rouges ?
+expected_status: answered
+answer:
+  type: rational
+  value: 5/32
+tolerance: exact
+interpretation:
+  model: B(3, r/(r+b)), P(X >= 2)
+  assumptions:
+  - tirages avec remise, indépendants
+gold_chunks:
+- ch2-s24
+- ch5-s11
+required_tools:
+- law_prob
+difficulty: 1
+source: generated
+params:
+  r: 1
+  b: 3

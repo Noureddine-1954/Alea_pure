@@ -1,0 +1,25 @@
+id: ch2-tree-draws-c029
+family: ch2-tree-draws
+chapter: 2
+lang: fr
+statement: Un sac contient 4 jetons rouges et 6 verts. On tire deux jetons l'un après l'autre sans remise. Si le second jeton est rouge, quelle est la probabilité que le premier l'ait été aussi ?
+expected_status: answered
+answer:
+  type: rational
+  value: 1/3
+tolerance: exact
+interpretation:
+  model: 'tree + Bayes: P(R1 | R2) = P(R1 ∩ R2) / P(R2)'
+  assumptions:
+  - tirages sans remise
+gold_chunks:
+- ch2-s33
+- ch2-s36
+required_tools:
+- plot_tree
+- bayes
+difficulty: 2
+source: course-adapted
+params:
+  r: 4
+  b: 6

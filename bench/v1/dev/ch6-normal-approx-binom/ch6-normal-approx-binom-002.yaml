@@ -1,0 +1,25 @@
+id: ch6-normal-approx-binom-002
+family: ch6-normal-approx-binom
+chapter: 6
+lang: fr
+statement: On lance 625 fois une expérience dont la probabilité de succès est 1/5. Soit $X$ le nombre de succès. En utilisant l'approximation par la loi normale avec correction de continuité, calculer $P(X \le 120)$.
+expected_status: answered
+answer:
+  type: real
+  value: '0.3264'
+tolerance:
+  abs: 0.0002
+interpretation:
+  model: B(n, p) ≈ N(np, np(1-p)); P(X <= k) ≈ Φ((k + 0.5 - np)/√(np(1-p)))
+  assumptions: []
+gold_chunks:
+- ch6-s68
+- ch6-s69
+required_tools:
+- normal_approx
+difficulty: 3
+source: generated
+params:
+  n: 625
+  p: 1/5
+  k: 120

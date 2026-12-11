@@ -1,0 +1,23 @@
+id: ch1-committee-002
+family: ch1-committee
+chapter: 1
+lang: fr
+statement: Un club de 8 membres doit désigner un comité de 3 personnes (sans fonctions distinctes). Combien de comités différents peut-on former ?
+expected_status: answered
+answer:
+  type: integer
+  value: '56'
+tolerance: exact
+interpretation:
+  model: C_8^3
+  assumptions: []
+gold_chunks:
+- ch1-s52
+- ch1-s53
+required_tools:
+- combinations
+difficulty: 1
+source: generated
+params:
+  n: 8
+  p: 3

@@ -1,0 +1,23 @@
+id: ch1-grid-paths-004
+family: ch1-grid-paths
+chapter: 1
+lang: fr
+statement: Sur un quadrillage, on va du point $(0,0)$ au point $(3,3)$ en ne faisant que des pas d'une unité vers la droite ou vers le haut. Combien de chemins différents existe-t-il ?
+expected_status: answered
+answer:
+  type: integer
+  value: '20'
+tolerance: exact
+interpretation:
+  model: C_6^3
+  assumptions: []
+gold_chunks:
+- ch1-s52
+- ch1-s57
+required_tools:
+- combinations
+difficulty: 2
+source: generated
+params:
+  a: 3
+  b: 3

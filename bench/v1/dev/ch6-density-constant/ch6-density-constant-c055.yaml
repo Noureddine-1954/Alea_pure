@@ -1,0 +1,22 @@
+id: ch6-density-constant-c055
+family: ch6-density-constant
+chapter: 6
+lang: fr
+statement: Pour quelle valeur de c la fonction f(x) = c x sur [0, 2] (et 0 ailleurs) est-elle une densité de probabilité ?
+expected_status: answered
+answer:
+  type: expression
+  value: 1/2
+tolerance: exact
+interpretation:
+  model: ∫ f = 1
+  assumptions: []
+gold_chunks:
+- ch6-s7
+required_tools:
+- find_constant
+difficulty: 1
+source: course-adapted
+params:
+  k: 1
+  a: 2

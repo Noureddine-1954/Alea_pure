@@ -1,0 +1,22 @@
+id: ch5-binom-variance-c053
+family: ch5-binom-variance
+chapter: 5
+lang: fr
+statement: On jette une pièce équilibrée 100 fois et X compte les piles. Calculer V(X).
+expected_status: answered
+answer:
+  type: rational
+  value: '25'
+tolerance: exact
+interpretation:
+  model: V(X) = np(1 - p)
+  assumptions: []
+gold_chunks:
+- ch5-s15
+required_tools:
+- law_moments
+difficulty: 1
+source: course-adapted
+params:
+  n: 100
+  p: 1/2

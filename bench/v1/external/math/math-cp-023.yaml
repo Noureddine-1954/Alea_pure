@@ -1,0 +1,14 @@
+id: math-cp-023
+family: math-cp
+chapter: 2
+lang: en
+statement: I have two cubes such that, on each cube, three faces are painted red and three faces are painted white. If I roll each of the cubes once, what is the probability that they will land such that there is one red face and one white face up?
+expected_status: answered
+answer:
+  type: rational
+  value: 1/2
+tolerance: exact
+source: MATH
+params:
+  level: Level 3
+  type: Counting & Probability

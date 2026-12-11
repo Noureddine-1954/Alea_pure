@@ -1,0 +1,22 @@
+id: ch1-grid-paths-c012
+family: ch1-grid-paths
+chapter: 1
+lang: fr
+statement: Combien de chemins vont d'un coin à l'autre d'une grille 6 × 3 (pas unitaires vers la droite ou vers le haut) ?
+expected_status: answered
+answer:
+  type: integer
+  value: '84'
+tolerance: exact
+interpretation:
+  model: C_9^6
+  assumptions: []
+gold_chunks:
+- ch1-s52
+required_tools:
+- combinations
+difficulty: 2
+source: course-adapted
+params:
+  a: 6
+  b: 3

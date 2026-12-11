@@ -1,0 +1,23 @@
+id: ch6-density-constant-005
+family: ch6-density-constant
+chapter: 6
+lang: fr
+statement: Soit $X$ une variable aléatoire de densité $f(x) = c\,x^{3}$ si $0 \le x \le 1$ et $f(x) = 0$ sinon. Déterminer la constante $c$.
+expected_status: answered
+answer:
+  type: expression
+  value: '4'
+tolerance: exact
+interpretation:
+  model: ∫ f = 1
+  assumptions: []
+gold_chunks:
+- ch6-s6
+- ch6-s7
+required_tools:
+- find_constant
+difficulty: 1
+source: generated
+params:
+  k: 3
+  a: 1

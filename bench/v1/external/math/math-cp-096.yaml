@@ -1,0 +1,14 @@
+id: math-cp-096
+family: math-cp
+chapter: 2
+lang: en
+statement: A point $(x,y)$ is randomly selected such that $0 \le x \le 8$ and $0 \le y \le 4$. What is the probability that $x+y \le 4$? Express your answer as a common fraction.
+expected_status: answered
+answer:
+  type: rational
+  value: 1/4
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

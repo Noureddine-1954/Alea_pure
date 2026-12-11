@@ -1,0 +1,14 @@
+id: math-cp-021
+family: math-cp
+chapter: 2
+lang: en
+statement: Ryan has 3 red lava lamps and 3 blue lava lamps. He arranges them in a row on a shelf randomly, then turns 3 random lamps on. What is the probability that the leftmost lamp on the shelf is red, and the leftmost lamp which is turned on is also red?
+expected_status: answered
+answer:
+  type: rational
+  value: 7/20
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

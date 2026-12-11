@@ -1,0 +1,14 @@
+id: math-cp-050
+family: math-cp
+chapter: 2
+lang: en
+statement: An airline serves a dinner to all the passengers on an airplane. They get their choice of steak or fish. Three steak meals and three fish meals are set aside for the six-member crew. If the meals are distributed to the crew members randomly, what is the probability that both pilots get the fish?
+expected_status: answered
+answer:
+  type: rational
+  value: 1/5
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

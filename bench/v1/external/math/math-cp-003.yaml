@@ -1,0 +1,14 @@
+id: math-cp-003
+family: math-cp
+chapter: 2
+lang: en
+statement: In the game of Twister, a spinner randomly selects either an arm or a leg, and also selects one of four colors, one of which is red, each with equal probability, and players have to move the appropriate body part to the appropriately colored spot on the ground. There are four players. Each player spins once, and makes the move the spinner selects. What is the probability that in these four spins, there will be exactly two moves to a red spot, and the body part selected to move will be an arm exactly $3$ times?
+expected_status: answered
+answer:
+  type: rational
+  value: 27/512
+tolerance: exact
+source: MATH
+params:
+  level: Level 5
+  type: Counting & Probability

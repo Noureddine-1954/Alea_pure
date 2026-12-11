@@ -1,0 +1,22 @@
+id: ch1-committee-c008
+family: ch1-committee
+chapter: 1
+lang: fr
+statement: Combien de mélanges de deux couleurs différentes peut-on faire avec 5 couleurs de peinture ?
+expected_status: answered
+answer:
+  type: integer
+  value: '10'
+tolerance: exact
+interpretation:
+  model: C_5^2
+  assumptions: []
+gold_chunks:
+- ch1-s55
+required_tools:
+- combinations
+difficulty: 1
+source: course-adapted
+params:
+  n: 5
+  p: 2

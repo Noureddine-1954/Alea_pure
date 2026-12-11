@@ -1,0 +1,25 @@
+id: ch5-binom-exact-002
+family: ch5-binom-exact
+chapter: 5
+lang: fr
+statement: Une machine produit des pièces dont une proportion 1/10 est défectueuse, indépendamment les unes des autres. On prélève 7 pièces. Quelle est la probabilité d'obtenir exactement 0 pièce(s) défectueuse(s) ?
+expected_status: answered
+answer:
+  type: rational
+  value: 4782969/10000000
+tolerance: exact
+interpretation:
+  model: X ~ B(7, 1/10), P(X = 0)
+  assumptions:
+  - pièces indépendantes
+gold_chunks:
+- ch5-s11
+- ch5-s12
+required_tools:
+- law_prob
+difficulty: 1
+source: generated
+params:
+  n: 7
+  p: 1/10
+  k: 0

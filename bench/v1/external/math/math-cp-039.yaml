@@ -1,0 +1,14 @@
+id: math-cp-039
+family: math-cp
+chapter: 1
+lang: en
+statement: How many unique diagonals can be drawn in a five-sided convex polygon?
+expected_status: answered
+answer:
+  type: integer
+  value: '5'
+tolerance: exact
+source: MATH
+params:
+  level: Level 2
+  type: Counting & Probability

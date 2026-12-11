@@ -1,0 +1,26 @@
+id: ch6-density-median-005
+family: ch6-density-median
+chapter: 6
+lang: fr
+statement: Soit $X$ une variable aléatoire de densité $f(x) = c\,x^{1}$ si $0 \le x \le 3$ et $f(x) = 0$ sinon, où $c$ est la constante qui fait de $f$ une densité. Déterminer la médiane de $X$.
+expected_status: answered
+answer:
+  type: expression
+  value: 3*sqrt(2)/2
+tolerance:
+  rel: 1.0e-06
+interpretation:
+  model: F(m) = 1/2
+  assumptions: []
+gold_chunks:
+- ch6-s11
+- ch6-s21
+required_tools:
+- find_constant
+- make_density
+- quantile
+difficulty: 2
+source: generated
+params:
+  k: 1
+  a: 3

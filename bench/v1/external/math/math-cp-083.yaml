@@ -1,0 +1,14 @@
+id: math-cp-083
+family: math-cp
+chapter: 1
+lang: en
+statement: What is the nearest integer to $(5+2\sqrt7)^4$?
+expected_status: answered
+answer:
+  type: integer
+  value: '11218'
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

@@ -1,0 +1,14 @@
+id: math-cp-066
+family: math-cp
+chapter: 2
+lang: en
+statement: I have an unfair coin that lands as heads with probability of $\dfrac{2}{3}$. If I flip the coin 5 times, what is the probability that I get exactly two heads?
+expected_status: answered
+answer:
+  type: rational
+  value: 40/243
+tolerance: exact
+source: MATH
+params:
+  level: Level 3
+  type: Counting & Probability

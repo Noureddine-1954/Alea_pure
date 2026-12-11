@@ -1,0 +1,24 @@
+id: math-cp-150
+family: math-cp
+chapter: 1
+lang: en
+statement: 'How many different rectangles are in the figure? [asy]
+
+  defaultpen(linewidth(0.8));
+
+  draw((0,0)--(0,5)--(8,5)--(8,0)--cycle);
+
+  draw((0,3)--(8,3));
+
+  draw((6,5)--(6,0));
+
+  [/asy]'
+expected_status: answered
+answer:
+  type: integer
+  value: '9'
+tolerance: exact
+source: MATH
+params:
+  level: Level 2
+  type: Counting & Probability

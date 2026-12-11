@@ -1,0 +1,25 @@
+id: ch2-cards-ace-c023
+family: ch2-cards-ace
+chapter: 2
+lang: fr
+statement: Une main de 3 cartes est distribuée à partir d'un jeu de 32. Quelle est la probabilité qu'elle contienne au moins un as ?
+expected_status: answered
+answer:
+  type: rational
+  value: 421/1240
+tolerance: exact
+interpretation:
+  model: 1 - C_28^3 / C_32^3
+  assumptions:
+  - tirage simultané (sans remise)
+  - toutes les mains équiprobables
+gold_chunks:
+- ch2-s22
+required_tools:
+- combinations
+- make_space
+- prob_event
+difficulty: 2
+source: course-adapted
+params:
+  h: 3

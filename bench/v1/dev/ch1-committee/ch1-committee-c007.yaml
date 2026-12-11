@@ -1,0 +1,22 @@
+id: ch1-committee-c007
+family: ch1-committee
+chapter: 1
+lang: fr
+statement: Une loterie tire 5 boules parmi 30 numérotées. Combien de tirages (sans ordre) sont possibles ?
+expected_status: answered
+answer:
+  type: integer
+  value: '142506'
+tolerance: exact
+interpretation:
+  model: C_30^5
+  assumptions: []
+gold_chunks:
+- ch1-s57
+required_tools:
+- combinations
+difficulty: 1
+source: course-adapted
+params:
+  n: 30
+  p: 5

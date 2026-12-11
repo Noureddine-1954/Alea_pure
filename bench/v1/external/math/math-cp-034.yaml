@@ -1,0 +1,14 @@
+id: math-cp-034
+family: math-cp
+chapter: 2
+lang: en
+statement: A magician designed an unfair coin so that the probability of getting a Head on a flip is $60\%$. If he flips the coin three times, what is the probability that he flips more Heads than Tails? Express your answer as a common fraction.
+expected_status: answered
+answer:
+  type: rational
+  value: 81/125
+tolerance: exact
+source: MATH
+params:
+  level: Level 4
+  type: Counting & Probability

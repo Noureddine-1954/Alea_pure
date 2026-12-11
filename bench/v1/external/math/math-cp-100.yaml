@@ -1,0 +1,14 @@
+id: math-cp-100
+family: math-cp
+chapter: 1
+lang: en
+statement: Find the value of $2\left(\frac{7!}{3!4!}\right)$
+expected_status: answered
+answer:
+  type: integer
+  value: '70'
+tolerance: exact
+source: MATH
+params:
+  level: Level 1
+  type: Counting & Probability

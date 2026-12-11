@@ -1,0 +1,28 @@
+id: ch4-game-variance-001
+family: ch4-game-variance
+chapter: 4
+lang: fr
+statement: 'On lance un dé équilibré. Un joueur mise 2 dirham(s) : s''il obtient 2, il récupère sa mise et gagne 3 dirham(s) ; sinon il perd sa mise. Soit $G$ le gain algébrique du joueur. Calculer la variance $V(G)$.'
+expected_status: answered
+answer:
+  type: rational
+  value: 125/36
+tolerance: exact
+interpretation:
+  model: V(G) = E(G²) - E(G)²
+  assumptions:
+  - dé équilibré
+gold_chunks:
+- ch3-s9
+- ch4-s20
+- ch4-s22
+required_tools:
+- make_rv
+- variance
+difficulty: 2
+source: generated
+params:
+  S:
+  - 2
+  win: 3
+  bet: 2
