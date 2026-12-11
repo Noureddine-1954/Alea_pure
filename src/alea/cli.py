@@ -26,6 +26,41 @@ def corpus_dedupe(render: bool = typer.Option(False, help="Also render kept slid
             render_slides(course_dir() / f"Chapitre{c}.pdf", slides, ROOT / "corpus" / "images")
 
 
+@corpus_app.command("index")
+def corpus_index():
+    """Chunk the clean Markdown, write corpus/index/chunks.jsonl and time the BM25 build."""
+    import time
+
+    from alea import ROOT
+    from alea.rag.chunk import build_chunks, write_chunks
+    from alea.rag.index import Index
+
+    t = time.perf_counter()
+    chunks = build_chunks()
+    Index(chunks)
+    write_chunks(chunks, ROOT / "corpus" / "index" / "chunks.jsonl")
+    typer.echo(f"{len(chunks)} chunks indexed in {time.perf_counter() - t:.2f} s")
+
+
+@corpus_app.command("search")
+def corpus_search(query: str, k: int = 5, ranker: str = "balanced"):
+    """Print the top-k course chunks for a query."""
+    from alea.rag.index import default_index
+    from alea.rag.rank import RANKERS
+
+    for c in RANKERS[ranker](default_index(), query, k):
+        typer.echo(f"[{c.id}] ({c.kind}) {c.title}: {c.text[:100].replace(chr(10), ' ')}")
+
+
+@corpus_app.command("recall")
+def corpus_recall(k: int = 5):
+    """Recall@k of concepts per ranker on bench/v1/retrieval/queries.yaml."""
+    from alea.rag.evaluate import recall
+
+    for name, r in recall(k=k).items():
+        typer.echo(f"{name:9} " + "  ".join(f"{m}@{k} = {v:.0%}" for m, v in r.items()))
+
+
 @tools_app.command("list")
 def tools_list(schema: bool = typer.Option(False, help="Print the OpenAI-style JSON definitions.")):
     """List the registered tools by group."""

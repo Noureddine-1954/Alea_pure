@@ -1,0 +1,60 @@
+# Concepts and related tools per slide range (filled by the coding agent; HUMAN_TODO #3: review).
+# A chunk gets the union of every entry whose range contains its first slide.
+- {ids: ch1-s5..s13, concepts: [ensembles], tools: []}
+- {ids: ch1-s14..s14, concepts: [ensembles, de_morgan], tools: []}
+- {ids: ch1-s15..s16, concepts: [inclusion_exclusion, cardinal], tools: [inclusion_exclusion, plot_venn]}
+- {ids: ch1-s17..s17, concepts: [produit_cartesien, cardinal], tools: [arrangements]}
+- {ids: ch1-s18..s18, concepts: [ensemble_parties, cardinal], tools: []}
+- {ids: ch1-s19..s22, concepts: [ensembles, inclusion_exclusion], tools: [inclusion_exclusion, plot_venn]}
+- {ids: ch1-s24..s29, concepts: [denombrement, principe_multiplication, factorielle], tools: [factorial, arrangements]}
+- {ids: ch1-s30..s40, concepts: [denombrement, arrangement], tools: [arrangements]}
+- {ids: ch1-s41..s51, concepts: [denombrement, permutation, factorielle], tools: [permutations, factorial]}
+- {ids: ch1-s52..s62, concepts: [denombrement, combinaison], tools: [combinations]}
+- {ids: ch2-s4..s12, concepts: [univers, evenement], tools: [make_space, make_event, set_op]}
+- {ids: ch2-s13..s16, concepts: [tribu, univers], tools: []}
+- {ids: ch2-s17..s21, concepts: [probabilite, axiomes], tools: [make_space, prob_event]}
+- {ids: ch2-s22..s23, concepts: [equiprobabilite, probabilite], tools: [make_space, make_event, prob_event]}
+- {ids: ch2-s24..s28, concepts: [independance], tools: [check_independence]}
+- {ids: ch2-s29..s35, concepts: [probabilite_conditionnelle], tools: [conditional_prob, plot_tree]}
+- {ids: ch2-s36..s41, concepts: [bayes, probabilites_totales, probabilite_conditionnelle], tools: [bayes, total_probability, plot_tree]}
+- {ids: ch3-s4..s16, concepts: [variable_aleatoire], tools: [rv_from_space, make_rv]}
+- {ids: ch3-s17..s20, concepts: [variable_aleatoire, loi_probabilite], tools: [make_rv, rv_from_space, pmf]}
+- {ids: ch3-s21..s21, concepts: [fonction_repartition], tools: [cdf, plot_distribution]}
+- {ids: ch3-s22..s22, concepts: [variable_aleatoire, densite], tools: []}
+- {ids: ch4-s3..s8, concepts: [variable_aleatoire, loi_probabilite], tools: [make_rv, rv_from_space, pmf, plot_distribution]}
+- {ids: ch4-s9..s13, concepts: [fonction_repartition], tools: [cdf, plot_distribution]}
+- {ids: ch4-s14..s15, concepts: [fonction_va, loi_probabilite], tools: [rv_from_function]}
+- {ids: ch4-s16..s18, concepts: [esperance], tools: [expectation]}
+- {ids: ch4-s19..s19, concepts: [moments], tools: [moment]}
+- {ids: ch4-s20..s23, concepts: [variance, esperance], tools: [variance, std, expectation]}
+- {ids: ch4-s24..s28, concepts: [loi_conjointe], tools: [make_joint, plot_joint]}
+- {ids: ch4-s29..s31, concepts: [loi_marginale, loi_conjointe], tools: [marginal]}
+- {ids: ch4-s32..s34, concepts: [loi_conditionnelle, loi_conjointe], tools: [conditional_law]}
+- {ids: ch4-s35..s36, concepts: [independance, loi_conjointe], tools: [joint_independent]}
+- {ids: ch4-s37..s38, concepts: [loi_somme], tools: [sum_independent]}
+- {ids: ch4-s39..s40, concepts: [loi_produit], tools: [product_independent]}
+- {ids: ch4-s41..s46, concepts: [covariance, variance], tools: [covariance, correlation, joint_independent]}
+- {ids: ch5-s3..s4, concepts: [loi_uniforme_discrete], tools: [law_prob, law_moments]}
+- {ids: ch5-s6..s8, concepts: [bernoulli], tools: [law_prob, law_moments]}
+- {ids: ch5-s10..s17, concepts: [binomiale, bernoulli], tools: [law_prob, law_moments]}
+- {ids: ch5-s19..s21, concepts: [poisson], tools: [law_prob, law_moments]}
+- {ids: ch5-s22..s23, concepts: [approximation_poisson, poisson, binomiale], tools: [poisson_approx_binomial, law_prob]}
+- {ids: ch5-s25..s30, concepts: [geometrique], tools: [law_prob, law_moments]}
+- {ids: ch5-s32..s34, concepts: [hypergeometrique, binomiale], tools: [law_prob, law_moments]}
+- {ids: ch5-s35..s35, concepts: [loi_uniforme_discrete, bernoulli, binomiale, poisson, geometrique, hypergeometrique, esperance, variance], tools: [law_moments, law_prob]}
+- {ids: ch6-s3..s10, concepts: [densite, variable_aleatoire], tools: [make_density, find_constant, prob_interval]}
+- {ids: ch6-s11..s14, concepts: [fonction_repartition, densite], tools: [cdf_continuous, make_density]}
+- {ids: ch6-s15..s16, concepts: [esperance, densite], tools: [expectation_continuous]}
+- {ids: ch6-s17..s19, concepts: [variance, densite], tools: [variance_continuous]}
+- {ids: ch6-s20..s20, concepts: [moments, densite], tools: [expectation_continuous]}
+- {ids: ch6-s21..s23, concepts: [densite, fonction_repartition, esperance, variance], tools: [make_density, cdf_continuous, expectation_continuous, variance_continuous]}
+- {ids: ch6-s24..s27, concepts: [covariance, matrice_covariance], tools: [covariance, correlation]}
+- {ids: ch6-s28..s30, concepts: [densite, fonction_repartition, esperance], tools: [make_density, cdf_continuous, expectation_continuous]}
+- {ids: ch6-s31..s35, concepts: [loi_uniforme], tools: [law_prob_continuous, law_moments_continuous]}
+- {ids: ch6-s36..s38, concepts: [exponentielle], tools: [law_prob_continuous, law_moments_continuous, exponential_memoryless]}
+- {ids: ch6-s39..s41, concepts: [gamma, exponentielle], tools: [law_prob_continuous, law_moments_continuous]}
+- {ids: ch6-s42..s52, concepts: [normale], tools: [law_prob_continuous, standardize_normal, law_quantile_continuous]}
+- {ids: ch6-s53..s55, concepts: [khi_deux], tools: [law_prob_continuous, law_moments_continuous]}
+- {ids: ch6-s56..s58, concepts: [student], tools: [law_prob_continuous, law_moments_continuous]}
+- {ids: ch6-s59..s66, concepts: [convergence], tools: [simulate]}
+- {ids: ch6-s67..s71, concepts: [approximation_normale, convergence, poisson, binomiale], tools: [normal_approx, poisson_approx_binomial]}

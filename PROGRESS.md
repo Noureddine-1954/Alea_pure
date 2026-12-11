@@ -1,8 +1,8 @@
 # ALEA progress
 ## Current state
-M0-M3 done: skeleton, corpus, glossary, exact engine, tool layer (55 tools, pydantic schemas, validator, store) and figures. Next: M4 retrieval.
+M0-M4 done: corpus, engine, 55 tools + figures, retrieval (235 chunks, BM25 standard/balanced, recall@5 concepts 90% on 30 queries). Next: M5 agent.
 ## Next step
-M4.1: chunker (src/alea/rag/chunk.py) with concepts/related_tools metadata.
+M5.1: openai_compat adapter + agent loop (caps 12 calls, 2 retries), alea_final parser, JSONL traces.
 ## Milestones
 - [x] M0.1 Layout, uv project, ruff, pytest, CLAUDE.md, .env.example, .gitignore
 - [x] M0.2 Makefile (all targets), `alea --help`, GitHub Actions CI
@@ -24,9 +24,9 @@ M4.1: chunker (src/alea/rag/chunk.py) with concepts/related_tools metadata.
 - [x] M3.1 pydantic schemas, registry, validator, store, errors
 - [x] M3.2 viz: distributions, tree, venn, joint, convergence (PNG+SVG)
 - [x] M3.3 `alea tools list/call`; 55 tools x valid/invalid/exact-error tests; plot snapshots
-- [ ] M4.1 chunker + metadata (concepts/related_tools)
-- [ ] M4.2 BM25 index, standard + balanced rankers, FR-EN expansion, `alea corpus search`
-- [ ] M4.3 30 labeled queries, recall@5 report
+- [x] M4.1 chunker + metadata (concepts/related_tools)
+- [x] M4.2 BM25 index, standard + balanced rankers, FR-EN expansion, `alea corpus search`
+- [x] M4.3 30 labeled queries, recall@5 report
 - [ ] M5.1 openai_compat adapter, settings s1-s4 yaml, model configs
 - [ ] M5.2 loop with caps/retries, alea_final parser, JSONL trace
 - [ ] M5.3 FR/EN prompts, `alea solve`, `alea chat`
@@ -52,3 +52,4 @@ M4.1: chunker (src/alea/rag/chunk.py) with concepts/related_tools metadata.
 (see HUMAN_TODO.md)
 ## Measured facts
 - 2026-12-11: 406 tests, engine coverage 97%. Full tool schema = 33.6 KB JSON (~8k tokens): too big for the 4B at ctx 8192, see M5.
+- 2026-12-11: index build 0.07 s; recall@5 concepts standard 90%, balanced 90% (30 agent-labeled queries).

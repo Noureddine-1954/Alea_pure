@@ -181,3 +181,9 @@ sample,échantillon
 population,population
 simulation,simulation
 frequency,fréquence
+binomial,binomiale
+geometric,géométrique
+hypergeometric,hypergéométrique
+exponential,exponentielle
+normal,normale
+uniform,uniforme
