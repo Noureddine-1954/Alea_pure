@@ -7,7 +7,7 @@ M1.1: implement `alea corpus dedupe --render` (PyMuPDF, footer "k / N") and chec
 - [x] M0.1 Layout, uv project, ruff, pytest, CLAUDE.md, .env.example, .gitignore
 - [x] M0.2 Makefile (all targets), `alea --help`, GitHub Actions CI
 - [x] M1.1 `alea corpus dedupe` + PNG rendering (expect 62/41/22/46/35/71)
-- [ ] M1.2 Transcribe ch1
+- [x] M1.2 Transcribe ch1
 - [ ] M1.3 Transcribe ch2
 - [ ] M1.4 Transcribe ch3
 - [ ] M1.5 Transcribe ch4
