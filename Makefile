@@ -9,7 +9,7 @@ LLAMA_DIR ?= $(GOINFRE)/llama.cpp
 MODELS_DIR ?= $(GOINFRE)/models
 MODEL_4B_REPO ?= unsloth/Qwen3.5-4B-GGUF
 MODEL_4B_FILE ?= Qwen3.5-4B-Q4_K_M.gguf
-CTX ?= 8192
+CTX ?= 16384
 NGL ?= 99
 PORT ?= 8080
 MODEL ?= qwen35-4b
@@ -41,14 +41,14 @@ format: ## Ruff autofix + format
 
 check: lint test ## Lint + tests
 
-llama: ## Download llama.cpp release (Vulkan if available, else CPU) into /goinfre
-	bash scripts/get_llama.sh $(LLAMA_DIR)
+llama: ## Download llama.cpp release (Vulkan build, pinned tag) into /goinfre
+	LLAMA_DIR=$(LLAMA_DIR) bash scripts/get_llama.sh
 
 model-4b: ## Download Qwen 3.5 4B GGUF and record its SHA-256
-	bash scripts/get_model.sh $(MODEL_4B_REPO) $(MODEL_4B_FILE) $(MODELS_DIR)
+	MODELS_DIR=$(MODELS_DIR) MODEL_4B_REPO=$(MODEL_4B_REPO) MODEL_4B_FILE=$(MODEL_4B_FILE) bash scripts/get_model.sh
 
 serve-local: ## Start llama-server on :8080 with the 4B model
-	bash scripts/serve_local.sh $(LLAMA_DIR) $(MODELS_DIR)/$(MODEL_4B_FILE) $(PORT) $(CTX) $(NGL)
+	LLAMA_DIR=$(LLAMA_DIR) MODELS_DIR=$(MODELS_DIR) MODEL_4B_FILE=$(MODEL_4B_FILE) PORT=$(PORT) CTX=$(CTX) NGL=$(NGL) bash scripts/serve_local.sh
 
 corpus: ## Dedupe slides, render PNGs, build the retrieval index
 	$(UV) alea corpus dedupe --render

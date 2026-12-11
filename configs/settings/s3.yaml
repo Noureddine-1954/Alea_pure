@@ -1,0 +1,7 @@
+name: s3
+rag: false
+tools: true
+k: 5
+ranker: balanced
+max_tool_calls: 12
+max_retries: 2

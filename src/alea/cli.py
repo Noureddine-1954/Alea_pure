@@ -92,16 +92,90 @@ def tools_call(
     )
 
 
-@app.command()
-def solve(problem: str, model: str = "qwen35-4b", setting: str = "s4", lang: str = "fr"):
-    """Solve one problem and print the answer."""
-    raise typer.Exit("not implemented yet")
+def _show(rec: dict, verbose: bool) -> None:
+    if verbose:
+        for c in rec["tool_calls"]:
+            mark = "ERR" if c["is_error"] else "ok "
+            out = (
+                c["result"].get("error")
+                or c["result"].get("exact")
+                or c["result"].get("caption", "")
+            )
+            typer.echo(f"  [{mark}] {c['name']}({c['arguments']}) -> {out}")
+    typer.echo(rec["answer_text"])
+    typer.echo(
+        f"\nstatus={rec['status']} tools={len(rec['tool_calls'])} tokens={rec['tokens']} time={rec['seconds']}s"
+        + (f" error={rec['error']}" if rec["error"] else "")
+    )
 
 
 @app.command()
-def chat(model: str = "qwen35-4b", setting: str = "s4", lang: str = "fr"):
-    """Interactive chat in the terminal."""
-    raise typer.Exit("not implemented yet")
+def solve(
+    problem: str,
+    model: str = "qwen35-4b",
+    setting: str = "s4",
+    lang: str = "fr",
+    trace: str = typer.Option("runs/solve/traces.jsonl", help="JSONL file to append the trace to"),
+    verbose: bool = typer.Option(True, help="Print tool calls"),
+):
+    """Solve one problem and print the answer (the trace goes to a JSONL file)."""
+    from pathlib import Path
+
+    from alea.agent.loop import solve as run
+
+    _show(
+        run(
+            problem,
+            model,
+            setting,
+            lang,
+            trace_path=Path(trace),
+            fig_dir=Path(trace).parent / "figures",
+        ),
+        verbose,
+    )
+
+
+@app.command()
+def chat(
+    model: str = "qwen35-4b",
+    setting: str = "s4",
+    lang: str = "fr",
+    trace: str = "runs/chat/traces.jsonl",
+):
+    """Interactive chat in the terminal (empty line or Ctrl-D to quit)."""
+    from pathlib import Path
+
+    from alea.agent.config import model_config
+    from alea.agent.loop import make_adapter
+    from alea.agent.loop import solve as run
+    from alea.tools import Context
+
+    adapter = make_adapter(model_config(model))
+    ctx = Context(lang=lang, fig_dir=Path(trace).parent / "figures")
+    history: list[dict] = []
+    while True:
+        try:
+            q = input("> ").strip()
+        except EOFError:
+            break
+        if not q:
+            break
+        rec = run(
+            q,
+            model,
+            setting,
+            lang,
+            adapter=adapter,
+            trace_path=Path(trace),
+            history=history,
+            ctx=ctx,
+        )
+        _show(rec, True)
+        history += [
+            {"role": "user", "content": q},
+            {"role": "assistant", "content": rec["answer_text"]},
+        ]
 
 
 if __name__ == "__main__":

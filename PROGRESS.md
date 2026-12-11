@@ -1,8 +1,8 @@
 # ALEA progress
 ## Current state
-M0-M4 done: corpus, engine, 55 tools + figures, retrieval (235 chunks, BM25 standard/balanced, recall@5 concepts 90% on 30 queries). Next: M5 agent.
+M0-M5 done: corpus, engine, 55 tools + figures, retrieval, agent loop (S1-S4, caps, retries, alea_final, JSONL traces), local 4B on Vulkan. Next: M6 benchmark.
 ## Next step
-M5.1: openai_compat adapter + agent loop (caps 12 calls, 2 retries), alea_final parser, JSONL traces.
+M6.1: problem schema + linter + family generators (>= 40 families) in src/alea/bench/families; independent keys in bench/keys (no alea.engine import).
 ## Milestones
 - [x] M0.1 Layout, uv project, ruff, pytest, CLAUDE.md, .env.example, .gitignore
 - [x] M0.2 Makefile (all targets), `alea --help`, GitHub Actions CI
@@ -27,10 +27,10 @@ M5.1: openai_compat adapter + agent loop (caps 12 calls, 2 retries), alea_final 
 - [x] M4.1 chunker + metadata (concepts/related_tools)
 - [x] M4.2 BM25 index, standard + balanced rankers, FR-EN expansion, `alea corpus search`
 - [x] M4.3 30 labeled queries, recall@5 report
-- [ ] M5.1 openai_compat adapter, settings s1-s4 yaml, model configs
-- [ ] M5.2 loop with caps/retries, alea_final parser, JSONL trace
-- [ ] M5.3 FR/EN prompts, `alea solve`, `alea chat`
-- [ ] M5.4 make llama / model-4b / serve-local on the iMac; verify dice S4, clarify, retry
+- [x] M5.1 openai_compat adapter, settings s1-s4 yaml, model configs
+- [x] M5.2 loop with caps/retries, alea_final parser, JSONL trace
+- [x] M5.3 FR/EN prompts, `alea solve`, `alea chat`
+- [x] M5.4 make llama / model-4b / serve-local on the iMac; verify dice S4, clarify, retry
 - [ ] M6.1 problem schema + linter
 - [ ] M6.2 independent key checkers + Monte Carlo
 - [ ] M6.3 family generators (>=40, aim 60)
@@ -53,3 +53,5 @@ M5.1: openai_compat adapter + agent loop (caps 12 calls, 2 retries), alea_final 
 ## Measured facts
 - 2026-12-11: 406 tests, engine coverage 97%. Full tool schema = 33.6 KB JSON (~8k tokens): too big for the 4B at ctx 8192, see M5.
 - 2026-12-11: index build 0.07 s; recall@5 concepts standard 90%, balanced 90% (30 agent-labeled queries).
+- 2026-12-11: llama.cpp b13171 Vulkan + Qwen3.5-4B-Q4_K_M (sha256 00fe7986…a4) on the iMac, ctx 16384: prompt 180 tok/s, generation 25.5 tok/s. S4 prompt = 9518 tokens.
+- 2026-12-11: M5 checks with the real 4B (runs/dev/m5.jsonl, not committed): dice Var(G) in S4 answered 8/9 via make_rv → expectation → variance (110 s); loaded die without masses → clarify; forced invalid make_rv rejected twice, then corrected and logged. Before the "exact fractions" prompt line the model passed 0.333333 and wrote a final value (13/6) that matched no tool result: the S4 provenance grader (M7) must catch that.
