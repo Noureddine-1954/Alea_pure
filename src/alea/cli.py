@@ -26,6 +26,37 @@ def corpus_dedupe(render: bool = typer.Option(False, help="Also render kept slid
             render_slides(course_dir() / f"Chapitre{c}.pdf", slides, ROOT / "corpus" / "images")
 
 
+@tools_app.command("list")
+def tools_list(schema: bool = typer.Option(False, help="Print the OpenAI-style JSON definitions.")):
+    """List the registered tools by group."""
+    import json
+
+    from alea.tools import TOOLS, openai_tools
+
+    if schema:
+        typer.echo(json.dumps(openai_tools(include_ui_only=True), indent=2, ensure_ascii=False))
+        return
+    for t in TOOLS.values():
+        flag = " (UI only)" if t.ui_only else ""
+        typer.echo(f"{t.group:16} {t.name:26} {t.description}{flag}")
+
+
+@tools_app.command("call")
+def tools_call(
+    name: str, args: str = typer.Argument("{}", help="JSON arguments"), lang: str = "fr"
+):
+    """Call one tool with JSON arguments and print the JSON result."""
+    import json
+
+    from alea.tools import Context, call
+
+    typer.echo(
+        json.dumps(
+            call(name, args, Context(lang=lang), allow_ui_only=True), indent=2, ensure_ascii=False
+        )
+    )
+
+
 @app.command()
 def solve(problem: str, model: str = "qwen35-4b", setting: str = "s4", lang: str = "fr"):
     """Solve one problem and print the answer."""
