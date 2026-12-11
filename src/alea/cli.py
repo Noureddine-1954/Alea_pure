@@ -207,6 +207,53 @@ def eval_judge(run_id: str, judge_model: str = "gpt-oss-20b", limit: int = typer
     typer.echo(f"judged {n} new items into {out}")
 
 
+@eval_app.command("taxonomy")
+def eval_taxonomy(
+    run_id: str,
+    judge_model: str = typer.Option(None, help="use this judge file for wrong-model vs arithmetic"),
+):
+    """Error taxonomy of failures: reports/<run>/errors.csv (auto category + empty human column) and counts."""
+    import json
+
+    from alea.eval import taxonomy
+    from alea.eval.report import REPORTS, load_rows
+    from alea.eval.runner import RUNS
+
+    rows, recs = load_rows(run_id)
+    judges = {}
+    jf = RUNS / run_id / f"judge-{judge_model}.jsonl" if judge_model else None
+    if jf and jf.exists():
+        judges = {(j := json.loads(x))["key"]: j for x in jf.read_text().splitlines()}
+    out = REPORTS / run_id / "errors.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    for (m, s, cat), n in sorted(taxonomy.write(rows, recs, out, judges).items()):
+        typer.echo(f"{m}/{s}: {cat}: {n}")
+    typer.echo(f"wrote {out}")
+
+
+@eval_app.command("abstention")
+def eval_abstention(run_id: str, loss_wrong: float = 1.0, loss_abstain: float = 0.3):
+    """Held-out Beta(1,1) success predictions, Brier score, and the effect of the abstention rule (dev only)."""
+    from alea.eval.abstention import evaluate
+    from alea.eval.report import load_rows
+
+    rows, _ = load_rows(run_id)
+    for k, v in evaluate(rows, loss_wrong, loss_abstain).items():
+        typer.echo(f"{k}: {v}")
+
+
+@app.command()
+def export(trace: str, index: int = -1, out: str = "runs/export/solution.pdf"):
+    """Export one solution of a trace JSONL (default: the last one) as a PDF."""
+    import json
+    from pathlib import Path
+
+    from alea.export import to_pdf
+
+    lines = [x for x in Path(trace).read_text(encoding="utf-8").splitlines() if x.strip()]
+    typer.echo(f"wrote {to_pdf(json.loads(lines[index]), out)}")
+
+
 @tools_app.command("list")
 def tools_list(schema: bool = typer.Option(False, help="Print the OpenAI-style JSON definitions.")):
     """List the registered tools by group."""

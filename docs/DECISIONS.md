@@ -12,3 +12,6 @@
 - 2026-12-11 · Chapters 3 and 4 share the `ch4-*` family prefix (chapter 3 has definitions only; its examples are random variables of chapter 4 type).
 - 2026-12-11 · Course-adapted problems live as statements + params in `bench/v1/sources/course_adapted.yaml`; their answers are always computed by `alea.bench.keys`, never typed by hand. Side-set twins and chat turns do the same through `key: {family, params}` and only use dev families.
 - 2026-12-11 · Figures side set has 32 items (plan: 30).
+- 2026-12-11 · Grading: in S3/S4 an answer counts as correct only if its value equals a result of a successful tool call (provenance); the report also shows raw accuracy without that rule. Expression keys accept an exact symbolic match or a decimal within 1e-6 relative; rational keys need exact equality (decimals are parsed as exact rationals, so 0.888889 is not 8/9).
+- 2026-12-11 · Kaggle bundles have no .git: `scripts/kaggle_bundle.sh` writes a COMMIT file that traces use, so merge can still check commits.
+- 2026-12-11 · `search_course` is offered only when the UI passes a search function; the experiment path never sees it (tested).

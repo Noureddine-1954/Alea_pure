@@ -1,0 +1,25 @@
+{
+ "qwen35-4b/s1": {
+  "N": 13,
+  "correct": 12,
+  "answered": 13,
+  "accuracy": 0.9230769230769231,
+  "accuracy_when_answering": 0.9230769230769231,
+  "coverage": 1.0,
+  "raw_accuracy": 0.9230769230769231,
+  "provenance_fail": 0,
+  "tool_validity": null,
+  "tool_calls_per_problem": 0.0,
+  "retries": 0,
+  "cap_hits": 0,
+  "errors": 0,
+  "clarify_precision": null,
+  "clarify_recall": null,
+  "recall5_chunks": null,
+  "tokens_in": 657.0,
+  "tokens_out": 936.0,
+  "latency_p50": 29.995,
+  "latency_p90": 44.64340000000001,
+  "figures_ok": null
+ }
+}

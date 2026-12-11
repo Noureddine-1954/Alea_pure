@@ -1,0 +1,16 @@
+# Frozen configuration for the locked test (M10).
+# STATUS: draft. The values below are the current dev defaults, NOT yet chosen from dev results.
+# Freeze only after the M9 dev runs (HUMAN_TODO), then set status: frozen, date and commit, and change nothing afterwards.
+status: draft
+frozen_on: null          # YYYY-MM-DD
+commit: null             # git rev-parse HEAD at freeze time
+test_hashes: bench/test_hashes.txt
+models: [qwen35-4b, qwen35-9b, gpt-oss-20b]   # configs/models/<name>.yaml, temperature 0, seed 0
+settings: [s1, s2, s3, s4]                    # configs/settings/<name>.yaml
+ranker: balanced         # standard | balanced, chosen on dev (bench/v1/retrieval + dev runs)
+k: 5
+caps: {max_tool_calls: 12, max_retries: 2, format_retries: 1}
+prompts: {core: core_{lang}.md, tools: tools_{lang}.md, rag: rag_{lang}.md}
+judges: {qwen: gpt-oss-20b, gpt-oss: qwen35-9b, spot_check: groq gpt-oss-120b (200 items)}
+abstention: {loss_wrong: 1.0, loss_abstain: 0.3}   # tuned on dev (alea eval abstention), applied unchanged on test
+targets_s4_chosen_model: {overall_accuracy: 0.95, accuracy_when_answering: 0.98, coverage: 0.97}

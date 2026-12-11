@@ -74,7 +74,7 @@ merge: ## Merge shards: make merge RUN=..
 report: ## Write the report: make report RUN=..
 	$(UV) alea eval report --run-id $(RUN)
 
-chat: ## Start the Gradio chat app
+chat: ## Start the Gradio chat UI (start make serve-local first, in another terminal)
 	$(UV) python apps/chat/app.py
 
 kaggle-bundle: ## Pack repo + configs for the Kaggle notebook

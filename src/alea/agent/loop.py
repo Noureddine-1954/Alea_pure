@@ -24,6 +24,10 @@ def make_adapter(cfg: dict[str, Any]):
         from alea.agent.adapters.mock import MockAdapter
 
         return MockAdapter(cfg)
+    if cfg["adapter"] == "router":
+        from alea.agent.adapters.router import RouterAdapter
+
+        return RouterAdapter(cfg)
     if cfg["adapter"] == "openai_compat":
         from alea.agent.adapters.openai_compat import OpenAICompat
 
@@ -44,8 +48,8 @@ def _compact(schema: Any, top: bool = True) -> Any:
     return schema
 
 
-def tool_defs(compact: bool) -> list[dict]:
-    defs = openai_tools()
+def tool_defs(compact: bool, ui_tools: bool = False) -> list[dict]:
+    defs = openai_tools(include_ui_only=ui_tools)
     if compact:
         for d in defs:
             d["function"]["parameters"] = _compact(d["function"]["parameters"])
@@ -97,7 +101,10 @@ def solve(
     messages = build_messages(problem, scfg, lang, chunks)
     if history:  # chat: earlier turns go between system and the new user message
         messages = [messages[0], *history, messages[1]]
-    tools = tool_defs(mcfg.get("compact_tools", False)) if scfg["tools"] else None
+    ui_tools = (
+        bool(ctx.search) and scfg["tools"]
+    )  # search_course only in the UI, never in the experiment
+    tools = tool_defs(mcfg.get("compact_tools", False), ui_tools) if scfg["tools"] else None
     calls: list[dict] = []
     turns: list[dict] = []
     fails: dict[str, int] = {}
@@ -124,7 +131,7 @@ def solve(
                     reason = f"tool call cap ({cap}) reached"
                     break
                 t = time.monotonic()
-                res = call(name, raw, ctx)
+                res = call(name, raw, ctx, allow_ui_only=ui_tools)
                 calls.append(
                     {
                         "name": name,

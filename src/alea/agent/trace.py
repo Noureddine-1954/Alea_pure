@@ -23,7 +23,8 @@ def commit() -> str:
         ).stdout.strip()
         return sha + ("-dirty" if dirty else "")
     except (OSError, subprocess.CalledProcessError):
-        return "unknown"
+        f = ROOT / "COMMIT"  # written by scripts/kaggle_bundle.sh
+        return f.read_text().strip() if f.exists() else "unknown"
 
 
 @cache
