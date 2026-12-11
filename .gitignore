@@ -7,7 +7,7 @@ __pycache__/
 htmlcov/
 .env
 runs/
-models/
+/models/
 *.gguf
 .cache/
 corpus/images/

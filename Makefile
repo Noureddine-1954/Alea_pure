@@ -19,10 +19,16 @@ SHARD ?= 1/1
 RUN ?=
 UV := uv run
 
-.PHONY: help setup test lint format check llama model-4b serve-local corpus corpus-images bench bench-split smoke eval merge report chat kaggle-bundle
+.PHONY: help env setup test lint format check llama model-4b serve-local corpus corpus-images bench bench-split smoke eval merge report chat kaggle-bundle
 
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-14s\033[0m %s\n",$$1,$$2}'
+
+ENV_SRC ?= $(HOME)/env
+env: ## Copy $(ENV_SRC) to .env (mode 600); never overwrites an existing .env
+	@if [ -e .env ]; then echo ".env exists, left unchanged (rm it to recopy)"; \
+	elif [ ! -f "$(ENV_SRC)" ]; then echo "no $(ENV_SRC); set ENV_SRC=<file>" >&2; exit 1; \
+	else install -m 600 "$(ENV_SRC)" .env && echo ".env created from $(ENV_SRC)"; fi
 
 setup: ## Install Python 3.12 + deps under /goinfre (uv sync)
 	mkdir -p $(UV_CACHE_DIR) $(HF_HOME) $(MPLCONFIGDIR) $(MODELS_DIR)
