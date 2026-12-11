@@ -69,16 +69,16 @@ bench-split: ## Split families dev/test; test goes ONLY to $$ALEA_TEST_DIR
 
 smoke: ## 20 dev problems x S1-S4 on the local 4B
 	for s in s1 s2 s3 s4; do nice $(UV) alea eval run --model qwen35-4b --setting $$s --split dev --subset smoke --run-id smoke-qwen35-4b || exit 1; done
-	$(UV) alea eval report --run-id smoke-qwen35-4b
+	$(UV) alea eval report smoke-qwen35-4b
 
 eval: ## One run: make eval MODEL=.. SETTING=.. SPLIT=dev SHARD=1/3
 	nice $(UV) alea eval run --model $(MODEL) --setting $(SETTING) --split $(SPLIT) $(if $(SHARD),--shard $(SHARD),) $(if $(RUN),--run-id $(RUN),) $(EXTRA)
 
 merge: ## Merge shards: make merge RUN=..
-	$(UV) alea eval merge --run-id $(RUN)
+	$(UV) alea eval merge $(RUN)
 
 report: ## Write the report: make report RUN=..
-	$(UV) alea eval report --run-id $(RUN)
+	$(UV) alea eval report $(RUN)
 
 chat: ## Start the Gradio chat UI (start make serve-local first, in another terminal)
 	$(UV) python apps/chat/app.py
