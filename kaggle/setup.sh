@@ -32,16 +32,32 @@ fi
 echo "model sha256: $(cat "$ALEA_MODELS_DIR/$FILE.sha256")"
 
 # 4 slots x 16384 tokens each (same per-request context as the configs)
-export LD_LIBRARY_PATH="$W/llama:${LD_LIBRARY_PATH:-}"
-nohup "$W/llama/llama-server" -m "$ALEA_MODELS_DIR/$FILE" -c 65536 -np 4 -ngl 99 --jinja --temp 0 --seed 0 \
-  --host 127.0.0.1 --port 8080 > "$W/llama-server.log" 2>&1 &
-for i in $(seq 1 180); do curl -s 127.0.0.1:8080/health | grep -q ok && break; sleep 2; done
-curl -s 127.0.0.1:8080/health; echo
-
-# Fail fast if the model is not on the GPU (a CPU run takes ~1 h per problem and never finishes).
-grep -E "CUDA|offloaded" "$W/llama-server.log" | head -5
-if ! grep -qE "offloaded [1-9][0-9]*/[0-9]+ layers to GPU" "$W/llama-server.log"; then
-  echo "llama-server is not using the GPU (no layers offloaded). Last log lines:"; tail -30 "$W/llama-server.log"; exit 1
+nvidia-smi --query-gpu=name,driver_version --format=csv,noheader || true
+start_server() {
+  pkill -x llama-server || true; sleep 2
+  LD_LIBRARY_PATH="$1:${LD_LIBRARY_PATH:-}" nohup "$1/llama-server" -m "$ALEA_MODELS_DIR/$FILE" \
+    -c 65536 -np 4 -ngl 99 --jinja --temp 0 --seed 0 --host 127.0.0.1 --port 8080 > "$W/llama-server.log" 2>&1 &
+  for i in $(seq 1 180); do curl -s 127.0.0.1:8080/health | grep -q ok && break; sleep 2; done
+  curl -s 127.0.0.1:8080/health; echo
+  grep -E "CUDA|offloaded" "$W/llama-server.log" | head -5
+  grep -qE "offloaded [1-9][0-9]*/[0-9]+ layers to GPU" "$W/llama-server.log"
+}
+# A CPU run takes ~10-30 min per problem and S3/S4 time out. The prebuilt CUDA 12.8 binary falls back to
+# the CPU when the image's driver is older; then build llama-server against the image's own CUDA (~10 min).
+if ! start_server "$W/llama"; then
+  echo "prebuilt llama-server is not using the GPU; building from source for T4/P100"
+  tail -15 "$W/llama-server.log"
+  if [ ! -x "$W/llama-src/build/bin/llama-server" ]; then
+    git clone --depth 1 --branch "$TAG" https://github.com/ggml-org/llama.cpp "$W/llama-src"
+    export PATH="/usr/local/cuda/bin:$PATH"
+    cmake -S "$W/llama-src" -B "$W/llama-src/build" -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="60;75" \
+      -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release > "$W/llama-build.log" 2>&1
+    cmake --build "$W/llama-src/build" --target llama-server -j "$(nproc)" >> "$W/llama-build.log" 2>&1 \
+      || { tail -30 "$W/llama-build.log"; exit 1; }
+  fi
+  if ! start_server "$W/llama-src/build/bin"; then
+    echo "llama-server is still not using the GPU. Last log lines:"; tail -30 "$W/llama-server.log"; exit 1
+  fi
 fi
 T0=$(date +%s.%N)
 curl -s 127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' \
