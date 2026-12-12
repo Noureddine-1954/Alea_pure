@@ -1,6 +1,0 @@
-# Scripted model for tests and model-less smoke runs (always abstains when unscripted).
-name: mock
-adapter: mock
-temperature: 0
-seed: 0
-est_s_per_problem: 0

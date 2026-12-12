@@ -41,7 +41,8 @@ def available(name: str) -> bool:
     if cfg["adapter"] == "fallback":
         return available(cfg["primary"]) or available(cfg["backup"])
     if is_local(cfg):
-        llama = Path(os.environ.get("LLAMA_DIR", f"/goinfre/{os.environ.get('USER')}/llama.cpp"))
+        data = os.environ.get("GOINFRE", f"/goinfre/{os.environ.get('USER')}")
+        llama = Path(os.environ.get("LLAMA_DIR", f"{data}/llama.cpp"))
         return (llama / "llama-server").exists() and Path(cfg.get("gguf", "")).is_file()
     return bool(os.environ.get(cfg.get("api_key_env", ""), "")) if cfg.get("api_key_env") else True
 
@@ -62,11 +63,9 @@ class Session:
     model: str = "online-local"
     setting: str = "s4"
     lang: str = "fr"
-    trace_path: Path = Path("runs/chat/traces.jsonl")
     history: list[dict] = field(default_factory=list)  # model-facing turns (text only)
     ctx: Context | None = None
     adapter: Any = None
-    last: dict[str, Any] | None = None
 
     def reset(self) -> None:
         self.history, self.ctx, self.adapter = [], None, None
@@ -81,18 +80,13 @@ class Session:
                 ensure_server(cfg)
             self.adapter = make_adapter(cfg)
         if self.ctx is None:
-            self.ctx = Context(
-                lang=self.lang,
-                fig_dir=self.trace_path.parent / "figures",
-                search=search or course_search,
-            )
+            self.ctx = Context(lang=self.lang, search=search or course_search)
         rec = solve(
             message,
             self.model,
             self.setting,
             self.lang,
             adapter=self.adapter,
-            trace_path=self.trace_path,
             history=self.history,
             ctx=self.ctx,
             on_event=on_event,
@@ -101,12 +95,11 @@ class Session:
             {"role": "user", "content": message},
             {"role": "assistant", "content": rec["answer_text"]},
         ]
-        self.last = rec
         return rec
 
 
 def visible_text(answer: str) -> str:
-    """Answer without the machine-readable alea_final block (shown in the trace panel instead)."""
+    """Answer without the machine-readable alea_final block (it is for the program, not the reader)."""
     m = re.search(r'\{\s*"alea_final"', answer)  # gpt-oss puts a newline after the brace
     if not m:
         return answer.strip()

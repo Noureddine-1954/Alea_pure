@@ -10,8 +10,8 @@ from pathlib import Path
 import yaml
 
 from alea import ROOT
-from alea.rag.mdlint import HEADING
 
+HEADING = re.compile(r"^## \[(ch(\d)-s(\d+))\] (.+)$", re.M)  # "## [ch2-s36] Formule de Bayes"
 CLEAN = ROOT / "corpus" / "clean"
 META = ROOT / "corpus" / "chunk_meta.yaml"
 KIND_RULES = [  # first match on the slide's bold labels

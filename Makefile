@@ -1,49 +1,36 @@
-# ALEA. Daily commands only; one-off study commands are plain `uv run alea ...` (see README).
-SHELL := /bin/bash
+# ALEA. Caches, llama.cpp and models live in /goinfre (the home folder is too small).
 GOINFRE ?= /goinfre/$(USER)
 export GOINFRE
 export UV_CACHE_DIR ?= $(GOINFRE)/.cache/uv
 export UV_PYTHON_INSTALL_DIR ?= $(GOINFRE)/.cache/uv-python
-export HF_HOME ?= $(GOINFRE)/.cache/huggingface
 export MPLCONFIGDIR ?= $(GOINFRE)/.cache/matplotlib
-export LLAMA_DIR ?= $(GOINFRE)/llama.cpp
-export MODELS_DIR ?= $(GOINFRE)/models
-export MODEL_4B_REPO ?= unsloth/Qwen3.5-4B-GGUF
-export MODEL_4B_FILE ?= Qwen3.5-4B-Q4_K_M.gguf
-export PORT ?= 8080
-ENV_SRC ?= $(HOME)/env
-UV := uv run
 
-.PHONY: setup install run cli lint format check clean fclean
+.DEFAULT_GOAL := help
+.PHONY: help install run lint format clean fclean
 
-setup: ## Python deps, .env from ~/env, llama.cpp and the 4B model (skips what is already there)
-	mkdir -p $(UV_CACHE_DIR) $(HF_HOME) $(MPLCONFIGDIR) $(MODELS_DIR)
+help: ## Show this list
+	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-8s %s\n", $$1, $$2}'
+
+install: ## Python deps, .env from ~/env, llama.cpp and the 4B model (skips what is already there)
 	uv sync
-	@if [ ! -e .env ] && [ -f "$(ENV_SRC)" ]; then install -m 600 "$(ENV_SRC)" .env && echo ".env created from $(ENV_SRC)"; fi
+	@if [ ! -e .env ] && [ -f ~/env ]; then install -m 600 ~/env .env && echo ".env created from ~/env"; fi
 	bash scripts/get_llama.sh
 	bash scripts/get_model.sh
 
-install: setup
+run: ## The tutor in the terminal (ARGS="--plain" for line mode, "--theme light")
+	@uv run alea chat $(ARGS)
 
-run: cli
+lint: ## Lint and format check (before every commit)
+	uv run ruff check .
+	uv run ruff format --check .
 
-cli: ## Chat in the terminal, full screen (ARGS="--plain" for line mode, "--theme light" for light terminals)
-	@$(UV) alea chat $(ARGS)
+format: ## Fix lint and format
+	uv run ruff check --fix .
+	uv run ruff format .
 
-lint: ## Ruff lint + format check
-	$(UV) ruff check .
-	$(UV) ruff format --check .
-
-format: ## Ruff autofix + format
-	$(UV) ruff check --fix .
-	$(UV) ruff format .
-
-check: lint ## Lint + tests (before every commit; never while the model server runs)
-	nice $(UV) pytest -n 2
-
-clean: ## Remove caches and build leftovers (keeps runs/, reports/, .env, models)
-	rm -rf .pytest_cache .ruff_cache .coverage htmlcov dist kaggle/bundle reports/_scratch
+clean: ## Remove caches (keeps runs/, .env, models)
+	rm -rf .ruff_cache
 	find . -name __pycache__ -type d -not -path './.venv/*' -prune -exec rm -rf {} +
 
-fclean: clean ## Also remove .venv, llama.cpp and downloaded models (make setup restores them)
-	rm -rf .venv $(LLAMA_DIR) $(MODELS_DIR)
+fclean: clean ## Also remove .venv, llama.cpp and the models (make install restores them)
+	rm -rf .venv $(GOINFRE)/llama.cpp $(GOINFRE)/models

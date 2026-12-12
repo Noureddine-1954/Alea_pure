@@ -1,4 +1,4 @@
-# Online Qwen, Groq free tier (needs GROQ_API_KEY): `make cli` option 2, and the primary of online-local. Fits S1–S4 thanks to tool selection.
+# Online Qwen, Groq free tier (needs GROQ_API_KEY): `make run` option 2, and the primary of online-local. Fits S1–S4 thanks to tool selection.
 name: groq-qwen3.8-27b
 adapter: openai_compat
 base_url: https://api.groq.com/openai/v1

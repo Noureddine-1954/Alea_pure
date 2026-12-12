@@ -195,13 +195,13 @@ class AleaApp(App):
         Binding("ctrl+q", "quit", "Quit"),
     ]
 
-    def __init__(self, model: str | None, setting: str | None, lang: str | None, theme: str,
-                 trace: str) -> None:  # fmt: skip
+    def __init__(
+        self, model: str | None, setting: str | None, lang: str | None, theme: str
+    ) -> None:
         super().__init__()
         self.models = [m for m in CHOICES if available(m)]
         self.model = model or self.models[0]
         self.setting, self.lang, self.mode = setting or "s4", lang or "fr", theme
-        self.trace = Path(trace)
         self.sess = self._session()
         self.figures: list[str] = []
         self.busy = False
@@ -210,7 +210,7 @@ class AleaApp(App):
         self.theme = THEMES[theme].name
 
     def _session(self, keep: Session | None = None) -> Session:
-        s = Session(self.model, self.setting, self.lang, self.trace)
+        s = Session(self.model, self.setting, self.lang)
         if keep:  # same conversation, new settings
             s.history, s.ctx = keep.history, keep.ctx
         return s
@@ -454,5 +454,5 @@ class AleaApp(App):
         self._status()
 
 
-def run(model: str | None, setting: str | None, lang: str | None, theme: str, trace: str) -> None:
-    AleaApp(model, setting, lang, theme, trace).run()
+def run(model: str | None, setting: str | None, lang: str | None, theme: str) -> None:
+    AleaApp(model, setting, lang, theme).run()

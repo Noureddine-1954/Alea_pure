@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Download a prebuilt llama.cpp (Vulkan, Ubuntu x64) into $GOINFRE/llama.cpp. No sudo, no build.
 set -euo pipefail
-DEST="${LLAMA_DIR:-/goinfre/$USER/llama.cpp}"
+DEST="${LLAMA_DIR:-${GOINFRE:-/goinfre/$USER}/llama.cpp}"
 TAG="${LLAMA_TAG:-b13171}"  # pinned; override with LLAMA_TAG=bNNNN
 FLAVOR="${LLAMA_FLAVOR:-vulkan-x64}"  # or x64 (CPU only)
 if [ -x "$DEST/llama-server" ]; then echo "llama-server already in $DEST"; exit 0; fi

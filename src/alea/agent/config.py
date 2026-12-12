@@ -16,9 +16,9 @@ PROMPTS = Path(__file__).parent / "prompts"
 
 
 def _load(path: Path) -> dict[str, Any]:
-    # model files: /goinfre/$USER/models on the iMac, /kaggle/working/models on Kaggle (set by kaggle/setup.sh)
     load_dotenv(ROOT / ".env")  # API keys for remote configs; never overrides the shell
-    os.environ.setdefault("ALEA_MODELS_DIR", f"/goinfre/{os.environ.get('USER', 'user')}/models")
+    data = os.environ.get("GOINFRE", f"/goinfre/{os.environ.get('USER', 'user')}")
+    os.environ.setdefault("ALEA_MODELS_DIR", f"{data}/models")
     if not path.exists():
         known = ", ".join(sorted(p.stem for p in path.parent.glob("*.yaml")))
         raise FileNotFoundError(f"no config {path.name} in {path.parent}; known: {known}")

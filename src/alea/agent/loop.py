@@ -1,4 +1,4 @@
-"""Agent loop: one problem, one setting, one model -> a trace dict (also written as JSONL)."""
+"""Agent loop: one problem, one setting, one model -> a record of the answer and its tool calls."""
 
 from __future__ import annotations
 
@@ -6,12 +6,10 @@ import json
 import re
 import time
 import unicodedata
-from pathlib import Path
 from typing import Any
 
 from alea.agent import config as CFG
 from alea.agent.final import parse_final
-from alea.agent.trace import commit, model_sha256, write_jsonl
 from alea.tools import TOOLS, Context, call, openai_tools
 
 MAX_CHUNK_CHARS = 900  # per inserted course chunk; same in S2 and S4
@@ -22,10 +20,6 @@ FORMAT_REMINDER = {
 
 
 def make_adapter(cfg: dict[str, Any]):
-    if cfg["adapter"] == "mock":
-        from alea.agent.adapters.mock import MockAdapter
-
-        return MockAdapter(cfg)
     if cfg["adapter"] == "fallback":
         from alea.agent.adapters.fallback import FallbackAdapter
 
@@ -113,13 +107,11 @@ def build_messages(
 
 def solve(
     problem: str,
-    model: str | dict = "qwen35-4b",
+    model: str | dict = "online-local",
     setting: str | dict = "s4",
     lang: str = "fr",
     adapter: Any = None,
     problem_id: str | None = None,
-    trace_path: Path | None = None,
-    fig_dir: Path | None = None,
     history: list[dict] | None = None,
     ctx: Context | None = None,
     on_event=None,
@@ -129,7 +121,7 @@ def solve(
     mcfg = CFG.model_config(model) if isinstance(model, str) else model
     scfg = CFG.setting_config(setting) if isinstance(setting, str) else setting
     adapter = adapter or make_adapter(mcfg)
-    ctx = ctx or Context(lang=lang, fig_dir=fig_dir or Path("runs/figures"))
+    ctx = ctx or Context(lang=lang)
     ctx.lang = lang
     t0 = time.monotonic()
     chunks = retrieve(problem, scfg) if scfg["rag"] else []
@@ -232,11 +224,7 @@ def solve(
         "tokens": {k: sum(t["usage"][k] for t in turns) for k in ("prompt", "completion")},
         "seconds": round(time.monotonic() - t0, 3),
         "seed": mcfg.get("seed", 0),
-        "commit": commit(),
-        "model_sha256": model_sha256(mcfg.get("gguf")),
         "config": {"model": mcfg, "setting": scfg},
         "messages": messages,
     }
-    if trace_path:
-        write_jsonl(trace_path, record)
     return record

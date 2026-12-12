@@ -1,7 +1,3 @@
 name: s1
 rag: false
 tools: false
-k: 5
-ranker: balanced
-max_tool_calls: 12
-max_retries: 2
