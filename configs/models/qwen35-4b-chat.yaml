@@ -1,5 +1,6 @@
 # Chat-only local 4B (make cli option 4, backup of online-local): thinking off, so it answers instead of
-# spending max_tokens on reasoning. Benchmarks keep configs/models/qwen35-4b.yaml unchanged.
+# spending max_tokens on reasoning. Also the model of the four-mode showcase (scripts/eval_modes.sh; DECISIONS
+# 2026-12-12). Kaggle benchmarks keep configs/models/qwen35-4b.yaml unchanged.
 name: qwen35-4b-chat
 adapter: openai_compat
 base_url: http://127.0.0.1:8080/v1

@@ -43,6 +43,26 @@ _LOGO = (
 )
 
 
+# The concept-paper mark (hexagon + inner Y) in braille dots, rendered once from its SVG;
+# the second block says which cells belong to the Y (i) and which to the hexagon (o).
+_MARK = (
+    "⠀⠀⠀⠀⣀⣶⣀⠀⠀⠀⠀",
+    "⢀⣤⠴⠋⠁⣿⠈⠑⠦⣤⡀",
+    "⠀⡏⠀⠀⢀⣿⠀⠀⠀⢹⠀",
+    "⠀⡇⣠⠴⠚⠛⠓⠦⣀⣸⠀",
+    "⠘⠛⠧⣄⡀⠀⢀⣠⠼⠛⠁",
+    "⠀⠀⠀⠀⠙⠿⠉⠀⠀⠀⠀",
+)
+_MARK_LAYER = (
+    "    oio    ",
+    "oooooiooooo",
+    " o  ii   o ",
+    " oiiiiiiio ",
+    "oiooo oooio",
+    "    ooo    ",
+)
+
+
 def set_theme(name: str) -> None:
     global THEME, ACCENT
     THEME, ACCENT = name, _fg(THEMES[name][0])
@@ -57,28 +77,28 @@ def color(s: str, c: str) -> str:
 
 
 def logo(force: bool = False) -> str:
-    """Big ALEA: solid blocks in a left-to-right gradient, their shadow dimmed. One plain line off
-    a TTY unless `force` (the full-screen app renders it itself)."""
+    """The mark (hexagon + Y) beside a big ALEA in a left-to-right gradient, shadows dimmed. One
+    plain line off a TTY unless `force` (the full-screen app renders it itself)."""
     if not (_tty() or force):
         return f"ALEA · {TAGLINE}"
-    (r0, g0, b0), (r1, g1, b1) = _rgb(THEMES[THEME][1]), _rgb(THEMES[THEME][2])
+    start, end = _rgb(THEMES[THEME][1]), _rgb(THEMES[THEME][2])
     width = len(_LOGO[0]) - 1
+
+    def mix(t: float) -> str:
+        return "\033[38;2;{};{};{}m".format(
+            *(round(a + (b - a) * t) for a, b in zip(start, end, strict=True))
+        )
+
+    hexagon, y = mix(0.15), mix(1.0)  # like the paper: dark outline, bright inner Y
     rows = []
-    for line in _LOGO:
-        out = []
+    for mark, layer, line in zip(_MARK, _MARK_LAYER, _LOGO, strict=True):
+        out = [(y if k == "i" else hexagon) + ch for ch, k in zip(mark, layer, strict=True)]
+        out.append(OFF + "   ")
         for i, ch in enumerate(line):
-            if ch == "█":
-                t = i / width
-                rgb = (
-                    round(r0 + (r1 - r0) * t),
-                    round(g0 + (g1 - g0) * t),
-                    round(b0 + (b1 - b0) * t),
-                )
-                out.append("\033[38;2;{};{};{}m█".format(*rgb))
-            else:
-                out.append(f"{DIM}{ch}")
+            out.append(mix(i / width) + "█" if ch == "█" else f"{DIM}{ch}")
         rows.append("  " + "".join(out) + OFF)
-    return "\n" + "\n".join(rows) + f"\n  {DIM}{TAGLINE}{OFF}\n"
+    pad = " " * (len(_MARK[0]) + 3)
+    return "\n" + "\n".join(rows) + f"\n  {pad}{DIM}{TAGLINE}{OFF}\n"
 
 
 def _read_key() -> str:

@@ -15,6 +15,7 @@ from textual import on, work
 from textual.app import App, ComposeResult, SystemCommand
 from textual.binding import Binding
 from textual.containers import Horizontal, Vertical, VerticalScroll
+from textual.content import Content
 from textual.theme import Theme
 from textual.widgets import Button, Footer, Markdown, Select, Static, TextArea
 
@@ -123,15 +124,35 @@ class Prompt(TextArea):
         await super()._on_key(event)
 
 
+SPIN = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
+
+
 class Answer(Vertical):
     """One assistant turn: tool chips, the streamed answer, then a footer line."""
 
     def compose(self) -> ComposeResult:
-        yield Static("◆ ALEA", classes="who")
+        yield Static("⬡ ALEA", classes="who")
         yield Vertical(classes="tools")
-        yield Static(Text("  …", style="dim"), classes="wait")
+        yield Static(classes="wait")
         yield Markdown(classes="body")
         yield Static(classes="meta")
+
+    def on_mount(self) -> None:
+        self.t0, self.word = time.monotonic(), {"fr": "réflexion", "en": "thinking"}[self.app.lang]
+        self.timer = self.set_interval(0.1, self._tick)
+        self._tick()
+
+    def _tick(self) -> None:
+        wait = self.query_one(".wait", Static)
+        if not wait.display:
+            self.timer.stop()
+            return
+        n = time.monotonic() - self.t0
+        wait.update(
+            Content.from_markup(
+                f"[$primary]{SPIN[int(n * 10) % 10]}[/] [dim]$w · {n:.0f} s[/]", w=self.word
+            )
+        )
 
 
 class AleaApp(App):
@@ -139,21 +160,22 @@ class AleaApp(App):
     Screen { background: $background; }
     #top { dock: top; height: 1; padding: 0 2; color: $text-muted; background: $background; }
     #chat { height: 1fr; padding: 0 3; scrollbar-size-vertical: 1; }
-    #welcome { height: auto; align-horizontal: center; padding: 2 0 1 0; }
-    #welcome .logo { width: auto; }
+    #logo { width: 100%; content-align: center top; padding: 1 0 0 0; }
+    #welcome { height: auto; align-horizontal: center; padding: 0 0 1 0; }
     #welcome .sub { width: auto; color: $text-muted; margin: 1 0 2 0; }
     #welcome Button { width: auto; min-width: 0; height: 1; margin: 0 0 1 0; padding: 0 2;
                       border: none; background: $surface; color: $text-muted; text-style: none; }
     #welcome Button:hover, #welcome Button:focus { background: $primary 20%; color: $foreground; }
-    .user-row { height: auto; align-horizontal: right; margin: 1 0 0 0; }
-    .user { width: auto; max-width: 80%; padding: 0 2; background: $primary 16%;
-            border: round $primary 45%; }
-    Answer { height: auto; margin: 1 0 0 0; }
-    Answer .who { color: $primary; text-style: bold; }
+    .user-row { height: auto; align-horizontal: right; margin: 2 0 0 0; }
+    .user { width: auto; max-width: 75%; padding: 1 2; background: $primary 12%;
+            border-right: outer $primary; }
+    Answer { height: auto; margin: 1 0 0 0; padding: 0 0 0 2; border-left: outer $primary 35%; }
+    Answer .who { color: $primary; text-style: bold; margin: 0 0 1 0; }
     Answer .tools { height: auto; }
     Answer .tool { color: $text-muted; }
+    Answer .tools.used { margin: 0 0 1 0; }
     Answer .body { margin: 0; padding: 0; background: transparent; }
-    Answer .meta { color: $text-muted; margin: 0 0 0 0; }
+    Answer .meta { color: $text-muted; }
     MarkdownBlockQuote { border-left: outer $primary; background: $surface; color: $foreground; }
     #composer { height: auto; padding: 0 2 0 2; }
     Prompt { height: auto; max-height: 8; min-height: 3; padding: 0 1;
@@ -197,6 +219,7 @@ class AleaApp(App):
     def compose(self) -> ComposeResult:
         yield Static(id="top")
         with VerticalScroll(id="chat"):
+            yield Static(self._logo(), id="logo")
             yield self._welcome()
         with Vertical(id="composer"):
             yield Prompt(id="prompt", placeholder=PLACEHOLDER[self.lang])
@@ -210,16 +233,21 @@ class AleaApp(App):
                 yield Static(HINT[self.lang], classes="hint")
         yield Footer()
 
+    def _logo(self) -> Text:
+        tui.set_theme(self.mode)  # the logo's gradient follows the theme
+        return Text.from_ansi(tui.logo(force=True).strip("\n"))
+
     def _welcome(self) -> Vertical:
-        tui.set_theme(self.mode)
         sub = {
             "fr": "Chaque nombre de la réponse vient d'un calcul exact vérifié.",
             "en": "Every number in the answer comes from a verified exact calculation.",
         }[self.lang]
         return Vertical(
-            Static(Text.from_ansi(tui.logo(force=True).strip("\n")), classes="logo"),
             Static(sub, classes="sub"),
-            *(Button(ex, id=f"ex{i}", compact=True) for i, ex in enumerate(EXAMPLES[self.lang])),
+            *(
+                Button(Content.from_markup("[$primary]›[/]  $q", q=ex), name=ex, compact=True)
+                for ex in EXAMPLES[self.lang]
+            ),
             id="welcome",
         )
 
@@ -238,8 +266,8 @@ class AleaApp(App):
 
     def _status(self, extra: str = "") -> None:
         name = CHOICES.get(self.model, (self.model, self.model))[self.lang == "en"]
-        top = Text.assemble(("◆ ", "bold " + THEMES[self.mode].primary), ("ALEA", "bold"),
-                            ("  ·  " + name, ""), (f"  ·  {extra}" if extra else "", ""))  # fmt: skip
+        rest = f"  ·  {name}" + (f"  ·  {extra}" if extra else "")
+        top = Content.from_markup("[bold $primary]⬡ ALEA[/][dim]$rest[/]", rest=rest)
         self.query_one("#top", Static).update(top)
 
     # ---------- settings
@@ -289,14 +317,14 @@ class AleaApp(App):
         self.sess = self._session()
         self.figures.clear()
         chat = self.query_one("#chat", VerticalScroll)
-        chat.remove_children()
+        chat.remove_children(chat.children[1:])  # keep the logo
         chat.mount(self._welcome())
         self._status()
 
     def action_toggle_theme(self) -> None:
         self.mode = "light" if self.mode == "dark" else "dark"
         self.theme = THEMES[self.mode].name
-        tui.set_theme(self.mode)
+        self.query_one("#logo", Static).update(self._logo())
         self._status()
 
     def action_open_figure(self) -> None:
@@ -311,7 +339,7 @@ class AleaApp(App):
 
     @on(Button.Pressed, "#welcome Button")
     def _example(self, event: Button.Pressed) -> None:
-        self.submit(str(event.button.label))
+        self.submit(event.button.name or "")
 
     # ---------- asking
     def submit(self, text: str) -> None:
@@ -390,15 +418,17 @@ class AleaApp(App):
     def _show_tool(self, answer: Answer, call: dict) -> None:
         res = call["result"]
         out = res.get("error") or res.get("exact") or res.get("caption", "")
-        ok = not call["is_error"]
-        primary = THEMES[self.mode]
-        line = Text.assemble(("  ✓ " if ok else "  ✗ ", primary.success if ok else primary.error),
-                             (f"{call['name']} → ", "dim"), str(out))  # fmt: skip
-        answer.query_one(".tools", Vertical).mount(Static(line, classes="tool"))
+        mark = "[$success]✓[/]" if not call["is_error"] else "[$error]✗[/]"
+        line = Content.from_markup(
+            f"{mark} [dim]$name[/]  [bold]$out[/]", name=call["name"], out=str(out)
+        )
+        tools = answer.query_one(".tools", Vertical)
+        tools.add_class("used")
+        tools.mount(Static(line, classes="tool"))
 
     def _show_error(self, answer: Answer, msg: str) -> None:
         answer.query_one(".wait").display = False
-        answer.query_one(".meta", Static).update(Text(msg, style=THEMES[self.mode].error))
+        answer.query_one(".meta", Static).update(Content.from_markup("[$error]$msg[/]", msg=msg))
         self.busy = False
         self._status()
 
@@ -411,7 +441,7 @@ class AleaApp(App):
         for f in rec.get("figures", []):
             path = str(Path(f["png"]).resolve())
             self.figures.append(path)
-            link = f"  [@click=app.open_path('{path}')]▣ {f['caption'] or 'figure'}[/]  [dim]click or Ctrl+O[/]"
+            link = f"[@click=app.open_path('{path}')]▣ {f['caption'] or 'figure'}[/]  [dim]click or Ctrl+O[/]"
             tools.mount(Static(link, classes="tool"))
         via = getattr(self.sess.adapter, "last_used", None) or self.model
         n = len(rec["tool_calls"])

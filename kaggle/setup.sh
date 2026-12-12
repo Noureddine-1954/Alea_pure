@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Kaggle (T4/P100, CUDA): prebuilt llama.cpp, uv, the model GGUF, then llama-server with 4 slots.
-# Usage (from the notebook): bash kaggle/setup.sh qwen35-9b|gpt-oss-20b|qwen35-4b
+# Usage (from the notebook): bash kaggle/setup.sh qwen35-9b|gpt-oss-20b|qwen35-4b|qwen35-4b-chat
 set -euo pipefail
 MODEL="${1:-qwen35-9b}"
 W=/kaggle/working
@@ -20,7 +20,7 @@ command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 
 case "$MODEL" in
-  qwen35-4b)   REPO=unsloth/Qwen3.5-4B-GGUF;  FILE=Qwen3.5-4B-Q4_K_M.gguf ;;
+  qwen35-4b|qwen35-4b-chat) REPO=unsloth/Qwen3.5-4B-GGUF;  FILE=Qwen3.5-4B-Q4_K_M.gguf ;;
   qwen35-9b)   REPO=unsloth/Qwen3.5-9B-GGUF;  FILE=Qwen3.5-9B-Q4_K_M.gguf ;;
   gpt-oss-20b) REPO=ggml-org/gpt-oss-20b-GGUF; FILE=gpt-oss-20b-MXFP4.gguf ;;
   *) echo "unknown model $MODEL"; exit 1 ;;

@@ -32,14 +32,20 @@ def test_question_answer_history_and_commands(tmp_path):
         assert len(answers) == 1
         assert "mock" in str(answers.first().query_one(".meta").render())
         assert not app.query("#welcome")  # the examples go once the chat starts
+        assert app.query("#logo")  # the logo stays
         await pilot.press("up")  # history recalls the last question
         assert app.query_one(Prompt).text == "hello"
         app.query_one(Prompt).text = ""
         await pilot.press(*"/new", "enter")
         await pilot.pause()
         assert not app.query(Answer) and app.query("#welcome")
+        logo = app.query_one("#logo")
+        dark = str(logo.content.spans)
         await pilot.press("ctrl+t")
         assert app.theme == "alea-light"
+        light = str(logo.content.spans)
+        assert "#152740" in light and "#152740" not in dark  # navy → blue gradient now
+        assert dark != light  # the logo's gradient follows the theme
 
     drive(tmp_path, steps)
     assert (tmp_path / "t.jsonl").read_text().count("\n") == 1  # one trace per question

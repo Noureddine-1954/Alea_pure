@@ -81,6 +81,126 @@ def compute_chart(tab: dict, out: Path) -> None:
     plt.close(fig)
 
 
+MODES = {
+    "s1": "S1\nmodel only",
+    "s2": "S2\n+ course (RAG)",
+    "s3": "S3\n+ exact tools",
+    "s4": "S4\ntools + course",
+}
+INK, MUTED = "#14243a", "#6b7685"
+SERIES = [
+    "#2c64c9",
+    "#087f8c",
+    "#ff8a1f",
+    "#14243a",
+]  # one per model: logo blue, teal, orange, navy
+OUTCOMES = {  # label, colour
+    "correct": ("correct", "#087f8c"),
+    "wrong": ("wrong answer", "#e4572e"),
+    "error": ("no usable answer", "#9aa3ad"),
+    "other": ("abstained / asked", "#cfd6de"),
+}
+
+
+def wilson(c: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson interval for c successes out of n (stays inside [0, 1] for small n)."""
+    if not n:
+        return 0.0, 0.0
+    p, d = c / n, 1 + z * z / n
+    mid, half = (p + z * z / (2 * n)) / d, z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(mid - half, 0.0), min(mid + half, 1.0)
+
+
+def _style(ax) -> None:
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color("#c9d0d8")
+    ax.tick_params(colors=INK, length=0)
+
+
+def modes_chart(tab: dict, out: Path, run_id: str) -> None:
+    """Presentation chart: accuracy of each mode S1→S4, per model, with 95% Wilson intervals."""
+    models = sorted({m for m, _ in tab})
+    modes = [s for s in MODES if any((m, s) in tab for m in models)]
+    w = 0.8 / len(models)
+    fig, ax = plt.subplots(figsize=(8, 4.6), dpi=150)
+    for k, m in enumerate(models):
+        for j, s in enumerate(modes):
+            v = tab.get((m, s))
+            if not v or not v["N"]:
+                continue
+            x, acc = j + (k - (len(models) - 1) / 2) * w, v["accuracy"]
+            lo, hi = wilson(v["correct"], v["N"])
+            ax.bar(x, acc, w * 0.86, color=SERIES[k % len(SERIES)], label=m if j == 0 else None,
+                   zorder=2)  # fmt: skip
+            ax.errorbar(x, acc, [[acc - lo], [hi - acc]], color=INK, lw=1, capsize=3, zorder=3)
+            ax.text(x, hi + 0.025, f"{acc:.0%}", ha="center", va="bottom", color=INK,
+                    fontsize=12, fontweight="bold")  # fmt: skip
+            ax.text(x, 0.03, f"{v['correct']}/{v['N']}", ha="center", va="bottom",
+                    color="white", fontsize=8.5)  # fmt: skip
+    ax.set_xticks(range(len(modes)), [MODES[s] for s in modes], fontsize=10)
+    ax.set_ylim(0, 1.15)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1], ["0", "25%", "50%", "75%", "100%"], color=MUTED)
+    ax.grid(axis="y", color="#e6e9ee", zorder=0)
+    _style(ax)
+    n = max(v["N"] for v in tab.values())
+    fig.suptitle("Accuracy by mode", x=0.06, ha="left", fontsize=15, fontweight="bold", color=INK)
+    ax.set_title(f"run {run_id} · up to {n} problems per bar · bars show 95% intervals",
+                 loc="left", fontsize=9, color=MUTED)  # fmt: skip
+    if len(models) > 1:
+        ax.legend(
+            frameon=False, loc="lower right", bbox_to_anchor=(1, 1.02), ncol=len(models), fontsize=9
+        )
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+
+
+def outcome(r: dict) -> str:
+    if r["correct"]:
+        return "correct"
+    if r["status"] == "answered":
+        return "wrong"
+    return "error" if r["status"] == "error" else "other"
+
+
+def outcomes_chart(rows: list[dict], out: Path) -> None:
+    """Presentation chart: what happened to each solvable problem, per model × mode (100% bars)."""
+    solv = [r for r in rows if r["expected_status"] == "answered"]
+    keys = sorted(
+        {(r["model"], r["setting"]) for r in solv},
+        key=lambda k: (k[0], list(MODES).index(k[1]) if k[1] in MODES else 9),
+    )
+    one = len({m for m, _ in keys}) == 1
+    fig, ax = plt.subplots(figsize=(8, 0.9 + 0.62 * len(keys)), dpi=150)
+    for i, key in enumerate(keys):
+        rs = [r for r in solv if (r["model"], r["setting"]) == key]
+        left = 0.0
+        for o, (_, col) in OUTCOMES.items():
+            f = sum(outcome(r) == o for r in rs) / len(rs)
+            if f:
+                ax.barh(i, f, left=left, color=col, height=0.62)
+                if f >= 0.07:
+                    ax.text(left + f / 2, i, f"{f:.0%}", ha="center", va="center", fontsize=9,
+                            color="white" if o in ("correct", "wrong") else INK)  # fmt: skip
+                left += f
+    labels = [MODES.get(s, s).replace("\n", " · ") + ("" if one else f"  ({m})") for m, s in keys]
+    ax.set_yticks(range(len(keys)), labels, fontsize=9.5)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.set_xticks([])
+    _style(ax)
+    ax.spines["bottom"].set_visible(False)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for _, c in OUTCOMES.values()]
+    ax.legend(handles, [lab for lab, _ in OUTCOMES.values()], ncol=4, frameon=False, fontsize=9,
+              loc="lower left", bbox_to_anchor=(0, 1.0), borderaxespad=0.3)  # fmt: skip
+    fig.suptitle("What happened to each problem", x=0.02, ha="left", fontsize=15,
+                 fontweight="bold", color=INK)  # fmt: skip
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+
+
 def write_report(run_id: str) -> Path:
     rows, recs = load_rows(run_id)
     if not rows:
@@ -91,6 +211,8 @@ def write_report(run_id: str) -> Path:
     fam = M.by_family(rows)
     heatmap(fam, out / "family_heatmap.png")
     compute_chart(tab, out / "compute_vs_accuracy.png")
+    modes_chart(tab, out / "modes_accuracy.png", run_id)
+    outcomes_chart(rows, out / "modes_outcomes.png")
     L = [f"# Alea evaluation report: `{run_id}`", ""]
     commits = sorted({r.get("commit") for r in recs})
     shas = sorted({f"{r['model']}: {r.get('model_sha256')}" for r in recs})
@@ -142,6 +264,12 @@ def write_report(run_id: str) -> Path:
         "## Accuracy by family",
         "",
         "![family heatmap](family_heatmap.png)",
+        "",
+        "## Modes at a glance",
+        "",
+        "![accuracy by mode](modes_accuracy.png)",
+        "",
+        "![outcomes by mode](modes_outcomes.png)",
         "",
         "## Compute time vs accuracy",
         "",
