@@ -40,7 +40,7 @@ def load() -> dict[str, Family]:
     return FAMILIES
 
 
-def make_problem(f: Family, idx: int, seed: int, tries: int = 50) -> dict[str, Any]:
+def make_problem(f: Family, idx: int, seed: int) -> dict[str, Any]:
     """Problem record number idx of a family (deterministic in seed and idx)."""
     rng = random.Random(f"{f.id}:{seed}:{idx}")
     params = f.gen(rng)

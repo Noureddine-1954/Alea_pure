@@ -247,18 +247,6 @@ def eval_abstention(run_id: str, loss_wrong: float = 1.0, loss_abstain: float = 
         typer.echo(f"{k}: {v}")
 
 
-@app.command()
-def export(trace: str, index: int = -1, out: str = "runs/export/solution.pdf"):
-    """Export one solution of a trace JSONL (default: the last one) as a PDF."""
-    import json
-    from pathlib import Path
-
-    from alea.export import to_pdf
-
-    lines = [x for x in Path(trace).read_text(encoding="utf-8").splitlines() if x.strip()]
-    typer.echo(f"wrote {to_pdf(json.loads(lines[index]), out)}")
-
-
 @tools_app.command("list")
 def tools_list(schema: bool = typer.Option(False, help="Print the OpenAI-style JSON definitions.")):
     """List the registered tools by group."""
@@ -378,17 +366,15 @@ def chat(
 
     exit_cleanly_on_signals()
     tui.set_theme(theme)
-    if tui._tty() and sys.stdin.isatty() and not plain:
-        from alea.tui_app import run as run_app
-
-        if not any(available(m) for m in CHOICES) and not model:
-            raise typer.Exit("no model is set up: add GROQ_API_KEY to .env or run `make setup`")
-        run_app(model, setting, lang, theme, trace)
-        return
-    typer.echo(tui.logo())
     models = [(m, *CHOICES[m][1].rstrip(")").split(" (")) for m in CHOICES if available(m)]
     if not models and not model:
         raise typer.Exit("no model is set up: add GROQ_API_KEY to .env or run `make setup`")
+    if tui._tty() and sys.stdin.isatty() and not plain:
+        from alea.tui_app import run as run_app
+
+        run_app(model, setting, lang, theme, trace)
+        return
+    typer.echo(tui.logo())
     modes = [(k, *v[1].split(", ")) if ", " in v[1] else (k, v[1], "") for k, v in SETTINGS.items()]
     langs = [("fr", "Français", ""), ("en", "English", "")]
     model = model or tui.select("Model", models, models[0][0])

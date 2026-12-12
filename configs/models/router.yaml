@@ -1,7 +1,0 @@
-# M11: small model for explanations, strong model for solving. Extra configuration, outside the 4-setting comparison.
-name: router
-adapter: router
-chat_model: qwen35-4b
-solve_model: qwen35-9b
-temperature: 0
-seed: 0

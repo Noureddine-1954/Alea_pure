@@ -1,6 +1,6 @@
 # ALEA: rules for coding agents
 
-Spec: `plan/ALEA-build-plan.md`. Resume log: `PROGRESS.md`. Human tasks: `HUMAN_TODO.md`. Deviations: `docs/DECISIONS.md`.
+Rules for anyone (human or coding agent) changing this repository.
 
 ## Plan rules
 1. The language model never computes. In S3/S4 every number in a final answer must come from a tool result in the trace; the grader checks this.
@@ -16,7 +16,7 @@ Spec: `plan/ALEA-build-plan.md`. Resume log: `PROGRESS.md`. Human tasks: `HUMAN_
 
 ## Hard rules
 - No paid models or APIs; no anthropic/paid SDK as a runtime dependency. Only llama-server, Kaggle/Colab, free Groq/OpenRouter.
-- Never invent results, scores, model outputs or human reviews; log needed runs in HUMAN_TODO.md.
+- Never invent results, scores, model outputs or human reviews; when a run is needed, say so instead of guessing its result.
 - No sudo / system installs; nothing outside the repo and /goinfre/$USER.
 - Never skip or weaken a failing test; fix code or a wrong expectation and say which.
 - Machine: 7.7 GB RAM, 4 GB VRAM (Vulkan). Never run llama-server and the full test suite together; pytest -n 2 max; `nice` long jobs.

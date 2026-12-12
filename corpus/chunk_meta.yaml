@@ -1,4 +1,4 @@
-# Concepts and related tools per slide range (filled by the coding agent; HUMAN_TODO #3: review).
+# Concepts and related tools per slide range (reviewed by hand).
 # A chunk gets the union of every entry whose range contains its first slide.
 - {ids: ch1-s5..s13, concepts: [ensembles], tools: []}
 - {ids: ch1-s14..s14, concepts: [ensembles, de_morgan], tools: []}

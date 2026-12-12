@@ -1,4 +1,4 @@
-# Judge spot check (HUMAN_TODO #10), Groq free tier; needs GROQ_API_KEY in .env.
+# gpt-oss 120B on the Groq free tier (needs GROQ_API_KEY in .env): chat option and large-model spot checks.
 name: groq-gpt-oss-120b
 adapter: openai_compat
 base_url: https://api.groq.com/openai/v1

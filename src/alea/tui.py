@@ -1,15 +1,12 @@
-"""Terminal niceties for `alea chat`: logo, dark/light accent, numbered menus, spinner, typewriter.
+"""Terminal niceties for `alea chat`: logo, dark/light accent, numbered menus, live answers.
 
 Everything degrades to plain text when stdout is not a TTY, so pipes, tests and
 the grader see the exact bytes with no escape codes and no artificial delay.
 """
 
-import itertools
 import re
 import sys
-import threading
 import time
-from contextlib import contextmanager
 
 
 def _rgb(h: str) -> tuple[int, int, int]:
@@ -179,35 +176,6 @@ def _numbered(title: str, options: list[tuple[str, str, str]], i: int) -> str:
         print(f"  type 1-{len(options)}")
 
 
-@contextmanager
-def spinner(label: str):
-    """Animate `label` with elapsed seconds while the block runs; no-op off a TTY."""
-    if not _tty():
-        yield
-        return
-    stop = threading.Event()
-    t0 = time.monotonic()
-
-    def spin():
-        for f in itertools.cycle("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"):
-            if stop.is_set():
-                break
-            secs = int(time.monotonic() - t0)
-            sys.stdout.write(f"\r  {ACCENT}{f}{OFF} {DIM}{label} · {secs}s{OFF}\033[K")
-            sys.stdout.flush()
-            time.sleep(0.08)
-
-    t = threading.Thread(target=spin, daemon=True)
-    t.start()
-    try:
-        yield
-    finally:
-        stop.set()
-        t.join()
-        sys.stdout.write("\r\033[K")  # erase the spinner line
-        sys.stdout.flush()
-
-
 _SYMBOLS = {
     "times": "×", "cdot": "·", "cdots": "⋯", "ldots": "…", "dots": "…", "leq": "≤", "le": "≤",
     "geq": "≥", "ge": "≥", "neq": "≠", "ne": "≠", "approx": "≈", "infty": "∞", "to": "→",
@@ -311,17 +279,6 @@ def _md(text: str):
 
     md = latex_text(text, display=lambda m: f"\n\n> {m}\n\n")
     return Padding(Markdown(md, hyperlinks=False), (0, 2))
-
-
-def render_md(text: str) -> str:
-    """Markdown (math as Unicode) -> ANSI via rich, indented, at most 92 columns. Plain off a TTY."""
-    if not _tty():
-        return text
-    console = _console()
-    with console.capture() as cap:
-        console.print(_md(text))
-    # rich pads every line to the full width: drop that padding
-    return re.sub(r"(?:[ \t]|\x1b\[[0-9;]*m)+$", OFF, cap.get().rstrip(), flags=re.M)
 
 
 class LiveAnswer:
@@ -438,28 +395,3 @@ def history(path: str) -> None:
 def prompt_text(s: str, c: str) -> str:
     """Colored prompt for input(): escapes wrapped so readline measures the line correctly."""
     return f"\001{c}\002{s}\001{OFF}\002" if _tty() else s
-
-
-def typewriter(text: str, cps: float = 180.0) -> None:
-    """Reveal `text` progressively on a TTY, instantly otherwise. Output == text + newline."""
-    if not _tty() or not text:
-        sys.stdout.write(text + "\n")
-        return
-    delay = 1.0 / cps
-    i, n = 0, len(text)
-    while i < n:
-        ch = text[i]
-        if ch == "\033":  # emit a whole escape sequence at once, never pause inside it
-            j = i + 1
-            while j < n and text[j] not in "mK":
-                j += 1
-            sys.stdout.write(text[i : j + 1])
-            sys.stdout.flush()
-            i = j + 1
-            continue
-        sys.stdout.write(ch)
-        sys.stdout.flush()
-        if ch != " ":  # don't pause on spaces: words land as units
-            time.sleep(delay)
-        i += 1
-    sys.stdout.write("\n")

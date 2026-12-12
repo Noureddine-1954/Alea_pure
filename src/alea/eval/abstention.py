@@ -1,7 +1,7 @@
 """Abstention rule from the concept paper: answer only if the expected loss of answering is below the abstention loss.
 
 Predicted success p for (model, setting, chapter) = mean of a Beta(1,1) posterior fitted on OTHER families (held out),
-answer if (1 - p) * loss_wrong < loss_abstain. Tuned on dev; frozen in configs/frozen-v1.yaml for test.
+answer if (1 - p) * loss_wrong < loss_abstain. Losses are chosen on dev results only.
 """
 
 from __future__ import annotations

@@ -1,18 +1,13 @@
-"""M8 UI logic, M9 taxonomy/abstention, M11 router, search_course in the UI, PDF export."""
+"""Chat session logic, M9 taxonomy/abstention, search_course in the chat, online-local fallback."""
 
-import importlib.util
-
-import pymupdf
 import pytest
 
-from alea import ROOT
 from alea.agent.adapters.mock import MockAdapter, final_text, tool_call
-from alea.agent.adapters.router import RouterAdapter, route
 from alea.agent.config import model_config
+from alea.agent.loop import solve
 from alea.eval.abstention import evaluate
 from alea.eval.taxonomy import classify
-from alea.export import to_pdf
-from alea.ui import Session, available, chat_messages, trace_markdown, visible_text
+from alea.ui import Session, available, visible_text
 
 
 def _session(tmp_path, script, lang="fr"):
@@ -59,14 +54,11 @@ def test_session_explain_solve_plot_followup(tmp_path):
         or r["tool_calls"][0]["result"]["decimal"] == "0.474407"
     )
     r = s.ask("Trace sa loi.")
-    msgs = chat_messages(r)
-    assert msgs[0]["content"] == "Voici le diagramme." and msgs[1]["content"]["path"].endswith(
-        ".png"
-    )
+    assert visible_text(r["answer_text"]) == "Voici le diagramme."
+    assert r["figures"][0]["png"].endswith(".png")
     r = s.ask("Et son espérance ?")
     assert len(s.history) == 8 and r["final"]["answer"]["value"] == "5/2"
-    md = trace_markdown(r, "fr")
-    assert "**Statut**: `answered`" in md and "Sources" in md
+    assert r["retrieved"]  # S4 cites course chunks
     assert (tmp_path / "t.jsonl").read_text().count("\n") == 4
 
 
@@ -80,11 +72,20 @@ def test_search_course_offered_in_ui_only(tmp_path):
     )
     rec = s.ask("cours ?", search=lambda q, k: [{"id": "ch5-s11", "text": "..."}][:k])
     assert not rec["tool_calls"][0]["is_error"]
+    s3 = _session(
+        tmp_path,
+        [
+            {"tool_calls": [tool_call("search_course", {"query": "loi binomiale"})]},
+            {"content": final_text()},
+        ],
+    )
+    res = s3.ask("cours ?")["tool_calls"][0]["result"]  # chat default: the real course index
+    assert not res["is_error"] and res
     s2 = _session(
         tmp_path,
         [{"tool_calls": [tool_call("search_course", {"query": "x"})]}, {"content": final_text()}],
     )
-    rec2 = s2.ask("cours ?")  # no search function: the experiment path
+    rec2 = solve("cours ?", "mock", "s4", adapter=s2.adapter)  # experiment path: no search
     assert (
         rec2["tool_calls"][0]["result"]["error"]
         == "tool 'search_course' is not available in this setting"
@@ -98,56 +99,6 @@ def test_visible_text_strips_final_block():
     assert visible_text(gpt_oss) == "Réponse."
 
 
-def _server():
-    spec = importlib.util.spec_from_file_location("chat_server", ROOT / "apps/chat/server.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def test_web_server_options_ask_and_errors(tmp_path, monkeypatch):
-    import json
-    import threading
-    import urllib.error
-    import urllib.request
-    from http.server import ThreadingHTTPServer
-
-    srv = _server()
-    monkeypatch.setitem(srv.CHOICES, "mock", ("Test", "Test"))
-    monkeypatch.setattr(srv, "TRACE", tmp_path / "t.jsonl")
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), srv.Handler)
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{httpd.server_port}"
-
-    def post(path, body):
-        req = urllib.request.Request(base + path, json.dumps(body).encode(), method="POST")
-        return json.load(urllib.request.urlopen(req))
-
-    try:
-        assert b"<title>ALEA</title>" in urllib.request.urlopen(base + "/").read()
-        opts = json.load(urllib.request.urlopen(base + "/api/options"))
-        assert "mock" in [m["id"] for m in opts["models"]] and opts["settings"][0]["id"] == "s4"
-        r = post(
-            "/api/ask", {"sid": "t", "message": "q", "model": "mock", "setting": "s1", "lang": "fr"}
-        )
-        assert "mock model" in r["html"] and r["turn"] == 0 and r["tools"] == []
-        bad = {"sid": "t", "message": "q", "model": "nope", "setting": "s1", "lang": "fr"}
-        with pytest.raises(urllib.error.HTTPError) as e:
-            post("/api/ask", bad)
-        assert e.value.code == 400
-        with pytest.raises(urllib.error.HTTPError) as e:
-            urllib.request.urlopen(base + "/figures/..%2f..%2f.env")
-        assert e.value.code == 404
-    finally:
-        httpd.shutdown()
-
-
-def test_web_render_math_and_markdown():
-    html = _server().render("**Var** : $\\frac{8}{9}$\n$$V(G) = 1 - \\frac{1}{9}$$")
-    assert '<strong>Var</strong> : <span class="math">8/9</span>' in html
-    assert '<div class="math">V(G) = 1 - 1/9</div>' in html  # paper example: Var(G) = 8/9
-
-
 def test_available_needs_key_or_model_file(monkeypatch, tmp_path):
     monkeypatch.setenv("GROQ_API_KEY", "")
     assert not available("groq-qwen3.8-27b")
@@ -155,54 +106,6 @@ def test_available_needs_key_or_model_file(monkeypatch, tmp_path):
     assert available("groq-qwen3.8-27b") and available("online-local")
     monkeypatch.setenv("LLAMA_DIR", str(tmp_path))  # no llama-server binary there
     assert not available("qwen35-4b-chat") and available("mock")
-
-
-def test_router():
-    assert route("Explique la loi de Poisson") == "chat"
-    assert route("Calcule P(X = 3) pour B(10, 1/4)") == "solve"
-    small, big = MockAdapter({}, [{"content": "s"}] * 3), MockAdapter({}, [{"content": "b"}] * 3)
-    r = RouterAdapter(
-        {"chat_model": "a", "solve_model": "b"}, make=lambda n: small if n == "a" else big
-    )
-    assert (
-        r.chat([{"role": "user", "content": "Pourquoi V(X) >= 0 ?"}], None)["message"]["content"]
-        == "s"
-    )
-    assert (
-        r.chat([{"role": "user", "content": "P(X = 2) avec n = 5"}], None)["message"]["content"]
-        == "b"
-    )
-    assert (
-        r.chat([{"role": "user", "content": "x"}, {"role": "tool", "content": "{}"}], None)[
-            "message"
-        ]["content"]
-        == "b"
-    )
-
-
-def test_pdf_export(tmp_path):
-    s = _session(
-        tmp_path,
-        [
-            {
-                "tool_calls": [
-                    tool_call(
-                        "plot_distribution", {"law": "binomial", "params": {"n": 4, "p": "1/2"}}
-                    )
-                ]
-            },
-            {
-                "content": final_text(
-                    value="1/2", text="**Résultat** : $P = 1/2$\n\n- étape 1\n- étape 2"
-                )
-            },
-        ],
-    )
-    rec = s.ask("Trace B(4, 1/2)")
-    pdf = to_pdf(rec, tmp_path / "out.pdf")
-    doc = pymupdf.open(pdf)
-    text = "".join(p.get_text() for p in doc)
-    assert "Trace B(4, 1/2)" in text and "Résultat" in text and len(doc[0].get_images()) == 1
 
 
 def test_taxonomy_and_abstention():

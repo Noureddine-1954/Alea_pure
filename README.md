@@ -1,81 +1,78 @@
 # ALEA
 
-A bilingual (French/English) probability tutor agent for the ENSA Khouribga probability course, and the study that
-measures what course retrieval (RAG) and exact computation tools add to small open-weight models.
+**Agent Logique d'Évaluation de l'Aléatoire**: a bilingual (French/English) probability tutor for the
+ENSA Khouribga probability course, and a study of what course retrieval (RAG) and exact computation tools add
+to an open-weight language model.
 
-The language model never computes: in settings S3 and S4 every number of a final answer must come from a tool
-result (exact sympy rationals and integrals), and the grader checks it. No paid model or API is used anywhere.
+The language model never computes. With tools on, every number in a final answer must come from a tool result
+(exact sympy fractions and integrals), and the grader checks it. No paid model or API is used.
 
-Spec: `plan/ALEA-build-plan.md` · progress: `PROGRESS.md` · tasks for humans: `HUMAN_TODO.md` · deviations: `docs/DECISIONS.md`.
+## The four modes
 
-## Setup (iMac or any Linux box, no sudo)
+| mode | course passages | exact tools | the model gets |
+|---|---|---|---|
+| S1 | – | – | instruction prompt + question |
+| S2 | ✓ | – | + the 5 most relevant course passages (BM25, FR–EN) |
+| S3 | – | ✓ | + the calculation and plotting tools that match the question |
+| S4 | ✓ | ✓ | both |
+
+All four answer the same benchmark problems, so the report compares them problem by problem
+(McNemar test, family bootstrap interval, Wilson intervals on each accuracy).
+
+## Quick start
+
+Linux, no sudo. Needs [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone git@github.com:Noureddine-1954/Alea_pure.git && cd Alea_pure   # on /goinfre/$USER
-make setup   # uv sync, .env from ~/env (else copy .env.example), llama.cpp (Vulkan) + Qwen3.5-4B (2.6 GB) into /goinfre/$USER
-make check   # ruff + pytest (-n 2)
+make setup    # Python deps, .env, llama.cpp and Qwen3.5-4B (2.6 GB)
+make cli      # the tutor, full screen in the terminal
+make check    # ruff + tests
 ```
 
-`make run` / `make cli` start llama-server (127.0.0.1:8080, ctx 16384, all layers on the GPU) when it is not
-already up, and stop it on exit. Never run the model and `make check` at the same time on the 7.7 GB iMac.
-
-## Using it
+Online models need a free `GROQ_API_KEY` in `.env` (see `.env.example`); without one, the chat runs on the
+local model. A local llama-server starts on first use and stops on exit.
 
 ```bash
 uv run alea solve "On lance deux dés équilibrés. Probabilité que la somme vaille 7 ?" --setting s4
-make run                            # (= make web) web chat on http://127.0.0.1:7860 (apps/chat: one HTML page + stdlib server)
-make cli                            # terminal chat, full screen (ARGS="--plain": line mode with menus)
-uv run alea tools list              # the 55 tools; `alea tools call arrangements '{"n": 6, "p": 3}'`
+uv run alea tools call arrangements '{"n": 6, "p": 3}'    # one of the 55 tools
 uv run alea corpus search "loi binomiale au moins"
 ```
 
-## Make targets
+## Evaluation
 
-| target | what it does |
-|---|---|
-| `setup` (= `install`) | deps, `.env`, llama.cpp, 4B model; skips what is already there |
-| `run` (= `web`), `cli` | chat in the browser / terminal (starts the model server if needed) |
-| `lint`, `format`, `check` | ruff check, ruff fix, ruff + pytest (before every commit) |
-| `clean`, `fclean` | caches; plus `.venv`, llama.cpp and models (never `runs/`, `reports/`, `.env`) |
+```bash
+bash scripts/kaggle_run.sh qwen35-4b-chat smoke     # 20 problems × S1–S4 on a Kaggle T4
+bash scripts/kaggle_run.sh qwen35-4b-chat dev120    # 120 problems × S1–S4
+bash scripts/eval_modes.sh groq-gpt-oss-120b        # same comparison with a large model on Groq
+```
 
-Study commands (one-off, no make target): `uv run alea bench lint && uv run alea bench keys --check` (keys vs
-simulation), `uv run alea bench split` (test only to `$ALEA_TEST_DIR`), `uv run alea corpus dedupe --render`
-(slide images), `uv run alea eval run|merge|report ...`, `bash scripts/kaggle_bundle.sh`.
-| `smoke` | 20 dev problems × S1–S4 on the local 4B, then a report |
-| `eval`, `merge`, `report` | one run (`MODEL= SETTING= SPLIT= SHARD=k/n RUN=`), merge shards, write `reports/<run>/report.md` |
-| `chat` | web chat: `index.html` + `server.py` (standard library) |
-| `kaggle-bundle` | pack the committed repo for the Kaggle notebook |
-
-## The four settings
-
-| | rag | tools | the model gets |
-|---|---|---|---|
-| S1 | off | off | core prompt + problem |
-| S2 | on | off | + top-5 course chunks (balanced BM25, FR–EN query expansion) |
-| S3 | off | on | + tool instructions and all 54 math/plot tools |
-| S4 | on | on | both |
-
-Configs: `configs/settings/s1..s4.yaml` (caps: 12 tool calls, 2 retries per rejected call) and
-`configs/models/*.yaml` (temperature 0, seed 0). Prompts are files in `src/alea/agent/prompts/`.
-Every answer ends with an `alea_final` JSON block (status answered / clarify / abstain, typed answer, assumptions, sources).
+`kaggle_run.sh` uploads the committed code, runs the notebook `kaggle/run_eval.ipynb`, downloads the traces and
+writes `reports/<run>/`: `report.md`, `modes_accuracy.png` and `modes_outcomes.png`. Every trace records its
+config, commit, seed and model hash, so `uv run alea eval report <run>` regrades a run from scratch.
 
 ## Benchmark
 
-`bench/v1`: 56 families (generator + French statement + an answer key written independently of the engine in
-`src/alea/bench/keys/`, each confirmed by brute force or 10^6-draw Monte Carlo), split by family (35 dev / 21 test).
-Dev = 175 generated + 62 course-adapted problems, plus side sets (clarification 40, out of scope 20, explanation 40,
-figures 32, chat 20) and 150 MATH Counting & Probability problems (MIT). The locked test split lives only under
-`$ALEA_TEST_DIR`; the repository keeps its SHA-256 in `bench/test_hashes.txt`.
+`bench/v1`: 56 problem families, each with a generator, a French statement and an answer key written
+independently of the engine (`src/alea/bench/keys/`, checked by brute force or 10⁶-draw Monte Carlo).
+Families are split 35 dev / 21 test. Dev has 175 generated and 62 course-adapted problems, plus side sets
+(clarification, out of scope, explanation, figures, chat) and 150 MATH Counting & Probability problems.
+The test split is kept outside the repository (`$ALEA_TEST_DIR`); only its SHA-256 hashes are here.
 
-## Running the study on Kaggle
+## Layout
 
-1. `bash scripts/kaggle_bundle.sh` on a clean commit → upload `kaggle/bundle/alea.tar.gz` as a Kaggle dataset `alea-bundle`.
-2. Open `kaggle/run_eval.ipynb` on Kaggle (GPU T4, Internet on), add the dataset, set MODEL / SHARD / SUBSET in the first cell, run all.
-   It installs llama.cpp (CUDA), downloads the GGUF, starts llama-server with 4 slots, runs S1–S4 on its shard, then judges with a model of the other family.
-3. Download the output `alea-runs-*.tar.gz` of each shard, unpack into `runs/`, then `uv run alea eval merge <run-id>` (rejects shards with a different model hash or commit) and `uv run alea eval report <run-id>`.
-
-## Reproducing a report
-
-Traces (`runs/<run-id>/<model>/<setting>/shard-*.jsonl`) hold the config, commit, seed and model SHA-256 of every
-attempt. `uv run alea eval report <run-id>` regrades them from the problem files and rewrites `reports/<run-id>/`
-(metrics, S4-vs-others McNemar + family bootstrap, family heatmap, compute chart, failure cases, configs).
+```
+src/alea/
+  engine/   exact probability (counting, events, random variables, laws, limit theorems, simulation)
+  tools/    the 55 tools the model can call, with validated arguments
+  rag/      course chunks and BM25 retrieval
+  agent/    the solve loop, model adapters, prompts
+  bench/    problem families and independent answer keys
+  eval/     runner, grader, statistics, report and charts
+  viz/      figures (laws, trees, Venn diagrams, joint tables)
+  cli.py, tui_app.py   the `alea` command and the terminal app
+course_material/  the six course chapters (PDF)
+corpus/     the course as clean Markdown, one file per chapter
+configs/    models and the four settings
+kaggle/     notebook and GPU setup
+scripts/    setup, local server, evaluation runs
+```

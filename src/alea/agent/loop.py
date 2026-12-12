@@ -26,10 +26,6 @@ def make_adapter(cfg: dict[str, Any]):
         from alea.agent.adapters.mock import MockAdapter
 
         return MockAdapter(cfg)
-    if cfg["adapter"] == "router":
-        from alea.agent.adapters.router import RouterAdapter
-
-        return RouterAdapter(cfg)
     if cfg["adapter"] == "fallback":
         from alea.agent.adapters.fallback import FallbackAdapter
 

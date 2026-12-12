@@ -1,8 +1,7 @@
-"""Chat session logic shared by the web page (apps/chat) and `alea chat` in the terminal."""
+"""Chat session logic for `alea chat` (full-screen app and line mode)."""
 
 from __future__ import annotations
 
-import json
 import os
 import re
 from dataclasses import dataclass, field
@@ -13,25 +12,7 @@ from alea.agent.config import model_config
 from alea.agent.loop import make_adapter, solve
 from alea.tools import Context
 
-LABELS = {
-    "fr": {
-        "sources": "Sources",
-        "tools": "Appels d'outils",
-        "none": "aucun",
-        "status": "Statut",
-        "error": "Erreur",
-    },
-    "en": {
-        "sources": "Sources",
-        "tools": "Tool calls",
-        "none": "none",
-        "status": "Status",
-        "error": "Error",
-    },
-}
-
-
-# Shown in the web UI, in this order, only when available(); labels are (fr, en).
+# Model menu of `alea chat`, in this order, only when available(); labels are (fr, en).
 CHOICES = {
     "online-local": (
         "En ligne, secours local (Qwen 27B · Qwen 4B)",
@@ -43,7 +24,6 @@ CHOICES = {
         "Online, strongest (gpt-oss 120B)",
     ),
     "qwen35-4b-chat": ("Local, sans limite (Qwen 4B)", "Local, no limits (Qwen 4B)"),
-    "qwen3-0.6b": ("Local, instantané (Qwen 0.6B)", "Local, instant (Qwen 0.6B)"),
 }
 SETTINGS = {
     "s4": ("Cours + outils, le plus fiable", "Course + tools, most reliable"),
@@ -66,6 +46,17 @@ def available(name: str) -> bool:
     return bool(os.environ.get(cfg.get("api_key_env", ""), "")) if cfg.get("api_key_env") else True
 
 
+def course_search(query: str, k: int) -> list[dict]:
+    """Course chunks for the search_course tool, offered in the chat only, never in experiments."""
+    from alea.rag.index import default_index
+    from alea.rag.rank import balanced
+
+    return [
+        {"id": c.id, "title": c.title, "text": c.text[:600]}
+        for c in balanced(default_index(), query, k)
+    ]
+
+
 @dataclass
 class Session:
     model: str = "online-local"
@@ -81,6 +72,7 @@ class Session:
         self.history, self.ctx, self.adapter = [], None, None
 
     def ask(self, message: str, search=None, on_event=None) -> dict[str, Any]:
+        """search: the course search behind the chat-only search_course tool (default: BM25)."""
         if self.adapter is None:
             from alea.agent.adapters.fallback import ensure_server, is_local
 
@@ -90,7 +82,9 @@ class Session:
             self.adapter = make_adapter(cfg)
         if self.ctx is None:
             self.ctx = Context(
-                lang=self.lang, fig_dir=self.trace_path.parent / "figures", search=search
+                lang=self.lang,
+                fig_dir=self.trace_path.parent / "figures",
+                search=search or course_search,
             )
         rec = solve(
             message,
@@ -132,39 +126,3 @@ def streaming_text(answer: str) -> str:
         ):
             return shown[: m.start()].rstrip()
     return shown
-
-
-def trace_markdown(rec: dict[str, Any], lang: str) -> str:
-    L = LABELS[lang]
-    final = rec.get("final") or {}
-    lines = [
-        f"**{L['status']}**: `{rec['status']}`"
-        + (f" ({L['error']}: {rec['error']})" if rec.get("error") else "")
-    ]
-    srcs = sorted(set(rec.get("retrieved", [])) | set(final.get("sources", [])))
-    lines.append(f"**{L['sources']}**: " + (", ".join(f"`{s}`" for s in srcs) or L["none"]))
-    lines.append(f"**{L['tools']}** ({len(rec.get('tool_calls', []))}):")
-    for c in rec.get("tool_calls", []):
-        res = c["result"]
-        out = res.get("error") or res.get("exact") or res.get("caption", "")
-        mark = "❌" if c["is_error"] else "✅"
-        args = (
-            c["arguments"]
-            if isinstance(c["arguments"], str)
-            else json.dumps(c["arguments"], ensure_ascii=False)
-        )
-        lines.append(f"- {mark} `{c['name']}({args[:160]})` → `{str(out)[:120]}`")
-        for s in res.get("steps", [])[:4]:
-            lines.append(f"    - {s}")
-    lines.append(
-        f"\n`tokens {rec['tokens']['prompt']}/{rec['tokens']['completion']}, {rec['seconds']:.0f} s, model {rec['model']}, setting {rec['setting']}`"
-    )
-    return "\n".join(lines)
-
-
-def chat_messages(rec: dict[str, Any]) -> list[dict[str, Any]]:
-    """Assistant messages for the Chatbot: the text, then one message per figure."""
-    out = [{"role": "assistant", "content": visible_text(rec["answer_text"]) or "…"}]
-    for f in rec.get("figures", []):
-        out.append({"role": "assistant", "content": {"path": f["png"], "alt_text": f["caption"]}})
-    return out

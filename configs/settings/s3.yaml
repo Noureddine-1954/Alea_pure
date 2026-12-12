@@ -1,7 +1,7 @@
 name: s3
 rag: false
 tools: true
-select_tools: true  # send only keyword-matched tool groups (DECISIONS 2026-12-11)
+select_tools: true  # send only the tool groups whose keywords match the question
 k: 5
 ranker: balanced
 max_tool_calls: 12

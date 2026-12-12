@@ -14,7 +14,7 @@ export PORT ?= 8080
 ENV_SRC ?= $(HOME)/env
 UV := uv run
 
-.PHONY: setup install run web cli lint format check clean fclean
+.PHONY: setup install run cli lint format check clean fclean
 
 setup: ## Python deps, .env from ~/env, llama.cpp and the 4B model (skips what is already there)
 	mkdir -p $(UV_CACHE_DIR) $(HF_HOME) $(MPLCONFIGDIR) $(MODELS_DIR)
@@ -25,10 +25,7 @@ setup: ## Python deps, .env from ~/env, llama.cpp and the 4B model (skips what i
 
 install: setup
 
-run: web
-
-web: ## Chat in the browser (http://127.0.0.1:7860); a local model server starts only when a local model is used
-	$(UV) python apps/chat/server.py
+run: cli
 
 cli: ## Chat in the terminal, full screen (ARGS="--plain" for line mode, "--theme light" for light terminals)
 	@$(UV) alea chat $(ARGS)
