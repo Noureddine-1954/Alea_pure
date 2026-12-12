@@ -37,3 +37,13 @@ nohup "$W/llama/llama-server" -m "$ALEA_MODELS_DIR/$FILE" -c 65536 -np 4 -ngl 99
   --host 127.0.0.1 --port 8080 > "$W/llama-server.log" 2>&1 &
 for i in $(seq 1 180); do curl -s 127.0.0.1:8080/health | grep -q ok && break; sleep 2; done
 curl -s 127.0.0.1:8080/health; echo
+
+# Fail fast if the model is not on the GPU (a CPU run takes ~1 h per problem and never finishes).
+grep -E "CUDA|offloaded" "$W/llama-server.log" | head -5
+if ! grep -qE "offloaded [1-9][0-9]*/[0-9]+ layers to GPU" "$W/llama-server.log"; then
+  echo "llama-server is not using the GPU (no layers offloaded). Last log lines:"; tail -30 "$W/llama-server.log"; exit 1
+fi
+T0=$(date +%s.%N)
+curl -s 127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' \
+  -d '{"messages":[{"role":"user","content":"Count from 1 to 60."}],"max_tokens":128,"chat_template_kwargs":{"enable_thinking":false}}' >/dev/null
+echo "speed check: 128 tokens in $(python3 -c "print(round($(date +%s.%N) - $T0, 1))") s (healthy T4: under ~6 s)"

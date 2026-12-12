@@ -55,7 +55,12 @@ cat > "$PUSH/kernel-metadata.json" <<JSON
  "kernel_type": "notebook", "is_private": true, "enable_gpu": true, "enable_internet": true,
  "dataset_sources": ["$OWNER/alea-bundle"], "competition_sources": [], "kernel_sources": []}
 JSON
-kaggle kernels push -p "$PUSH" --accelerator NvidiaTeslaT4
+out=$(kaggle kernels push -p "$PUSH" --accelerator NvidiaTeslaT4 2>&1); echo "$out"
+if grep -qi "error" <<<"$out"; then  # the CLI exits 0 even when Kaggle refuses the push
+  echo "push refused. If it says 'GPU session count', a GPU notebook is still running: see"
+  echo "  uvx --from kaggle --with six kaggle kernels list --mine   and wait or stop it on kaggle.com"
+  exit 1
+fi
 
 echo "== 4/5 waiting for the run (checks every 2 min; follow it on kaggle.com/code/$KERNEL)"
 while :; do
